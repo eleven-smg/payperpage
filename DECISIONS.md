@@ -1,0 +1,47 @@
+# Decisions (ADR-lite)
+
+Newest at bottom. Each: context → decision → consequence.
+
+## D-001 — Monorepo: pnpm workspaces, TypeScript everywhere
+**Context:** Need SDK + service + demo site + CLI sharing one protocol definition.
+**Decision:** pnpm workspaces; `packages/{core,middleware,agent}` + `apps/{verifier,web}`; `tsx` for dev/scripts, `tsc` for builds, `vitest` for tests.
+**Consequence:** One protocol source of truth (`@payperpage/core`); no cross-repo drift.
+
+## D-002 — Ship our own x402 facilitator inside `apps/verifier`
+**Context:** x402 `exact` on Stellar requires a facilitator to `/verify` + rebuild-and-submit the tx (it sponsors fees). Public options: Coinbase facilitator, OpenZeppelin Relayer plugin (needs API key), community instances (rate-limited, not audited).
+**Decision:** Implement facilitator endpoints (`/verify`, `/settle`, `/supported`) in `apps/verifier` using `@stellar/stellar-sdk` per `scheme_exact_stellar`. Middleware remains facilitator-URL-agnostic (any x402 facilitator works).
+**Consequence:** Zero external dependency; judges see a working end-to-end flow offline-from-third-parties. Must validate carefully (auth entries, amount, payTo, asset, expiry, replay).
+
+## D-003 — Asset choice: official testnet USDC if obtainable, else issued tUSDC + SAC
+**Context:** Demo wallets need USDC on testnet to pay. Official testnet USDC (`CBIELTK6...`) has no public faucet for arbitrary accounts.
+**Decision:** Verify obtainability in P1-T2. If unobtainable → issue `tUSDC` with dedicated issuer, deploy Stellar Asset Contract, label everywhere as "Test USDC (demo)", and keep `ASSET_MODE=official` switch.
+**Consequence:** All swaps are real on-chain SAC transfers on testnet; asset identity documented honestly in README/SUBMISSION.
+
+## D-004 — Embedded demo wallet pool (server-seeded keys, client-side signing)
+**Context:** Judge environment may lack Freighter/other x402 Stellar wallets; wallet extensions require user setup.
+**Decision:** `scripts/seed` pre-funds N testnet keypairs with XLM + USDC (+ trustline). Browser gets a keypair (demo only), signs auth entries **client-side**, submits via the standard 402 flow. A `WalletAdapter` interface keeps Freighter/Wallet Kit pluggable.
+**Consequence:** Human demo is one click, genuinely signed in browser; clearly labeled demo. Never used on mainnet.
+
+## D-005 — Store: JSON file with atomic writes behind a `Store` interface
+**Context:** Need receipts/stats persistence for verifier; no Docker/DB in env.
+**Decision:** `FileStore` writing `data/store.json` atomically (tmp+rename), serialized writes. Interface allows Postgres/SQLite later.
+**Consequence:** Zero native deps, Windows-safe, testable with temp dirs.
+
+## D-006 — x402 v2 wire format, `exact` scheme, `stellar:testnet`
+**Context:** Protocol compatibility is a judging criterion.
+**Decision:** 402 body + `PAYMENT-REQUIRED` header base64 JSON per x402 v2. Paid retry sends `X-PAYMENT` base64 JSON `{x402Version:2, resource, accepted, payload:{transaction:<base64 XDR>}}`. Success sends `X-PAYMENT-RESPONSE` + our `X-PAYWALL-TOKEN` JWT.
+**Consequence:** Any spec-compliant x402 Stellar client (`@x402/stellar`) can pay our paywall; conformance test enforces shape.
+
+## D-007 — Paywall token = HS256 JWT in header + HttpOnly cookie
+**Decision:** `PAY_PER_PAGE` JWT signed with `PAYWALL_JWT_SECRET`; delivered as `X-PAYWALL-TOKEN` and `Set-Cookie paywall_<slug>`; TTL configurable (default 24h).
+**Consequence:** Re-reads free until expiry; no session DB required.
+
+## D-008 — Client-kind attribution
+**Decision:** `X-Client-Kind: agent|human` request header (set by `@payperpage/agent`); fallback UA heuristics. Stored on receipt; drives dashboard split.
+**Consequence:** Honest for our demo client; documented as best-effort attribution.
+
+## Assumptions log
+- A-001: Testnet friendbot reachable from build env.
+- A-002: `@stellar/stellar-sdk` v14+ has `rpc` + `TransactionBuilder` + `authorizeEntry` helpers needed.
+- A-003: Node 24 built-in `fetch`, `crypto`, `node:test`-free (vitest).
+- A-004: Testnet resets periodically; `npm run fund` restores.
