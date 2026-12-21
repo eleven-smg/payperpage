@@ -1,0 +1,35 @@
+{
+  "name": "payperpage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PayPerPage — x402 pay-per-page for publishers, humans and AI agents on Stellar",
+  "license": "MIT",
+  "packageManager": "pnpm@11.15.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "tsx scripts/setup.ts",
+    "seed": "tsx scripts/seed.ts",
+    "fund": "tsx scripts/fund.ts",
+    "judge": "tsx scripts/judge.ts",
+    "e2e": "tsx scripts/e2e.ts",
+    "dev": "tsx scripts/dev.ts",
+    "dev:verifier": "pnpm --filter @payperpage/verifier dev",
+    "dev:web": "pnpm --filter @payperpage/web dev",
+    "build": "pnpm -r --if-present build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "agent": "tsx packages/agent/src/cli.ts",
+    "stamp": "tsx scripts/stamp.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}
