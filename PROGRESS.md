@@ -45,3 +45,14 @@
 - Seeded 5 articles into `data/store.json`.
 - Labeling standardized to **"Test USDC (TUSD)"** across config/CLI/MCP (never implies official USDC).
 - Tests: setup ran end-to-end against real testnet; unit tests for scripts pending.
+
+## 2026-12-22 — P5-T1 — REAL testnet 402 → pay → verify → settle → unlock loop (this commit)
+
+- `scripts/e2e.ts` boots the verifier in-process, drives a **human** payment (demo wallet) and an **agent** payment (`@payperpage/agent`) against two paywalled articles, then asserts the full loop.
+- Both payments settled as real Soroban SAC transfers on Stellar testnet, confirmed on Horizon:
+  - human: `d75816f3f788367855a61e0d1bec63e0a20eb4e679f06529feb866d4272b485d` (0.03 TUSD, ledger 6388557)
+  - agent: `a3b23dff42f05bcb200853884235fd49e1cabc7df78c2696921764ca402c6004` (0.02 TUSD, ledger 6388559)
+- Replay of an identical payment → `409 payment_already_used`. Paywall-token re-read → `200` (no new payment).
+- `/api/stats` reflects 1 human + 1 agent; receipts recorded with tx hashes. Evidence in `data/e2e-evidence.json`; tx hashes recorded in `SUBMISSION.md`.
+- Passed twice in a row (idempotent re-runs mint fresh nonces/payments).
+- Tests: e2e is the integration proof; package unit tests still pending (next chunk).

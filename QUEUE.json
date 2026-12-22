@@ -117,7 +117,7 @@
     "spec": "scripts/e2e.ts boots services, runs a human-style browser payment (embedded wallet flow via API) and agent CLI payment against two articles, asserts dashboard reflects both with real tx hashes.",
     "acceptance": ["Both payments settle on testnet", "Both tx hashes visible on horizon", "Dashboard stats reflect 1 human + 1 agent", "Re-run is idempotent-ish (new nonces)"],
     "depends_on": ["P4-T2", "P3-T2"],
-    "status": "todo",
+    "status": "done",
     "files": ["scripts/e2e.ts"]
   },
   {

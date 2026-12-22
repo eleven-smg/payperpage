@@ -1,11 +1,11 @@
 {
-  "current_version": "v0.3",
-  "current_phase": "P3",
+  "current_version": "v0.8",
+  "current_phase": "P5",
   "current_task": "P5-T1",
   "last_commit": null,
-  "updated_at": "2026-12-22T17:50:00Z",
-  "test_status": "core-19-pass; builds-green",
-  "next_up": "P5-T1",
+  "updated_at": "2026-12-22T18:35:00Z",
+  "test_status": "core-19-pass; e2e-real-testnet-PASS; builds-green",
+  "next_up": "P2-T3",
   "blockers": [],
-  "notes": "P1-T2 DONE: real testnet TUSD SAC CAOHCSKRIGRAM4QEQ3HPBJMU2YAZ3DTGVEAAHS24HMKQPLTZG6WDF6HU (deploy tx 1b070c7a...8285), 7 funded accounts, trustlines + 10 TUSD to payers, 5 articles seeded. Next: scripts/e2e.ts to prove the real 402->pay->verify->settle->token->200 loop and record tx hashes."
+  "notes": "P5-T1 DONE: real testnet 402->pay->verify->settle->unlock loop proven twice. Human tx d75816f3...485d (0.03 TUSD, ledger 6388557), agent tx a3b23dff...6004 (0.02 TUSD, ledger 6388559). Replay->409, token re-read->200. SAC CAOHCSKRIGRAM4QEQ3HPBJMU2YAZ3DTGVEAAHS24HMKQPLTZG6WDF6HU. Next: unit tests for middleware/verifier/agent (mark P2-T2/P2-T3/P3-T1/P3-T2 done once green), then P4 web demo+dashboard."
 }

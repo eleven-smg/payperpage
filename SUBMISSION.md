@@ -46,12 +46,14 @@ PayPerPage is x402 pay-per-page for publishers: a drop-in Express/Next.js paywal
 
 ### Settlements
 
-_Filled by `pnpm run e2e` (real testnet 402 → pay → verify → settle → unlock)._
+Proven by `pnpm run e2e` (real testnet 402 → sign → facilitator verify → settle → unlock). Both transactions are confirmed on Stellar testnet Horizon; replay of the same payment is rejected with `409`, and the issued paywall token grants a free re-read (`200`). Machine-readable proof: `data/e2e-evidence.json`.
 
 | # | Article | Client | Amount (TUSD) | Tx hash | Explorer |
 |---|---|---|---|---|---|
-| 1 | _pending e2e_ | | | | |
-| 2 | _pending e2e_ | | | | |
+| 1 | what-agentic-commerce-looks-like-in-2026 | human (demo wallet) | 0.03 | `d75816f3f788367855a61e0d1bec63e0a20eb4e679f06529feb866d4272b485d` | [stellar.expert](https://stellar.expert/explorer/testnet/tx/d75816f3f788367855a61e0d1bec63e0a20eb4e679f06529feb866d4272b485d) |
+| 2 | the-agentic-web-needs-micropayments | agent (`@payperpage/agent`) | 0.02 | `a3b23dff42f05bcb200853884235fd49e1cabc7df78c2696921764ca402c6004` | [stellar.expert](https://stellar.expert/explorer/testnet/tx/a3b23dff42f05bcb200853884235fd49e1cabc7df78c2696921764ca402c6004) |
+
+Ledgers: human 6388557, agent 6388559. Amounts are in the demo asset **Test USDC (TUSD)**, not official USDC.
 
 ## Run instructions
 
