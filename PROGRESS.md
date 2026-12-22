@@ -13,3 +13,35 @@
 - Files created: `MAP.md`, `QUEUE.json`, `STATE.json`, `PROGRESS.md`, `DECISIONS.md`, `BACKLOG.md`, `SUBMISSION.md`.
 - Scope frozen (MAP §9). 14 tasks queued across P1–P8.
 - Tests: n/a (docs only).
+
+## 2026-12-21 — P1-T1 — monorepo skeleton + toolchain (commit 18b3ba5)
+
+- pnpm workspaces: `packages/{core,middleware,agent}` + `apps/{verifier,web}`; shared `tsconfig.base.json`, root `vitest.config.ts`, `.npmrc`, `.gitignore`.
+- Root scripts wired: `dev/build/test/typecheck/setup/seed/fund/judge/e2e/reset/agent/mcp`.
+- Tests: n/a (skeleton).
+
+## 2026-12-21 — P2-T1 — @payperpage/core (commit feed513)
+
+- x402 v2 types, 402 builder, error-code registry, HS256 paywall tokens, micro-USDC pricing, JSON `FileStore`, stats/CSV, content parser, client-kind classifier, config loader.
+- Tests: 19 passing (`packages/core/test/core.test.ts`).
+
+## 2026-12-21/22 — P2-T2 + P2-T3 + P3-T2 — verifier + middleware + agent (commit 564387b)
+
+- `apps/verifier`: Express facilitator (`/verify`, `/settle`, `/supported`) bound to `@x402/stellar` `ExactStellarScheme`, plus receipts/stats/articles/CSV/config API and an Express `paywall()` demo route. Builds clean.
+- `packages/middleware`: framework-agnostic `PaywallEngine` + Express `paywall()` + Next.js `withPaywall()` adapters; 402 builder, token/cookie issuance, idempotency, replay guard.
+- `packages/agent`: `fetchPaid()` client + `payperpage fetch` CLI + MCP `fetch_paid_url` tool; x402 `exact` payer via `@x402/stellar`.
+- Fixed type mismatches between our wire types and `@x402/core` (resource/extra normalisation, ledger field).
+- Tests: builds green; package tests still pending (next chunk).
+
+## 2026-12-22 — P1-T2 — REAL testnet asset + funded wallets (this commit)
+
+- `scripts/lib/{env,stellar}.ts`, `scripts/gen-keys.ts`, `scripts/fund.ts`, `scripts/setup.ts`, `.env.example`.
+- Funded 7 testnet accounts via Friendbot (real tx hashes): facilitator `b9037cc4…`, publisher `9d9cafbf…`, agent `efbf99cd…`, issuer `91b29914…`, demo wallets `36f85b93…`/`1078179d…`/`b83431e7…`.
+- Deployed **Test USDC (TUSD)** Stellar Asset Contract on testnet:
+  - SAC `CAOHCSKRIGRAM4QEQ3HPBJMU2YAZ3DTGVEAAHS24HMKQPLTZG6WDF6HU`
+  - deploy tx `1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285`
+  - issuer `GAWSZRINWIDSSEEWMXDQYR6DCEUMGFULFFWXAFYBLA3R7CA775OYVN46`
+- Opened trustlines (publisher/agent/3 demo wallets) and minted 10 TUSD to each paying wallet (mint txs `92b6fa22…`, `547c9758…`, `5ca95335…`).
+- Seeded 5 articles into `data/store.json`.
+- Labeling standardized to **"Test USDC (TUSD)"** across config/CLI/MCP (never implies official USDC).
+- Tests: setup ran end-to-end against real testnet; unit tests for scripts pending.

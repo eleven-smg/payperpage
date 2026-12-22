@@ -42,8 +42,15 @@ Newest at bottom. Each: context → decision → consequence.
 
 ## D-009 — Asset resolution (executes D-003)
 **Context:** Circle's testnet faucet (only source of official testnet USDC) is a reCAPTCHA web form with no API; the official issuer has no public distribution faucet. No official USDC could be obtained programmatically.
-**Decision:** P1-T2 deploys our own **test asset `tUSDC`** (issuer keypair we control, 7 decimals) and its **Stellar Asset Contract (SAC)** on testnet; labels everywhere: **"Test USDC (demo)" / `tUSDC`**. `ASSET_MODE=official` switches to the official testnet USDC SAC (`CBIELTK6...`) when a publisher/agent holds official USDC — zero code change.
+**Decision:** P1-T2 deploys our own **test asset** (issuer keypair we control, 7 decimals) and its **Stellar Asset Contract (SAC)** on testnet; labels everywhere: **"Test USDC (TUSD)" / symbol `TUSD`**. `ASSET_MODE=official` switches to the official testnet USDC SAC (`CBIELTK6...`) when a publisher/agent holds official USDC — zero code change.
 **Consequence:** All settlements are real on-chain SAC transfers of a testnet-issued asset we control (we can mint to demo wallets). README + SUBMISSION state clearly it is not official USDC.
+
+### D-009a — Deployed demo asset (real, testnet)
+- Asset: **TUSD** ("Test USDC (TUSD)"), 7 decimals, issuer `GAWSZRINWIDSSEEWMXDQYR6DCEUMGFULFFWXAFYBLA3R7CA775OYVN46`.
+- Stellar Asset Contract: `CAOHCSKRIGRAM4QEQ3HPBJMU2YAZ3DTGVEAAHS24HMKQPLTZG6WDF6HU`.
+- SAC deploy tx: `1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285` (invoke_host_function, 2026-12-22T17:21:22Z).
+- 10 TUSD minted to the agent wallet and each of the 3 demo wallets; trustlines open for publisher + all payers.
+- This is a **demo/test asset we issued**, NOT official Circle USDC. It is used only to prove the x402 pay-per-page flow on testnet.
 
 ## D-010 — Reuse `@x402/stellar` primitives for protocol fidelity
 **Context:** Auth-entry construction (client) and facilitator verify/settle (fixed-point auth checks, expiry, simulation, rebuild) are subtle; the official `@x402/stellar@2.34` package implements the `exact` scheme per spec.

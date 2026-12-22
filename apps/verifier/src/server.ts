@@ -1,5 +1,5 @@
 import { Server as RpcServer } from '@stellar/stellar-sdk/rpc';
-import { assertVerifierConfig, FileStore, getConfig, loadEnv } from '@payperpage/core';
+import { assertVerifierConfig, DEMO_ASSET, FileStore, getConfig, loadEnv } from '@payperpage/core';
 import { createVerifierApp } from './app.js';
 import { createStellarFacilitator, facilitatorAddress } from './facilitator.js';
 
@@ -49,7 +49,7 @@ const server = app.listen(cfg.verifierPort, host, () => {
   console.log(`  ───────────────────────────────────────`);
   console.log(`  URL          ${cfg.verifierUrl}`);
   console.log(`  Network      ${cfg.network}`);
-  console.log(`  Asset        ${cfg.assetCode} (${cfg.assetMode === 'official' ? 'official testnet USDC' : 'Test USDC (demo)'})`);
+  console.log(`  Asset        ${cfg.assetCode} (${cfg.assetMode === 'official' ? 'official testnet USDC' : DEMO_ASSET.name})`);
   console.log(`  Asset SAC    ${cfg.assetContractId}`);
   console.log(`  Publisher    ${cfg.publisherAddress}`);
   console.log(`  Facilitator  ${facilitatorAddr} (fee sponsor)`);

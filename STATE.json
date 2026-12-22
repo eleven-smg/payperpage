@@ -1,10 +1,11 @@
 {
-  "current_version": "v0.1",
-  "current_phase": "P0",
-  "current_task": "P0-T1",
+  "current_version": "v0.3",
+  "current_phase": "P3",
+  "current_task": "P5-T1",
   "last_commit": null,
-  "updated_at": "2026-12-20T00:00:00Z",
-  "test_status": "not_run",
-  "next_up": "P1-T1",
-  "blockers": []
+  "updated_at": "2026-12-22T17:50:00Z",
+  "test_status": "core-19-pass; builds-green",
+  "next_up": "P5-T1",
+  "blockers": [],
+  "notes": "P1-T2 DONE: real testnet TUSD SAC CAOHCSKRIGRAM4QEQ3HPBJMU2YAZ3DTGVEAAHS24HMKQPLTZG6WDF6HU (deploy tx 1b070c7a...8285), 7 funded accounts, trustlines + 10 TUSD to payers, 5 articles seeded. Next: scripts/e2e.ts to prove the real 402->pay->verify->settle->token->200 loop and record tx hashes."
 }

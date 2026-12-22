@@ -26,7 +26,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     {
       name: TOOL_NAME,
       description:
-        'Fetch a pay-per-page URL on Stellar testnet using the x402 protocol. If the resource answers 402 Payment Required, this tool signs a USDC/tUSDC payment with the configured agent wallet, settles it through the facilitator, and returns the unlocked content plus the settlement transaction hash. Refuses to pay above max_price_usd.',
+        'Fetch a pay-per-page URL on Stellar testnet using the x402 protocol. If the resource answers 402 Payment Required, this tool signs a TUSD (Test USDC (TUSD)) payment with the configured agent wallet, settles it through the facilitator, and returns the unlocked content plus the settlement transaction hash. Refuses to pay above max_price_usd.',
       inputSchema: {
         type: 'object',
         properties: {

@@ -7,7 +7,7 @@
     "spec": "Create planning and tracking files defining scope, architecture, protocol, fallbacks, and Definition of Done.",
     "acceptance": ["All 7 files exist in repo root", "git initialized and committed", "Scope frozen in MAP §9"],
     "depends_on": [],
-    "status": "todo",
+    "status": "done",
     "files": ["MAP.md", "QUEUE.json", "STATE.json", "PROGRESS.md", "DECISIONS.md", "BACKLOG.md", "SUBMISSION.md"]
   },
   {
@@ -18,7 +18,7 @@
     "spec": "Create pnpm workspace with packages/core, packages/middleware, packages/agent, apps/verifier, apps/web. Shared tsconfig base, vitest config, lint/format scripts.",
     "acceptance": ["pnpm -r build passes on empty packages", "pnpm test runs vitest", "root scripts: dev, build, test, setup, seed, judge"],
     "depends_on": ["P0-T1"],
-    "status": "todo",
+    "status": "done",
     "files": ["package.json", "pnpm-workspace.yaml", "tsconfig.base.json", ".gitignore", ".env.example"]
   },
   {
@@ -29,7 +29,7 @@
     "spec": "Generate facilitator/publisher/demo-wallet keys into .env (gitignored), Friendbot fund, verify USDC SAC reachability on testnet, decide official USDC vs tUSDC fallback in DECISIONS.md.",
     "acceptance": ["Keys created and funded on testnet (XLM)", "Asset SAC reached via Soroban RPC", "scripts/fund.ts re-funds after testnet reset", "Decision recorded"],
     "depends_on": ["P1-T1"],
-    "status": "todo",
+    "status": "done",
     "files": ["scripts/gen-keys.ts", "scripts/fund.ts", "DECISIONS.md"]
   },
   {
@@ -40,7 +40,7 @@
     "spec": "@payperpage/core with x402 v2 PaymentRequired/PaymentPayload/SettlementResponse types, builder for accepts[], error code registry, HS256 paywall token sign/verify, micro-USDC pricing helpers, JSON-file store with atomic writes.",
     "acceptance": ["Unit tests for 402 builder, token sign/verify/expiry, pricing", "Types exported and documented"],
     "depends_on": ["P1-T1"],
-    "status": "todo",
+    "status": "done",
     "files": ["packages/core/src/*"]
   },
   {
@@ -51,7 +51,7 @@
     "spec": "Express service implementing facilitator API for exact/stellar:testnet using @stellar/stellar-sdk; validate structure, auth entries, amount/payTo/asset/expiry; settle by rebuilding tx with facilitator source, signing, submitting, polling; fallback verifier for direct-transfer flow if needed.",
     "acceptance": ["GET /supported returns exact/stellar:testnet", "/verify rejects wrong amount/payTo/asset/expiry", "/settle produces real testnet tx hash", "Replay rejected", "Integration test with real testnet tx"],
     "depends_on": ["P1-T2", "P2-T1"],
-    "status": "todo",
+    "status": "in_progress",
     "files": ["apps/verifier/src/*"]
   },
   {
@@ -62,7 +62,7 @@
     "spec": "@payperpage/middleware returning 402 with accepts, verifying via verifier, settling, issuing paywall token/cookie, idempotency, error codes. Unit tests with mocked verifier; integration tests for Express and Next.",
     "acceptance": ["402 payload matches x402 v2 shape (conformance test)", "Paid retry returns 200 + content + token", "Re-read with token returns 200 w/o payment", "Replay returns 409", "Both Express and Next tests pass"],
     "depends_on": ["P2-T1", "P2-T2"],
-    "status": "todo",
+    "status": "in_progress",
     "files": ["packages/middleware/src/*"]
   },
   {
@@ -73,7 +73,7 @@
     "spec": "Verifier exposes /api/stats (totals, per-article, human/agent split), /api/receipts, /api/articles, /api/export.csv, /api/config, /api/paywall-token. Store records every settled receipt with txHash, payer, ledger.",
     "acceptance": ["Stats computed from store; tested", "CSV export has header + rows", "Human/agent classification via X-Client-Kind + UA", "Tests pass"],
     "depends_on": ["P2-T2"],
-    "status": "todo",
+    "status": "in_progress",
     "files": ["apps/verifier/src/api.ts"]
   },
   {
@@ -84,7 +84,7 @@
     "spec": "CLI does GET, parses 402 accepts, builds+signed Soroban transfer auth entries, sends X-PAYMENT, prints content and tx hash, non-interactive with --json. Uses AGENT_SECRET_KEY.",
     "acceptance": ["Works end-to-end against local verifier+article on testnet", "Prints content + tx hash", "--json machine output", "Unit tests for 402 parsing"],
     "depends_on": ["P2-T2", "P2-T3"],
-    "status": "todo",
+    "status": "in_progress",
     "files": ["packages/agent/src/*"]
   },
   {

@@ -21,8 +21,8 @@ export const TESTNET = {
 } as const;
 
 export const DEMO_ASSET = {
-  code: 'tUSDC',
-  name: 'Test USDC (demo)',
+  code: 'TUSD',
+  name: 'Test USDC (TUSD)',
 } as const;
 
 let envLoaded = false;
@@ -62,6 +62,8 @@ export interface AppConfig {
   assetCode: string;
   assetIssuer: string;
   assetContractId: string;
+  /** Secret of the demo asset issuer (demo mode only; empty in official mode). */
+  assetIssuerSecret: string;
 
   publisherAddress: string;
   publisherSecret: string;
@@ -115,6 +117,7 @@ export function getConfig(env: NodeJS.ProcessEnv = process.env, repoRoot?: strin
     assetCode,
     assetIssuer,
     assetContractId,
+    assetIssuerSecret: env.ASSET_ISSUER_SECRET || '',
 
     publisherAddress: env.PUBLISHER_ADDRESS || '',
     publisherSecret: env.PUBLISHER_SECRET || '',

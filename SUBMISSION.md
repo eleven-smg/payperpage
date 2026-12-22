@@ -2,11 +2,11 @@
 
 **Stellar Hacks: Full Orbit** · deadline 2026-12-29 20:00 UTC · v1.0
 
-> Status: **in progress** — filled in at P7-T1. Live evidence section auto-populated by `scripts/e2e.ts`.
+> Status: **in progress**. On-chain asset + funded wallets are live (see §On-chain evidence). Settlement tx hashes are appended by `pnpm run e2e` once the end-to-end loop is proven.
 
 ## TL;DR
 
-PayPerPage is x402 pay-per-page for publishers: a drop-in Express/Next.js paywall middleware, a human+agent reader experience, an autonomous agent CLI, and a publisher dashboard — all settling real USDC transfers on Stellar testnet through a self-hosted x402 facilitator.
+PayPerPage is x402 pay-per-page for publishers: a drop-in Express/Next.js paywall middleware, a human+agent reader experience, an autonomous agent CLI, and a publisher dashboard — settling real Soroban SAC transfers of a clearly-labeled test asset (**Test USDC (TUSD)**) on Stellar testnet through a self-hosted x402 facilitator.
 
 ## Links
 
@@ -23,25 +23,35 @@ PayPerPage is x402 pay-per-page for publishers: a drop-in Express/Next.js paywal
 
 | Field | Value |
 |---|---|
-| Mode | _filled at P1-T2_ |
-| Code | `USDC` (official testnet) / `tUSDC` (demo fallback) |
-| Issuer | _filled at P1-T2_ |
-| SAC contract ID | _filled at P1-T2_ |
+| Mode | `demo` (self-issued test asset) |
+| Code | `TUSD` |
+| Label | **Test USDC (TUSD)** — demo asset, NOT official Circle USDC |
+| Issuer | `GAWSZRINWIDSSEEWMXDQYR6DCEUMGFULFFWXAFYBLA3R7CA775OYVN46` |
+| SAC contract ID | `CAOHCSKRIGRAM4QEQ3HPBJMU2YAZ3DTGVEAAHS24HMKQPLTZG6WDF6HU` |
+| SAC deploy tx | `1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285` |
 
-### Deployments
+> The official testnet USDC SAC (`CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA`) is supported via `ASSET_MODE=official`, but Circle's faucet is a reCAPTCHA web form with no API, so the demo runs on our own clearly-labeled `TUSD` asset. All transfers below are real on-chain Soroban SAC transfers on Stellar testnet.
 
-| Role | Address | Funded |
+### Deployments (Stellar testnet)
+
+| Role | Address | Funded (Friendbot tx) |
 |---|---|---|
-| Facilitator (fee sponsor) | _filled at P1-T2_ | _tx_ |
-| Publisher (payTo) | _filled at P1-T2_ | _tx_ |
-| Agent wallet | _filled at P1-T2_ | _tx_ |
+| Facilitator (fee sponsor) | `GB34TW3WRME4CPUW4XFDKN7CMUHGTJQKYVR2QUB4MOSUICO2JXJ3KQDE` | `b9037cc46eb05aff…` |
+| Publisher (payTo) | `GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO` | `9d9cafbf513b4cb5…` |
+| Agent wallet | `GANPXRTMPJMCNZN5RCMLJDC2P373E7H2VJIACUFRBBM6DYTMOBXZBHY3` | `efbf99cd896169cd…` |
+| Asset issuer (TUSD) | `GAWSZRINWIDSSEEWMXDQYR6DCEUMGFULFFWXAFYBLA3R7CA775OYVN46` | `91b29914d1d0c5fa…` |
+| Demo wallet 1 | `GBG7AGIYNASHG2WO6HO7DRTXZDKNMUBGUPNLNMMTXAQXJCGMFKRHBZMG` | `36f85b932ac9b83c…` |
+| Demo wallet 2 | `GDWYYAIJ5AFRSFGAX5G7ZVYFGM5CNTE5FT3JMIIQ6RJWUKZZGRVBZKQA` | `1078179d7f4109b3…` |
+| Demo wallet 3 | `GBN2SUGULURA57MCIRIMGC27GMQFJG3EM32ESLTLQ3OUO7FFNDRIYUEN` | `b83431e7226b7c3e…` |
 
 ### Settlements
 
-| # | Article | Client | Amount | Tx hash | Explorer |
+_Filled by `pnpm run e2e` (real testnet 402 → pay → verify → settle → unlock)._
+
+| # | Article | Client | Amount (TUSD) | Tx hash | Explorer |
 |---|---|---|---|---|---|
-| 1 | _human_ | _filled at P5-T1_ | | | |
-| 2 | _agent_ | _filled at P5-T1_ | | | |
+| 1 | _pending e2e_ | | | | |
+| 2 | _pending e2e_ | | | | |
 
 ## Run instructions
 

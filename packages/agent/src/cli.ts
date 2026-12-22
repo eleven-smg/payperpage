@@ -19,7 +19,7 @@ OPTIONS
 WHAT IT DOES
   1. GET <url>.
   2. If the server answers 402 Payment Required, read the x402 v2 challenge.
-  3. Sign a USDC / tUSDC SAC transfer authorization entry for Stellar testnet.
+  3. Sign a TUSD (Test USDC (TUSD)) SAC transfer authorization entry for Stellar testnet.
   4. Retry with PAYMENT-SIGNATURE; the facilitator verifies and settles on-chain.
   5. Print the unlocked content and the settlement transaction hash.
 
@@ -100,7 +100,7 @@ function printHuman(result: Awaited<ReturnType<typeof fetchPaid>>): void {
   }
   if (result.payment) {
     const p = result.payment;
-    const assetLabel = p.assetCode === 'USDC' ? 'USDC (Stellar testnet)' : `${p.assetCode} (Test USDC demo asset)`;
+    const assetLabel = p.assetCode === 'USDC' ? 'USDC (Stellar testnet)' : `${p.assetCode} — Test USDC (TUSD)`;
     console.log(`  Paid     ${p.amountUsd} ${assetLabel} — ${p.amountMicro} atomic units`);
     console.log(`  Payer    ${p.payer}`);
     console.log(`  Payee    ${p.payTo}`);
