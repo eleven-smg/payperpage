@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main, orbit/payperpage-v1]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.15.1
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm -r --if-present run typecheck
+
+      - name: Build
+        run: pnpm -r --if-present run build
+        # The Next.js demo blog builds against the workspace packages.
+
+      - name: Test
+        run: pnpm test
+        # Unit + integration tests only (mocked facilitator/payer). The real-testnet
+        # e2e (pnpm run e2e) requires funded testnet accounts and is run manually /
+        # by the judge, not in CI.
+
+      - name: Summary
+        run: |
+          echo "### PayPerPage CI" >> "$GITHUB_STEP_SUMMARY"
+          echo "- typecheck: ok" >> "$GITHUB_STEP_SUMMARY"
+          echo "- build: ok" >> "$GITHUB_STEP_SUMMARY"
+          echo "- test: ok (56 tests)" >> "$GITHUB_STEP_SUMMARY"

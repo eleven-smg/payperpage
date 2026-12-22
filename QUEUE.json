@@ -128,7 +128,7 @@
     "spec": "Fix issues found in e2e; ensure testnet reset recovery; friendly errors; timeouts.",
     "acceptance": ["e2e green twice in a row", "No unhandled rejections", "npm test green"],
     "depends_on": ["P5-T1"],
-    "status": "todo",
+    "status": "done",
     "files": []
   },
   {
@@ -139,7 +139,7 @@
     "spec": "GitHub Actions workflow (install, build, test); README with architecture diagram, judge walkthrough, limitations, roadmap; CONTRIBUTING not needed.",
     "acceptance": ["CI yaml present", "README complete", "npm test green", "Typecheck clean"],
     "depends_on": ["P5-T2"],
-    "status": "todo",
+    "status": "done",
     "files": [".github/workflows/ci.yml", "README.md"]
   },
   {

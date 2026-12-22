@@ -74,3 +74,13 @@
 - Launch scripts: `scripts/dev.ts`, `scripts/judge.ts`, `scripts/seed.ts`, `scripts/reset.ts`, shared `scripts/lib/runstack.ts`.
 - **Runtime smoke test (production build) — all passed**: `/`, `/article/:slug`, `/dashboard` render (200); `/api/content/:slug` → 402 + x402; `POST /api/pay/:slug` **settled a real testnet tx `4a2a8a42a2f894a1…`**; paywall-cookie re-read → 200.
 - `next build` green; QUEUE: P4-T1, P4-T2 → done.
+
+## 2026-12-22 — P5-T2 + P6-T1 — hardening, CI, README & judge docs (this commit)
+
+- **P5-T2 bug bash**: e2e re-run green a **third** time on current code (human `6ed1a175…2025` ledger 6390570, agent `e6600543…0df` ledger 6390572); replay→409, token re-read→200. e2e has retry-on-transient hardening; `fund`/`setup --skip-fund` cover testnet-reset recovery.
+- **P6-T1 CI + docs**:
+  - `.github/workflows/ci.yml` — pnpm install → typecheck → build → test (unit only; real-testnet e2e is manual/judge). Verified all steps green locally.
+  - `README.md` — problem/solution, architecture diagram, quick start, agent CLI + MCP, monorepo table, asset disclosure, judge walkthrough, limitations, roadmap.
+  - `LICENSE` (MIT), `JUDGE_GUIDE.md` (~5-min verified runbook), `DEMO_VIDEO.md` (<3-min shot-by-shot script).
+  - Typecheck clean (5 packages), `next build` green, 56 tests passing.
+- QUEUE: P5-T2, P6-T1 → done. 13/16.

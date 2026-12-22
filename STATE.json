@@ -1,11 +1,11 @@
 {
-  "current_version": "v0.5",
-  "current_phase": "P4",
-  "current_task": "P4-T2",
+  "current_version": "v1.0",
+  "current_phase": "P6",
+  "current_task": "P6-T1",
   "last_commit": null,
-  "updated_at": "2026-12-22T21:40:00Z",
-  "test_status": "56-tests-pass; e2e-real-testnet-PASS; web-smoke-PASS (real pay tx 4a2a8a42...); builds-green",
-  "next_up": "P6-T1",
+  "updated_at": "2026-12-22T22:00:00Z",
+  "test_status": "56-tests-pass; typecheck-clean; next-build-green; e2e-real-testnet-PASS-x3; web-smoke-PASS",
+  "next_up": "P6-T2",
   "blockers": [],
-  "notes": "P4-T1/P4-T2 DONE: demo blog + paywall UI + dashboard built, next build green, runtime smoke all-pass incl. real testnet web pay. Launch scripts dev/judge/seed/reset done. 11/16 queue done. Next: P6-T1 CI + README (submission-critical), then P6-T2 clean-clone, P7-T1 demo video + SUBMISSION finalize, P8-T1 audit."
+  "notes": "P5-T2 + P6-T1 DONE (CI, README, LICENSE, JUDGE_GUIDE, DEMO_VIDEO). 13/16 queue done. e2e green 3x on real testnet (latest human 6ed1a175...2025, agent e6600543...0df). Next: P6-T2 clean-clone verification, P7-T1 finalize SUBMISSION.md, P8-T1 final audit + tag v1.0."
 }
