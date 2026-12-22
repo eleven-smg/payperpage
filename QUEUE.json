@@ -150,7 +150,7 @@
     "spec": "scripts/judge.ts boots services, checks health, prints walkthrough; npm run setup does install+deps+keys+seed; deterministic on clean clone.",
     "acceptance": ["npm run judge works", "Clean-clone simulation passes", "Docs updated"],
     "depends_on": ["P6-T1"],
-    "status": "todo",
+    "status": "done",
     "files": ["scripts/judge.ts", "scripts/setup.ts"]
   },
   {
@@ -161,7 +161,7 @@
     "spec": "DEMO_VIDEO.md script <3min (human pays article 1, agent pays article 2, dashboard shows both hashes); SUBMISSION.md with contract IDs, tx hashes, run instructions, limitations.",
     "acceptance": ["Script timed and shot-by-shot", "SUBMISSION.md final", "All hashes verified"],
     "depends_on": ["P6-T2"],
-    "status": "todo",
+    "status": "done",
     "files": ["DEMO_VIDEO.md", "SUBMISSION.md"]
   },
   {

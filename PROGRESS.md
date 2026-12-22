@@ -84,3 +84,10 @@
   - `LICENSE` (MIT), `JUDGE_GUIDE.md` (~5-min verified runbook), `DEMO_VIDEO.md` (<3-min shot-by-shot script).
   - Typecheck clean (5 packages), `next build` green, 56 tests passing.
 - QUEUE: P5-T2, P6-T1 → done. 13/16.
+
+## 2026-12-22 — P6-T2 + P7-T1 — clean-clone verified, submission assets final (this commit)
+
+- **P6-T2**: `judge`/`setup`/`seed` one-command flow done earlier; **clean-clone simulation now PASSES** — fresh `git clone` → `pnpm install --frozen-lockfile` → 56 tests → package builds all green (an earlier attempt hit a transient host ENOSPC; freed disk to 6.5 GB and it passed). Docs updated (README/JUDGE_GUIDE).
+- **P7-T1**: `DEMO_VIDEO.md` (shot-by-shot <3-min script) and `SUBMISSION.md` finalized — status, verification table, on-chain evidence (asset SAC, deploy tx, funded accounts, multiple settlement tx hashes), run instructions, hosting note, limitations, and a **Human-only follow-ups** section.
+- **Secrets audit**: `.env` never tracked, `.env` + `data/store.json` gitignored; only fake test fixtures match secret patterns.
+- QUEUE: P6-T2, P7-T1 → done. 15/16. Remaining: P8-T1 final audit + tag v1.0.

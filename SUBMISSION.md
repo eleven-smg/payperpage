@@ -2,7 +2,9 @@
 
 **Stellar Hacks: Full Orbit** · deadline 2026-12-29 20:00 UTC · v1.0
 
-> Status: **in progress**. On-chain asset + funded wallets are live (see §On-chain evidence). Settlement tx hashes are appended by `pnpm run e2e` once the end-to-end loop is proven.
+> Status: **v1.0 — working product proven on Stellar testnet.** The full 402 → sign → verify →
+> settle → unlock loop settles real Soroban SAC transfers (see §On-chain evidence and §Verification).
+> Reproduce with `pnpm run setup && pnpm run e2e`.
 
 ## TL;DR
 
@@ -74,3 +76,36 @@ No deployment credentials were available in the build environment. `pnpm run jud
 ## Limitations
 
 See README → Limitations. Summary: testnet only; demo asset label; attribution of human/agent is header+UA best-effort; JSON-file store; facilitator sponsors fees and is trusted for receipts in v1 (receipts carry tx hashes verifiable independently).
+
+## Verification & evidence
+
+| Check | Result |
+|---|---|
+| Unit + integration tests (`pnpm test`) | **56 passing** (core 19, middleware 15, verifier 14, agent 8) |
+| Typecheck (`pnpm -r typecheck`) | clean across 5 packages |
+| Build (`pnpm -r build`, incl. `next build`) | green |
+| Real-testnet e2e (`pnpm run e2e`) | **PASS**, run repeatedly — human + agent settle, replay→409, token re-read→200 |
+| Web runtime smoke (prod build) | `/`, `/article/:slug`, `/dashboard` render; `POST /api/pay/:slug` settled real testnet tx `4a2a8a42a2f894a1…` |
+| CI (`.github/workflows/ci.yml`) | install → typecheck → build → test (unit) |
+| Clean clone | **passes** — fresh `git clone` → `pnpm install --frozen-lockfile` → 56 tests → package builds, all green (an earlier attempt hit a transient host ENOSPC; resolved by freeing disk) |
+
+Multiple confirmed settlement tx hashes across runs (all real, all on Stellar testnet):
+human `d75816f3…485d`, `6ed1a175…2025`; agent `a3b23dff…6004`, `e6600543…0df`; web-pay `4a2a8a42…`.
+Machine-readable proof: `data/e2e-evidence.json`.
+
+## Human-only follow-ups
+
+These need a human (credentials, a browser with a wallet, or a recording setup) and were implemented
+with the pre-approved fallbacks where possible:
+
+- **Public repo + push.** The portfolio orchestrator publishes the repo; the `Repo` link above is a
+  placeholder until then. Nothing in the build depends on it.
+- **Live hosting.** No deployment credentials were available, so the demo runs locally via
+  `pnpm run judge`. Hosting the Next.js app + verifier on any Node host is configuration-only
+  (README → Deployment).
+- **Demo video recording.** `DEMO_VIDEO.md` is a complete shot-by-shot script; the actual recording
+  needs a screen-capture setup.
+- **Official testnet USDC.** Circle's faucet is a reCAPTCHA web form; the demo uses our labeled
+  `TUSD` asset. `ASSET_MODE=official` switches to the official USDC SAC for anyone who holds it.
+- **Real browser wallet.** The one-click pay uses an embedded testnet key (D-004); a production
+  deployment swaps in Freighter / Stellar Wallets Kit behind the same adapter seam.
