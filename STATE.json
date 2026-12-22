@@ -1,11 +1,11 @@
 {
   "current_version": "v1.0",
-  "current_phase": "P7",
-  "current_task": "P7-T1",
+  "current_phase": "P8",
+  "current_task": "P8-T1",
   "last_commit": null,
-  "updated_at": "2026-12-22T22:20:00Z",
-  "test_status": "56-tests-pass; typecheck-clean; next-build-green; e2e-real-testnet-PASS-x3; web-smoke-PASS; clean-clone-PASS",
-  "next_up": "P8-T1",
+  "updated_at": "2026-12-22T22:35:00Z",
+  "test_status": "56-tests-pass; typecheck-clean; next-build-green; e2e-real-testnet-PASS-x3; web-smoke-PASS; clean-clone-PASS; agent-CLI-e2e-PASS",
+  "next_up": "COMPLETE",
   "blockers": [],
-  "notes": "P6-T2 + P7-T1 DONE. Clean-clone verified (install->56 tests->builds green). SUBMISSION.md + DEMO_VIDEO.md final. Secrets audit clean. 15/16 queue done. Remaining: P8-T1 final audit + tag v1.0 + DONE.md."
+  "notes": "P8-T1 DONE: final audit complete. 16/16 queue done. DONE.md written. Agent CLI verified end-to-end on testnet (tx 559b6337...). Docs aligned to TUSD labeling. Tagging v1.0. All Definition-of-Done items satisfied."
 }

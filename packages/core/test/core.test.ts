@@ -186,7 +186,7 @@ describe('stats', () => {
     payTo: 'GPAYTO',
     amountMicro: '20000',
     asset: 'CASSET',
-    assetCode: 'tUSDC',
+    assetCode: 'TUSD',
     network: 'stellar:testnet',
     txHash: 'tx1',
     ledger: 1,

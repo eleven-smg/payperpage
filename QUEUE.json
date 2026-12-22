@@ -172,7 +172,7 @@
     "spec": "Fresh-clone run, audit secrets, final green test + smoke, update all trackers, tag v1.0.",
     "acceptance": ["Fresh clone works", "No secrets in git history", "Tag v1.0 exists", "All docs consistent"],
     "depends_on": ["P7-T1"],
-    "status": "todo",
+    "status": "done",
     "files": []
   }
 ]

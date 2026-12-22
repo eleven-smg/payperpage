@@ -191,7 +191,8 @@ Set-Cookie: paywall_<articleId>=<jwt>; HttpOnly; SameSite=Lax; Path=/; Max-Age=8
 | Official testnet USDC | `USDC` | `GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5` | `CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA` |
 
 If official testnet USDC cannot be sourced for demo wallets, we deploy our own
-clearly-labelled `tUSDC` asset + SAC and document the deviation. **Never fake a settlement.**
+clearly-labelled `TUSD` (**Test USDC (TUSD)**) asset + SAC and document the deviation (done — see
+`DECISIONS.md` D-009/D-009a). **Never fake a settlement.**
 
 ## 8. Demo script (what the judge sees)
 
@@ -216,7 +217,7 @@ Scope is **frozen after P0**. New ideas go to `BACKLOG.md` only.
 |---|---|---|
 | Public x402 facilitator unavailable / needs API key | High | **We ship our own facilitator** in `apps/verifier` (the plan of record). Document as deliberate. |
 | `@x402/stellar` facilitator helpers incomplete | Medium | Implement `/settle` manually with `@stellar/stellar-sdk`: parse XDR, rebuild with our source, sign, `sendTransaction`. |
-| Official testnet USDC unobtainable | Medium | Issue `tUSDC` + deploy SAC; label everywhere "Test USDC (demo)". |
+| Official testnet USDC unobtainable | Medium | Issue `TUSD` + deploy SAC; label everywhere "Test USDC (TUSD)". |
 | Browser wallet extensions absent in judge env | High | Pre-funded embedded testnet keypair pool (server-seeded, client-side signing) behind a `WalletAdapter` interface. |
 | Testnet reset wipes accounts | Medium | `npm run fund` re-funds from `.env` keys without regenerating. |
 | No hosting credentials | Medium | `npm run judge` local one-command + documented live-link follow-up in `SUBMISSION.md`. |

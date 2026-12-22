@@ -91,3 +91,12 @@
 - **P7-T1**: `DEMO_VIDEO.md` (shot-by-shot <3-min script) and `SUBMISSION.md` finalized — status, verification table, on-chain evidence (asset SAC, deploy tx, funded accounts, multiple settlement tx hashes), run instructions, hosting note, limitations, and a **Human-only follow-ups** section.
 - **Secrets audit**: `.env` never tracked, `.env` + `data/store.json` gitignored; only fake test fixtures match secret patterns.
 - QUEUE: P6-T2, P7-T1 → done. 15/16. Remaining: P8-T1 final audit + tag v1.0.
+
+## 2026-12-22 — P8-T1 — final audit + v1.0 (this commit)
+
+- **Agent CLI end-to-end verified**: booted the verifier and ran the real `payperpage fetch` CLI
+  against a live paywalled route — it paid and unlocked on testnet (tx `559b6337…`). Last DoD gap closed.
+- Final verification: 56 tests passing, typecheck clean (5 packages), `next build` green.
+- Docs aligned to the executed **TUSD** labeling (MAP.md asset table + risk table, core test fixture).
+- Secrets audit clean; throwaway scripts removed; `DONE.md` written; `STATE.json next_up = COMPLETE`.
+- Tagged **v1.0**. QUEUE: P8-T1 → done. **16/16.**
