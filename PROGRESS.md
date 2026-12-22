@@ -56,3 +56,12 @@
 - `/api/stats` reflects 1 human + 1 agent; receipts recorded with tx hashes. Evidence in `data/e2e-evidence.json`; tx hashes recorded in `SUBMISSION.md`.
 - Passed twice in a row (idempotent re-runs mint fresh nonces/payments).
 - Tests: e2e is the integration proof; package unit tests still pending (next chunk).
+
+## 2026-12-22 — P2-T2/P2-T3/P3-T1/P3-T2 — package unit tests (this commit)
+
+- `packages/middleware/test/middleware.test.ts` — 15 tests: x402 v2 402 conformance (accepts[], PAYMENT-REQUIRED header), paid retry, paywall-token re-read, replay→409, verify/settle/unavailable error mapping, client-kind attribution, Express adapter (real server) and Next.js adapter.
+- `packages/agent/test/agent.test.ts` — 8 tests: requirement selection, spend guard, missing-secret, full 402→sign→retry→unlock with mocked fetch+payer, error passthrough.
+- `apps/verifier/test/verifier.test.ts` — 14 tests: /supported, /verify (valid/mismatch/malformed), /settle (receipt recorded + replay→409), /health, /api/config, /api/articles, /api/stats, /api/export.csv, receipts helpers.
+- Fixed `@payperpage/agent` 200-path to set `paymentAttempted: false` explicitly.
+- **Full suite: 56 tests passing** (core 19, middleware 15, verifier 14, agent 8). Builds green.
+- QUEUE: P2-T2, P2-T3, P3-T1, P3-T2 → done.

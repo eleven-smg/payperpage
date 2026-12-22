@@ -178,7 +178,15 @@ export async function fetchPaid(url: string, options: FetchPaidOptions = {}): Pr
 
   if (first.status === 200) {
     const extracted = extractResource(firstText, firstContentType);
-    return { ok: true, status: 200, url, contentType: firstContentType, ...extracted, access: 'paid' };
+    return {
+      ok: true,
+      status: 200,
+      url,
+      contentType: firstContentType,
+      ...extracted,
+      access: 'paid',
+      paymentAttempted: false,
+    };
   }
 
   if (first.status !== 402) {

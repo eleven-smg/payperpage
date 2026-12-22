@@ -1,11 +1,11 @@
 {
   "current_version": "v0.8",
   "current_phase": "P5",
-  "current_task": "P5-T1",
+  "current_task": "P5-T2",
   "last_commit": null,
-  "updated_at": "2026-12-22T18:35:00Z",
-  "test_status": "core-19-pass; e2e-real-testnet-PASS; builds-green",
-  "next_up": "P2-T3",
+  "updated_at": "2026-12-22T21:05:00Z",
+  "test_status": "56-tests-pass (core19/middleware15/verifier14/agent8); e2e-real-testnet-PASS; builds-green",
+  "next_up": "P4-T1",
   "blockers": [],
-  "notes": "P5-T1 DONE: real testnet 402->pay->verify->settle->unlock loop proven twice. Human tx d75816f3...485d (0.03 TUSD, ledger 6388557), agent tx a3b23dff...6004 (0.02 TUSD, ledger 6388559). Replay->409, token re-read->200. SAC CAOHCSKRIGRAM4QEQ3HPBJMU2YAZ3DTGVEAAHS24HMKQPLTZG6WDF6HU. Next: unit tests for middleware/verifier/agent (mark P2-T2/P2-T3/P3-T1/P3-T2 done once green), then P4 web demo+dashboard."
+  "notes": "P2-T2/P2-T3/P3-T1/P3-T2 DONE with unit tests (56 passing). P5-T1 e2e proven on real testnet (human tx d75816f3...485d, agent tx a3b23dff...6004). SAC CAOHCSKRIGRAM4QEQ3HPBJMU2YAZ3DTGVEAAHS24HMKQPLTZG6WDF6HU. Next: P4-T1 web demo blog + paywall UI, P4-T2 publisher dashboard, then P5-T2 bug bash, P6 CI/README, P7 video/submission."
 }

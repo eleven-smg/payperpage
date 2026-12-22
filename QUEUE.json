@@ -51,7 +51,7 @@
     "spec": "Express service implementing facilitator API for exact/stellar:testnet using @stellar/stellar-sdk; validate structure, auth entries, amount/payTo/asset/expiry; settle by rebuilding tx with facilitator source, signing, submitting, polling; fallback verifier for direct-transfer flow if needed.",
     "acceptance": ["GET /supported returns exact/stellar:testnet", "/verify rejects wrong amount/payTo/asset/expiry", "/settle produces real testnet tx hash", "Replay rejected", "Integration test with real testnet tx"],
     "depends_on": ["P1-T2", "P2-T1"],
-    "status": "in_progress",
+    "status": "done",
     "files": ["apps/verifier/src/*"]
   },
   {
@@ -62,7 +62,7 @@
     "spec": "@payperpage/middleware returning 402 with accepts, verifying via verifier, settling, issuing paywall token/cookie, idempotency, error codes. Unit tests with mocked verifier; integration tests for Express and Next.",
     "acceptance": ["402 payload matches x402 v2 shape (conformance test)", "Paid retry returns 200 + content + token", "Re-read with token returns 200 w/o payment", "Replay returns 409", "Both Express and Next tests pass"],
     "depends_on": ["P2-T1", "P2-T2"],
-    "status": "in_progress",
+    "status": "done",
     "files": ["packages/middleware/src/*"]
   },
   {
@@ -73,7 +73,7 @@
     "spec": "Verifier exposes /api/stats (totals, per-article, human/agent split), /api/receipts, /api/articles, /api/export.csv, /api/config, /api/paywall-token. Store records every settled receipt with txHash, payer, ledger.",
     "acceptance": ["Stats computed from store; tested", "CSV export has header + rows", "Human/agent classification via X-Client-Kind + UA", "Tests pass"],
     "depends_on": ["P2-T2"],
-    "status": "in_progress",
+    "status": "done",
     "files": ["apps/verifier/src/api.ts"]
   },
   {
@@ -84,7 +84,7 @@
     "spec": "CLI does GET, parses 402 accepts, builds+signed Soroban transfer auth entries, sends X-PAYMENT, prints content and tx hash, non-interactive with --json. Uses AGENT_SECRET_KEY.",
     "acceptance": ["Works end-to-end against local verifier+article on testnet", "Prints content + tx hash", "--json machine output", "Unit tests for 402 parsing"],
     "depends_on": ["P2-T2", "P2-T3"],
-    "status": "in_progress",
+    "status": "done",
     "files": ["packages/agent/src/*"]
   },
   {
