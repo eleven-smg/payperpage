@@ -1,11 +1,11 @@
 {
-  "current_version": "v0.8",
-  "current_phase": "P5",
-  "current_task": "P5-T2",
+  "current_version": "v0.5",
+  "current_phase": "P4",
+  "current_task": "P4-T2",
   "last_commit": null,
-  "updated_at": "2026-12-22T21:05:00Z",
-  "test_status": "56-tests-pass (core19/middleware15/verifier14/agent8); e2e-real-testnet-PASS; builds-green",
-  "next_up": "P4-T1",
+  "updated_at": "2026-12-22T21:40:00Z",
+  "test_status": "56-tests-pass; e2e-real-testnet-PASS; web-smoke-PASS (real pay tx 4a2a8a42...); builds-green",
+  "next_up": "P6-T1",
   "blockers": [],
-  "notes": "P2-T2/P2-T3/P3-T1/P3-T2 DONE with unit tests (56 passing). P5-T1 e2e proven on real testnet (human tx d75816f3...485d, agent tx a3b23dff...6004). SAC CAOHCSKRIGRAM4QEQ3HPBJMU2YAZ3DTGVEAAHS24HMKQPLTZG6WDF6HU. Next: P4-T1 web demo blog + paywall UI, P4-T2 publisher dashboard, then P5-T2 bug bash, P6 CI/README, P7 video/submission."
+  "notes": "P4-T1/P4-T2 DONE: demo blog + paywall UI + dashboard built, next build green, runtime smoke all-pass incl. real testnet web pay. Launch scripts dev/judge/seed/reset done. 11/16 queue done. Next: P6-T1 CI + README (submission-critical), then P6-T2 clean-clone, P7-T1 demo video + SUBMISSION finalize, P8-T1 audit."
 }

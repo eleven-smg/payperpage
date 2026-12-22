@@ -65,3 +65,12 @@
 - Fixed `@payperpage/agent` 200-path to set `paymentAttempted: false` explicitly.
 - **Full suite: 56 tests passing** (core 19, middleware 15, verifier 14, agent 8). Builds green.
 - QUEUE: P2-T2, P2-T3, P3-T1, P3-T2 → done.
+
+## 2026-12-22 — P4-T1/P4-T2 — demo blog, paywall UI, dashboard + launch scripts (this commit)
+
+- `apps/web`: root layout (header/nav/footer), home page (hero + 5-article grid + how-it-works + agent callout), article page (preview + client paywall card + agent-metadata kv), publisher dashboard (earnings/payments/views stat cards, human-vs-agent split bar, per-article + receipts tables with tx links, payout/asset panel, CSV export).
+- Client `Paywall` component: fetches the resource, shows the **live 402 challenge JSON**, one-click demo-wallet pay, reveals content + settlement tx hash/explorer link.
+- Fixed two pre-existing type errors in `app/api/content/[slug]/route.ts` (`HeaderLike.get` nullability, `receipt.payTo` → `cfg.publisherAddress`).
+- Launch scripts: `scripts/dev.ts`, `scripts/judge.ts`, `scripts/seed.ts`, `scripts/reset.ts`, shared `scripts/lib/runstack.ts`.
+- **Runtime smoke test (production build) — all passed**: `/`, `/article/:slug`, `/dashboard` render (200); `/api/content/:slug` → 402 + x402; `POST /api/pay/:slug` **settled a real testnet tx `4a2a8a42a2f894a1…`**; paywall-cookie re-read → 200.
+- `next build` green; QUEUE: P4-T1, P4-T2 → done.

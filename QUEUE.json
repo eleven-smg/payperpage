@@ -95,7 +95,7 @@
     "spec": "Next.js App Router site: index, article page with paywall card showing live 402 JSON, pay button signed by embedded testnet keypair, reveals content, shows tx hash + explorer link, agent-readable metadata.",
     "acceptance": ["5 articles with different prices", "Pay click settles on testnet and reveals content", "402 JSON visible", "Token cookie allows re-read", "Build passes"],
     "depends_on": ["P2-T3", "P3-T1"],
-    "status": "todo",
+    "status": "done",
     "files": ["apps/web/*"]
   },
   {
@@ -106,7 +106,7 @@
     "spec": "Dashboard page reading verifier stats: total earnings, per-article views/earnings, human vs agent split, recent receipts with tx hashes, payout address, CSV export link.",
     "acceptance": ["Renders live stats", "Tx links to stellar.expert testnet", "CSV export downloads", "Tests/build pass"],
     "depends_on": ["P3-T1", "P4-T1"],
-    "status": "todo",
+    "status": "done",
     "files": ["apps/web/app/dashboard/*"]
   },
   {

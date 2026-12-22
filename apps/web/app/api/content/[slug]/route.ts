@@ -43,8 +43,9 @@ function engineOptions(): PaywallOptions {
       const slug = new URL(req.url).pathname.split('/').filter(Boolean).pop() ?? '';
       const article = getCatalog().find((a) => a.slug === slug);
       if (!article) return null;
-      const kind = classifyClientKind(req.headers.get(HEADERS.clientKind), req.headers.get('user-agent'));
-      void recordView(article.slug, kind, req.headers.get('user-agent'));
+      const userAgent = req.headers.get('user-agent') ?? null;
+      const kind = classifyClientKind(req.headers.get(HEADERS.clientKind), userAgent);
+      void recordView(article.slug, kind, userAgent);
       return {
         key: article.id,
         slug: article.slug,
@@ -98,7 +99,7 @@ function handler(
           txHash: receipt.txHash,
           network: receipt.network,
           payer: receipt.payer,
-          payTo: receipt.payTo,
+          payTo: cfg.publisherAddress,
           amountMicro: receipt.amountMicro,
           amountUsd: formatUsd(receipt.amountMicro),
           assetCode: cfg.assetCode,
