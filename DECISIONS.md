@@ -40,6 +40,16 @@ Newest at bottom. Each: context → decision → consequence.
 **Decision:** `X-Client-Kind: agent|human` request header (set by `@payperpage/agent`); fallback UA heuristics. Stored on receipt; drives dashboard split.
 **Consequence:** Honest for our demo client; documented as best-effort attribution.
 
+## D-009 — Asset resolution (executes D-003)
+**Context:** Circle's testnet faucet (only source of official testnet USDC) is a reCAPTCHA web form with no API; the official issuer has no public distribution faucet. No official USDC could be obtained programmatically.
+**Decision:** P1-T2 deploys our own **test asset `tUSDC`** (issuer keypair we control, 7 decimals) and its **Stellar Asset Contract (SAC)** on testnet; labels everywhere: **"Test USDC (demo)" / `tUSDC`**. `ASSET_MODE=official` switches to the official testnet USDC SAC (`CBIELTK6...`) when a publisher/agent holds official USDC — zero code change.
+**Consequence:** All settlements are real on-chain SAC transfers of a testnet-issued asset we control (we can mint to demo wallets). README + SUBMISSION state clearly it is not official USDC.
+
+## D-010 — Reuse `@x402/stellar` primitives for protocol fidelity
+**Context:** Auth-entry construction (client) and facilitator verify/settle (fixed-point auth checks, expiry, simulation, rebuild) are subtle; the official `@x402/stellar@2.34` package implements the `exact` scheme per spec.
+**Decision:** `apps/verifier` binds `@x402/stellar`'s facilitator `ExactStellarScheme` into a thin HTTP facilitator API + our receipts/stats layer. `packages/agent` and the browser use `@x402/stellar`'s client `ExactStellarScheme`. `packages/middleware` is **our own** implementation: it emits the 402 (`x402Version:2`), validates tokens, enforces idempotency, and delegates verify/settle to any facilitator URL over HTTP.
+**Consequence:** Wire compatibility by construction (conformance tests assert our 402 matches what `@x402/stellar`'s server emits); our differentiation is the paywall + dashboard + agent product, not re-implementing XDR parsing.
+
 ## Assumptions log
 - A-001: Testnet friendbot reachable from build env.
 - A-002: `@stellar/stellar-sdk` v14+ has `rpc` + `TransactionBuilder` + `authorizeEntry` helpers needed.

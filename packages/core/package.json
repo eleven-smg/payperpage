@@ -13,9 +13,11 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "build": "tsup src/index.ts --format esm --dts --clean",
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -23,7 +25,6 @@
     "dotenv": "^16.4.7"
   },
   "devDependencies": {
-    "tsup": "^8.3.5",
     "typescript": "^5.7.2",
     "vitest": "^3.0.5"
   }

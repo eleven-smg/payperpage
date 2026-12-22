@@ -115,6 +115,7 @@ export type PaywallOutcome =
       headers: Record<string, string>;
     }
   | { kind: 'not_found'; status: 404; body: { error: 'article_not_found' }; headers: Record<string, string> }
+  | { kind: 'unavailable'; status: 503; body: { error: 'verifier_unavailable' }; headers: Record<string, string> }
   | { kind: 'conflict'; status: 409; body: { error: 'payment_already_used' }; headers: Record<string, string> };
 
 function readCookie(cookieHeader: string | null | undefined, name: string): string | null {
@@ -250,8 +251,11 @@ export class PaywallEngine {
       if (!res.ok) {
         const obj = (json ?? {}) as Record<string, unknown>;
         const reason = String(obj.errorReason ?? obj.invalidReason ?? obj.error ?? '');
-        if (reason === 'payment_already_used' || res.status === 409) {
+        if (res.status === 409 || reason === 'payment_already_used') {
           return { ok: false, code: 'payment_already_used', detail: reason || undefined };
+        }
+        if (res.status >= 500) {
+          return { ok: false, code: 'verifier_unavailable', detail: reason || `facilitator ${res.status}` };
         }
         if (path === '/verify') {
           return { ok: false, code: 'payment_verification_failed', detail: reason || `facilitator ${res.status}` };
@@ -327,10 +331,23 @@ export class PaywallEngine {
       this.inFlight.set(paymentKey, settlementPromise);
     }
     const result = await settlementPromise;
+    this.inFlight.delete(paymentKey);
 
     if ('error' in result) {
       if (result.error === 'payment_already_used') {
         return { kind: 'conflict', status: 409, body: { error: 'payment_already_used' }, headers: { ...JSON_HEADERS, 'cache-control': 'no-store' } };
+      }
+      if (result.error === 'verifier_unavailable') {
+        return {
+          kind: 'unavailable',
+          status: 503,
+          body: { error: 'verifier_unavailable' },
+          headers: {
+            ...JSON_HEADERS,
+            'cache-control': 'no-store',
+            ...(result.detail ? { 'x-payperpage-detail': result.detail.slice(0, 200) } : {}),
+          },
+        };
       }
       return this.paymentRequired(resource, req, result.error, result.detail);
     }

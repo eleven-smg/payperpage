@@ -13,3 +13,5 @@ coverage/
 *.log
 .tmp/
 .turbo/
+
+Microsoft/

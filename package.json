@@ -23,11 +23,11 @@
     "test:watch": "vitest",
     "typecheck": "pnpm -r --if-present typecheck",
     "agent": "tsx packages/agent/src/cli.ts",
-    "stamp": "tsx scripts/stamp.ts"
+    "mcp": "tsx packages/agent/src/mcp.ts",
+    "reset": "tsx scripts/reset.ts"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "tsup": "^8.3.5",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vitest": "^3.0.5"
