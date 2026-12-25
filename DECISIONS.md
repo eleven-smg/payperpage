@@ -62,3 +62,6 @@ Newest at bottom. Each: context → decision → consequence.
 - A-002: `@stellar/stellar-sdk` v14+ has `rpc` + `TransactionBuilder` + `authorizeEntry` helpers needed.
 - A-003: Node 24 built-in `fetch`, `crypto`, `node:test`-free (vitest).
 - A-004: Testnet resets periodically; `npm run fund` restores.
+
+## Update (final asset naming) ? supersedes the wording in D-003
+**Final:** the demo asset is issued and labeled **"Test USDC (TUSD)"** with symbol **TUSD** across the code, docs, UI, and SUBMISSION. Earlier planning notes in D-003/QUEUE said "tUSDC" / "Test USDC (demo)"; the identifier `tUSDC` appears only in that historical decision text and is not used in the shipped product.

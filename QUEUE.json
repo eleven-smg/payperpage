@@ -5,10 +5,22 @@
     "version": "v0.1",
     "title": "Lock plan: MAP/QUEUE/STATE/PROGRESS/DECISIONS/BACKLOG/SUBMISSION",
     "spec": "Create planning and tracking files defining scope, architecture, protocol, fallbacks, and Definition of Done.",
-    "acceptance": ["All 7 files exist in repo root", "git initialized and committed", "Scope frozen in MAP §9"],
+    "acceptance": [
+      "All 7 files exist in repo root",
+      "git initialized and committed",
+      "Scope frozen in MAP §9"
+    ],
     "depends_on": [],
     "status": "done",
-    "files": ["MAP.md", "QUEUE.json", "STATE.json", "PROGRESS.md", "DECISIONS.md", "BACKLOG.md", "SUBMISSION.md"]
+    "files": [
+      "MAP.md",
+      "QUEUE.json",
+      "STATE.json",
+      "PROGRESS.md",
+      "DECISIONS.md",
+      "BACKLOG.md",
+      "SUBMISSION.md"
+    ]
   },
   {
     "id": "P1-T1",
@@ -16,21 +28,44 @@
     "version": "v0.1",
     "title": "pnpm monorepo skeleton + toolchain (tsx, vitest, tsc) builds",
     "spec": "Create pnpm workspace with packages/core, packages/middleware, packages/agent, apps/verifier, apps/web. Shared tsconfig base, vitest config, lint/format scripts.",
-    "acceptance": ["pnpm -r build passes on empty packages", "pnpm test runs vitest", "root scripts: dev, build, test, setup, seed, judge"],
-    "depends_on": ["P0-T1"],
+    "acceptance": [
+      "pnpm -r build passes on empty packages",
+      "pnpm test runs vitest",
+      "root scripts: dev, build, test, setup, seed, judge"
+    ],
+    "depends_on": [
+      "P0-T1"
+    ],
     "status": "done",
-    "files": ["package.json", "pnpm-workspace.yaml", "tsconfig.base.json", ".gitignore", ".env.example"]
+    "files": [
+      "package.json",
+      "pnpm-workspace.yaml",
+      "tsconfig.base.json",
+      ".gitignore",
+      ".env.example"
+    ]
   },
   {
     "id": "P1-T2",
     "phase": "P1",
     "version": "v0.1",
     "title": "Testnet keygen + asset verification + fund script",
-    "spec": "Generate facilitator/publisher/demo-wallet keys into .env (gitignored), Friendbot fund, verify USDC SAC reachability on testnet, decide official USDC vs tUSDC fallback in DECISIONS.md.",
-    "acceptance": ["Keys created and funded on testnet (XLM)", "Asset SAC reached via Soroban RPC", "scripts/fund.ts re-funds after testnet reset", "Decision recorded"],
-    "depends_on": ["P1-T1"],
+    "spec": "Generate facilitator/publisher/demo-wallet keys into .env (gitignored), Friendbot fund, verify USDC SAC reachability on testnet, decide official USDC vs test-token fallback in DECISIONS.md.",
+    "acceptance": [
+      "Keys created and funded on testnet (XLM)",
+      "Asset SAC reached via Soroban RPC",
+      "scripts/fund.ts re-funds after testnet reset",
+      "Decision recorded"
+    ],
+    "depends_on": [
+      "P1-T1"
+    ],
     "status": "done",
-    "files": ["scripts/gen-keys.ts", "scripts/fund.ts", "DECISIONS.md"]
+    "files": [
+      "scripts/gen-keys.ts",
+      "scripts/fund.ts",
+      "DECISIONS.md"
+    ]
   },
   {
     "id": "P2-T1",
@@ -38,10 +73,17 @@
     "version": "v0.2",
     "title": "core: x402 types, 402 builder, error codes, paywall JWT, pricing, store",
     "spec": "@payperpage/core with x402 v2 PaymentRequired/PaymentPayload/SettlementResponse types, builder for accepts[], error code registry, HS256 paywall token sign/verify, micro-USDC pricing helpers, JSON-file store with atomic writes.",
-    "acceptance": ["Unit tests for 402 builder, token sign/verify/expiry, pricing", "Types exported and documented"],
-    "depends_on": ["P1-T1"],
+    "acceptance": [
+      "Unit tests for 402 builder, token sign/verify/expiry, pricing",
+      "Types exported and documented"
+    ],
+    "depends_on": [
+      "P1-T1"
+    ],
     "status": "done",
-    "files": ["packages/core/src/*"]
+    "files": [
+      "packages/core/src/*"
+    ]
   },
   {
     "id": "P2-T2",
@@ -49,10 +91,21 @@
     "version": "v0.2",
     "title": "verifier: x402 facilitator (/verify,/settle,/supported) + own verifier",
     "spec": "Express service implementing facilitator API for exact/stellar:testnet using @stellar/stellar-sdk; validate structure, auth entries, amount/payTo/asset/expiry; settle by rebuilding tx with facilitator source, signing, submitting, polling; fallback verifier for direct-transfer flow if needed.",
-    "acceptance": ["GET /supported returns exact/stellar:testnet", "/verify rejects wrong amount/payTo/asset/expiry", "/settle produces real testnet tx hash", "Replay rejected", "Integration test with real testnet tx"],
-    "depends_on": ["P1-T2", "P2-T1"],
+    "acceptance": [
+      "GET /supported returns exact/stellar:testnet",
+      "/verify rejects wrong amount/payTo/asset/expiry",
+      "/settle produces real testnet tx hash",
+      "Replay rejected",
+      "Integration test with real testnet tx"
+    ],
+    "depends_on": [
+      "P1-T2",
+      "P2-T1"
+    ],
     "status": "done",
-    "files": ["apps/verifier/src/*"]
+    "files": [
+      "apps/verifier/src/*"
+    ]
   },
   {
     "id": "P2-T3",
@@ -60,10 +113,21 @@
     "version": "v0.2",
     "title": "middleware: Express paywall() + Next.js withPaywall() + tests",
     "spec": "@payperpage/middleware returning 402 with accepts, verifying via verifier, settling, issuing paywall token/cookie, idempotency, error codes. Unit tests with mocked verifier; integration tests for Express and Next.",
-    "acceptance": ["402 payload matches x402 v2 shape (conformance test)", "Paid retry returns 200 + content + token", "Re-read with token returns 200 w/o payment", "Replay returns 409", "Both Express and Next tests pass"],
-    "depends_on": ["P2-T1", "P2-T2"],
+    "acceptance": [
+      "402 payload matches x402 v2 shape (conformance test)",
+      "Paid retry returns 200 + content + token",
+      "Re-read with token returns 200 w/o payment",
+      "Replay returns 409",
+      "Both Express and Next tests pass"
+    ],
+    "depends_on": [
+      "P2-T1",
+      "P2-T2"
+    ],
     "status": "done",
-    "files": ["packages/middleware/src/*"]
+    "files": [
+      "packages/middleware/src/*"
+    ]
   },
   {
     "id": "P3-T1",
@@ -71,10 +135,19 @@
     "version": "v0.3",
     "title": "backend: receipts/stats/articles/CSV/config API in verifier",
     "spec": "Verifier exposes /api/stats (totals, per-article, human/agent split), /api/receipts, /api/articles, /api/export.csv, /api/config, /api/paywall-token. Store records every settled receipt with txHash, payer, ledger.",
-    "acceptance": ["Stats computed from store; tested", "CSV export has header + rows", "Human/agent classification via X-Client-Kind + UA", "Tests pass"],
-    "depends_on": ["P2-T2"],
+    "acceptance": [
+      "Stats computed from store; tested",
+      "CSV export has header + rows",
+      "Human/agent classification via X-Client-Kind + UA",
+      "Tests pass"
+    ],
+    "depends_on": [
+      "P2-T2"
+    ],
     "status": "done",
-    "files": ["apps/verifier/src/api.ts"]
+    "files": [
+      "apps/verifier/src/api.ts"
+    ]
   },
   {
     "id": "P3-T2",
@@ -82,10 +155,20 @@
     "version": "v0.3",
     "title": "agent: @payperpage/agent CLI `payperpage fetch <url>`",
     "spec": "CLI does GET, parses 402 accepts, builds+signed Soroban transfer auth entries, sends X-PAYMENT, prints content and tx hash, non-interactive with --json. Uses AGENT_SECRET_KEY.",
-    "acceptance": ["Works end-to-end against local verifier+article on testnet", "Prints content + tx hash", "--json machine output", "Unit tests for 402 parsing"],
-    "depends_on": ["P2-T2", "P2-T3"],
+    "acceptance": [
+      "Works end-to-end against local verifier+article on testnet",
+      "Prints content + tx hash",
+      "--json machine output",
+      "Unit tests for 402 parsing"
+    ],
+    "depends_on": [
+      "P2-T2",
+      "P2-T3"
+    ],
     "status": "done",
-    "files": ["packages/agent/src/*"]
+    "files": [
+      "packages/agent/src/*"
+    ]
   },
   {
     "id": "P4-T1",
@@ -93,10 +176,21 @@
     "version": "v0.5",
     "title": "web: demo blog (5 articles) + paywall UI + embedded demo wallet",
     "spec": "Next.js App Router site: index, article page with paywall card showing live 402 JSON, pay button signed by embedded testnet keypair, reveals content, shows tx hash + explorer link, agent-readable metadata.",
-    "acceptance": ["5 articles with different prices", "Pay click settles on testnet and reveals content", "402 JSON visible", "Token cookie allows re-read", "Build passes"],
-    "depends_on": ["P2-T3", "P3-T1"],
+    "acceptance": [
+      "5 articles with different prices",
+      "Pay click settles on testnet and reveals content",
+      "402 JSON visible",
+      "Token cookie allows re-read",
+      "Build passes"
+    ],
+    "depends_on": [
+      "P2-T3",
+      "P3-T1"
+    ],
     "status": "done",
-    "files": ["apps/web/*"]
+    "files": [
+      "apps/web/*"
+    ]
   },
   {
     "id": "P4-T2",
@@ -104,10 +198,20 @@
     "version": "v0.5",
     "title": "web: publisher dashboard",
     "spec": "Dashboard page reading verifier stats: total earnings, per-article views/earnings, human vs agent split, recent receipts with tx hashes, payout address, CSV export link.",
-    "acceptance": ["Renders live stats", "Tx links to stellar.expert testnet", "CSV export downloads", "Tests/build pass"],
-    "depends_on": ["P3-T1", "P4-T1"],
+    "acceptance": [
+      "Renders live stats",
+      "Tx links to stellar.expert testnet",
+      "CSV export downloads",
+      "Tests/build pass"
+    ],
+    "depends_on": [
+      "P3-T1",
+      "P4-T1"
+    ],
     "status": "done",
-    "files": ["apps/web/app/dashboard/*"]
+    "files": [
+      "apps/web/app/dashboard/*"
+    ]
   },
   {
     "id": "P5-T1",
@@ -115,10 +219,20 @@
     "version": "v0.8",
     "title": "e2e testnet integration: human payment + agent payment",
     "spec": "scripts/e2e.ts boots services, runs a human-style browser payment (embedded wallet flow via API) and agent CLI payment against two articles, asserts dashboard reflects both with real tx hashes.",
-    "acceptance": ["Both payments settle on testnet", "Both tx hashes visible on horizon", "Dashboard stats reflect 1 human + 1 agent", "Re-run is idempotent-ish (new nonces)"],
-    "depends_on": ["P4-T2", "P3-T2"],
+    "acceptance": [
+      "Both payments settle on testnet",
+      "Both tx hashes visible on horizon",
+      "Dashboard stats reflect 1 human + 1 agent",
+      "Re-run is idempotent-ish (new nonces)"
+    ],
+    "depends_on": [
+      "P4-T2",
+      "P3-T2"
+    ],
     "status": "done",
-    "files": ["scripts/e2e.ts"]
+    "files": [
+      "scripts/e2e.ts"
+    ]
   },
   {
     "id": "P5-T2",
@@ -126,8 +240,14 @@
     "version": "v0.8",
     "title": "bug bash + hardening from e2e",
     "spec": "Fix issues found in e2e; ensure testnet reset recovery; friendly errors; timeouts.",
-    "acceptance": ["e2e green twice in a row", "No unhandled rejections", "npm test green"],
-    "depends_on": ["P5-T1"],
+    "acceptance": [
+      "e2e green twice in a row",
+      "No unhandled rejections",
+      "npm test green"
+    ],
+    "depends_on": [
+      "P5-T1"
+    ],
     "status": "done",
     "files": []
   },
@@ -137,10 +257,20 @@
     "version": "v1.0",
     "title": "CI + full test pass + README",
     "spec": "GitHub Actions workflow (install, build, test); README with architecture diagram, judge walkthrough, limitations, roadmap; CONTRIBUTING not needed.",
-    "acceptance": ["CI yaml present", "README complete", "npm test green", "Typecheck clean"],
-    "depends_on": ["P5-T2"],
+    "acceptance": [
+      "CI yaml present",
+      "README complete",
+      "npm test green",
+      "Typecheck clean"
+    ],
+    "depends_on": [
+      "P5-T2"
+    ],
     "status": "done",
-    "files": [".github/workflows/ci.yml", "README.md"]
+    "files": [
+      ".github/workflows/ci.yml",
+      "README.md"
+    ]
   },
   {
     "id": "P6-T2",
@@ -148,10 +278,19 @@
     "version": "v1.0",
     "title": "judge mode script + setup/seed one-command",
     "spec": "scripts/judge.ts boots services, checks health, prints walkthrough; npm run setup does install+deps+keys+seed; deterministic on clean clone.",
-    "acceptance": ["npm run judge works", "Clean-clone simulation passes", "Docs updated"],
-    "depends_on": ["P6-T1"],
+    "acceptance": [
+      "npm run judge works",
+      "Clean-clone simulation passes",
+      "Docs updated"
+    ],
+    "depends_on": [
+      "P6-T1"
+    ],
     "status": "done",
-    "files": ["scripts/judge.ts", "scripts/setup.ts"]
+    "files": [
+      "scripts/judge.ts",
+      "scripts/setup.ts"
+    ]
   },
   {
     "id": "P7-T1",
@@ -159,10 +298,19 @@
     "version": "v1.0",
     "title": "demo video script + submission assets",
     "spec": "DEMO_VIDEO.md script <3min (human pays article 1, agent pays article 2, dashboard shows both hashes); SUBMISSION.md with contract IDs, tx hashes, run instructions, limitations.",
-    "acceptance": ["Script timed and shot-by-shot", "SUBMISSION.md final", "All hashes verified"],
-    "depends_on": ["P6-T2"],
+    "acceptance": [
+      "Script timed and shot-by-shot",
+      "SUBMISSION.md final",
+      "All hashes verified"
+    ],
+    "depends_on": [
+      "P6-T2"
+    ],
     "status": "done",
-    "files": ["DEMO_VIDEO.md", "SUBMISSION.md"]
+    "files": [
+      "DEMO_VIDEO.md",
+      "SUBMISSION.md"
+    ]
   },
   {
     "id": "P8-T1",
@@ -170,8 +318,15 @@
     "version": "v1.1",
     "title": "buffer: judge verification + final audit",
     "spec": "Fresh-clone run, audit secrets, final green test + smoke, update all trackers, tag v1.0.",
-    "acceptance": ["Fresh clone works", "No secrets in git history", "Tag v1.0 exists", "All docs consistent"],
-    "depends_on": ["P7-T1"],
+    "acceptance": [
+      "Fresh clone works",
+      "No secrets in git history",
+      "Tag v1.0 exists",
+      "All docs consistent"
+    ],
+    "depends_on": [
+      "P7-T1"
+    ],
     "status": "done",
     "files": []
   }
