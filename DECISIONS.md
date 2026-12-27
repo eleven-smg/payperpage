@@ -16,6 +16,7 @@ Newest at bottom. Each: context → decision → consequence.
 **Context:** Demo wallets need USDC on testnet to pay. Official testnet USDC (`CBIELTK6...`) has no public faucet for arbitrary accounts.
 **Decision:** Verify obtainability in P1-T2. If unobtainable → issue `tUSDC` with dedicated issuer, deploy Stellar Asset Contract, label everywhere as "Test USDC (demo)", and keep `ASSET_MODE=official` switch.
 **Consequence:** All swaps are real on-chain SAC transfers on testnet; asset identity documented honestly in README/SUBMISSION.
+*(Superseded by D-009: final label is **Test USDC (TUSD)**, code `TUSD`.)*
 
 ## D-004 — Embedded demo wallet pool (server-seeded keys, client-side signing)
 **Context:** Judge environment may lack Freighter/other x402 Stellar wallets; wallet extensions require user setup.

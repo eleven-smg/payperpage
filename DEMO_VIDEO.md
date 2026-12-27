@@ -70,4 +70,4 @@ Stellar testnet settlement. Keep the terminal and browser visible; zoom into tx 
 ## Fallback if live settlement is slow on the day
 
 Use the pre-recorded `pnpm run e2e` output (it prints both tx hashes and the PASS line) and the
-`data/e2e-evidence.json` artifact as the "proof" segment, clearly labeled as the automated run.
+`evidence/e2e-evidence.json` artifact as the "proof" segment, clearly labeled as the automated run.

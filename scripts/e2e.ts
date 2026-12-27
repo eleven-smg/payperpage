@@ -11,7 +11,7 @@
  *
  *   pnpm run e2e
  *
- * Writes data/e2e-evidence.json for SUBMISSION.md. Testnet only.
+ * Writes evidence/e2e-evidence.json for SUBMISSION.md. Testnet only.
  */
 import { writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -245,7 +245,7 @@ async function main(): Promise<void> {
   console.log(`  token re-read (200):   ${tokenStatus === 200 ? 'YES' : `NO (${tokenStatus})`}`);
   console.log(`  RESULT: ${ok ? 'PASS ✅' : 'FAIL ❌'}`);
 
-  const outDir = path.join(root, 'data');
+  const outDir = path.join(root, 'evidence');
   mkdirSync(outDir, { recursive: true });
   const outFile = path.join(outDir, 'e2e-evidence.json');
   writeFileSync(

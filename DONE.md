@@ -34,7 +34,7 @@ The complete v1.0 scope is implemented, tested, and **proven end-to-end on real 
   (deploy tx `1b070c7a…8285`) — clearly labeled, **not official USDC**.
 - **Secrets:** `.env` never tracked; `.env` + `data/` gitignored; only fake test fixtures match secret patterns.
 
-Full, machine-readable proof: `data/e2e-evidence.json` and [`SUBMISSION.md`](./SUBMISSION.md).
+Full, machine-readable proof: [`evidence/e2e-evidence.json`](./evidence/e2e-evidence.json) and [`SUBMISSION.md`](./SUBMISSION.md).
 
 ## Run it
 

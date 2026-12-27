@@ -132,7 +132,7 @@ pnpm run e2e     # real Stellar testnet settlement (needs `pnpm run setup` first
 
 Unit tests cover x402 v2 402 conformance, paid retry, paywall tokens, replay rejection, the
 facilitator API, receipts/stats/CSV, requirement selection, and the spend guard. The e2e script
-proves the full loop on testnet with **real transaction hashes** and writes `data/e2e-evidence.json`.
+proves the full loop on testnet with **real transaction hashes** and writes `evidence/e2e-evidence.json`.
 
 ## Asset disclosure
 
@@ -143,7 +143,7 @@ an `ASSET_MODE=official` switch that points at the official testnet USDC SAC
 (`CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA`) for publishers/agents that hold it.
 
 On-chain evidence (asset SAC, deploy tx, funded accounts, settlement tx hashes) lives in
-[`SUBMISSION.md`](./SUBMISSION.md) and `data/e2e-evidence.json`.
+[`SUBMISSION.md`](./SUBMISSION.md) and [`evidence/e2e-evidence.json`](./evidence/e2e-evidence.json).
 
 ## Judge walkthrough (~3 minutes)
 
@@ -169,6 +169,9 @@ See [`JUDGE_GUIDE.md`](./JUDGE_GUIDE.md) and [`DEMO_VIDEO.md`](./DEMO_VIDEO.md) 
 - **JSON-file store** (atomic writes) behind a `Store` interface; Postgres/SQLite later.
 - **Facilitator-trusted receipts** in v1 — each receipt carries a tx hash verifiable independently
   on any explorer.
+- **Single-instance replay cache.** The paywall middleware keeps a short-lived in-process replay
+  cache; run one instance per paywall route or rely on the verifier's persistent replay store
+  (the durable backstop that rejects reused payloads with `409`).
 
 ## Roadmap
 

@@ -100,3 +100,20 @@
 - Docs aligned to the executed **TUSD** labeling (MAP.md asset table + risk table, core test fixture).
 - Secrets audit clean; throwaway scripts removed; `DONE.md` written; `STATE.json next_up = COMPLETE`.
 - Tagged **v1.0**. QUEUE: P8-T1 → done. **16/16.**
+
+## 2026-12-27 — Blind judge verification pass — 80/100 (BLOCK), fixable gaps fixed
+
+- **Blind judge sub-agent** (no chat history, read-only) scored **80/100 — BLOCK** (PASS requires 97–100):
+  - Working product **26/30** — real x402 v2 flow, 56/56 tests, Horizon-verified settlements (`d75816f3…`, `a3b23dff…`, deploy `1b070c7a…`), real web pages/UI; deductions: evidence artifact gitignored, no hosted demo/video/real wallet/official USDC.
+  - Innovation **18/25** — complete product layer over `@x402/stellar`/x402, not a new protocol (subjective ceiling).
+  - Market fit **19/25** — real publisher/AI-crawler pain framed well; testnet-only, no usage/ willingness-to-pay validation.
+  - Code quality **17/20** — strict typecheck clean (5 packages), real assertions, no secrets, all commits in window; deductions: process-local middleware replay cache, doc drift, evidence absent.
+  - Reference compared: `x402-foundation/x402`.
+- **Fixable judge-visible gaps fixed (this commit, no product-scope code changes):**
+  - Evidence artifact was gitignored (`data/`): committed `evidence/e2e-evidence.json`; `scripts/e2e.ts` now writes there; links updated in README, JUDGE_GUIDE, DEMO_VIDEO.md, DONE.md, SUBMISSION.md. Re-verified the committed run's hashes on Horizon (`6ed1a175…` ledger 6390570, `e6600543…` ledger 6390572).
+  - Stale docs/commands: SUBMISSION `npm run judge` → `pnpm run judge` and dead `SUBMISSION-NOTES` ref removed; MAP stale `npx payperpage fetch …/api/content/agentic-commerce` → `pnpm agent fetch …/the-agentic-web-needs-micropayments --json`, price $0.02→$0.03, curl API URL; DECISIONS D-003 marked superseded by D-009 (TUSD); README documented single-instance replay cache + durable verifier backstop.
+  - `main` fast-forwarded to branch tip; tag `v1.0` moved to final audit commit.
+- **Gaps remaining (not code-fixable, recorded in SUBMISSION.md §Human-only follow-ups):**
+  - HUMAN-ONLY: public repo push + real URL, live hosting, demo video recording, official testnet USDC (reCAPTCHA faucet), real browser wallet (Freighter/Wallet Kit).
+  - SUBJECTIVE: product-layer innovation over existing x402 Stellar scheme; testnet-only / no market validation.
+- Verification: **56 tests pass**, typecheck clean across 5 packages. Judge verdict remains **BLOCK 80/100** because human-only/subjective gaps keep it below 97; no further code changes made.

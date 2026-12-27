@@ -25,7 +25,7 @@ The wedge: publishers lose traffic to AI answers and readers hate subscriptions.
 | **Reader (human)** | "I want this one article, not a $12/mo subscription." | Demo blog paywall UI, embedded testnet wallet |
 | **AI agent / agent dev** | "My agent needs this source and must pay for it unattended." | 402 wire format, `payperpage fetch`, MCP `fetch_paid_url` |
 | **Publisher (indie blog, newsletter, data site)** | "Monetize AI + casual readers without ads or a paywall vendor." | `@payperpage/middleware`, dashboard, payout address |
-| **Judge** | "Show me it works, on-chain, in 3 minutes." | `npm run judge`, live tx hashes on stellar.expert |
+| **Judge** | "Show me it works, on-chain, in 3 minutes." | `pnpm run judge`, live tx hashes on stellar.expert |
 
 ## 3. Problem → solution
 
@@ -196,13 +196,13 @@ clearly-labelled `TUSD` (**Test USDC (TUSD)**) asset + SAC and document the devi
 
 ## 8. Demo script (what the judge sees)
 
-1. `npm run judge` — boots verifier + web, seeds demo wallets, prints URLs.
+1. `pnpm run judge` — boots verifier + web, seeds demo wallets, prints URLs.
 2. Open `/` → 5 articles, prices $0.01–$0.05, each with a "🤖 agent-readable" badge.
 3. Click article #1 → paywall card shows the **live 402 payload** (JSON, collapsible).
-4. Click **Pay $0.02** → demo wallet signs → content reveals → **tx hash link** to stellar.expert.
-5. Terminal: `npx payperpage fetch http://localhost:3000/api/content/agentic-commerce` → agent pays autonomously → prints markdown + tx hash.
+4. Click **Pay $0.03** → demo wallet signs → content reveals → **tx hash link** to stellar.expert.
+5. Terminal: `pnpm agent fetch http://localhost:3000/api/content/the-agentic-web-needs-micropayments --json` → agent pays autonomously → prints markdown + tx hash.
 6. Open `/dashboard` → total earnings, per-article table, **human vs agent split** now shows 1 human + 1 agent, both tx hashes clickable.
-7. `curl` the article URL → see raw `402` JSON. `curl` with `X-PAYWALL-TOKEN` → 200 without paying again.
+7. `curl http://localhost:3000/api/content/the-agentic-web-needs-micropayments` → see raw `402` JSON. `curl` with `X-PAYWALL-TOKEN` → 200 without paying again.
 
 ## 9. Scope lock (v1.0)
 
@@ -220,7 +220,7 @@ Scope is **frozen after P0**. New ideas go to `BACKLOG.md` only.
 | Official testnet USDC unobtainable | Medium | Issue `TUSD` + deploy SAC; label everywhere "Test USDC (TUSD)". |
 | Browser wallet extensions absent in judge env | High | Pre-funded embedded testnet keypair pool (server-seeded, client-side signing) behind a `WalletAdapter` interface. |
 | Testnet reset wipes accounts | Medium | `npm run fund` re-funds from `.env` keys without regenerating. |
-| No hosting credentials | Medium | `npm run judge` local one-command + documented live-link follow-up in `SUBMISSION.md`. |
+| No hosting credentials | Medium | `pnpm run judge` local one-command + documented live-link follow-up in `SUBMISSION.md`. |
 | Windows path/script quirks | Medium | All scripts Node-based (`tsx`), no bash-only tooling. |
 
 ## 11. Definition of Done (v1.0)

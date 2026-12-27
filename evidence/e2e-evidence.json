@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-22T21:55:19.726Z",
+  "network": "stellar:testnet",
+  "asset": {
+    "code": "TUSD",
+    "label": "Test USDC (TUSD)",
+    "sac": "CAOHCSKRIGRAM4QEQ3HPBJMU2YAZ3DTGVEAAHS24HMKQPLTZG6WDF6HU",
+    "issuer": "GAWSZRINWIDSSEEWMXDQYR6DCEUMGFULFFWXAFYBLA3R7CA775OYVN46"
+  },
+  "payments": [
+    {
+      "kind": "human",
+      "slug": "what-agentic-commerce-looks-like-in-2026",
+      "title": "What Agentic Commerce Looks Like in 2026",
+      "payer": "GBG7AGIYNASHG2WO6HO7DRTXZDKNMUBGUPNLNMMTXAQXJCGMFKRHBZMG",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "amountMicro": "300000",
+      "amountTusd": "$0.03",
+      "txHash": "6ed1a175ea92faba34c9150915ccfb329ae72c19e797a3c86edb85ceeaa22025",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/6ed1a175ea92faba34c9150915ccfb329ae72c19e797a3c86edb85ceeaa22025",
+      "onChain": true,
+      "ledger": 6390570
+    },
+    {
+      "kind": "agent",
+      "slug": "the-agentic-web-needs-micropayments",
+      "title": "The Agentic Web Needs Micropayments, Not Subscriptions",
+      "payer": "GANPXRTMPJMCNZN5RCMLJDC2P373E7H2VJIACUFRBBM6DYTMOBXZBHY3",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "amountMicro": "200000",
+      "amountTusd": "$0.02",
+      "txHash": "e6600543f77e2545514a6b013cecdd462fc1c1767f1fb57cee0421a4819ed0df",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/e6600543f77e2545514a6b013cecdd462fc1c1767f1fb57cee0421a4819ed0df",
+      "onChain": true,
+      "ledger": 6390572
+    }
+  ],
+  "checks": {
+    "humanOnChain": true,
+    "agentOnChain": true,
+    "humanReceiptRecorded": true,
+    "agentReceiptRecorded": true,
+    "replayRejected": true,
+    "tokenReread": true,
+    "totals": {
+      "earningsMicro": "1800000",
+      "payments": 7,
+      "humanPayments": 4,
+      "agentPayments": 3,
+      "views": 24,
+      "humanViews": 13,
+      "agentViews": 6,
+      "uniquePayers": 2
+    }
+  },
+  "pass": true
+}

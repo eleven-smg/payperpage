@@ -71,7 +71,7 @@ pnpm run e2e
 
 It boots the verifier, performs a human and an agent payment on testnet, asserts both tx hashes are
 confirmed on Horizon, that a replay is rejected (`409`), and that a paywall token allows a free
-re-read (`200`). It writes `data/e2e-evidence.json`.
+re-read (`200`). It writes `evidence/e2e-evidence.json`.
 
 ## On-chain evidence (from the build)
 
@@ -84,7 +84,7 @@ re-read (`200`). It writes `data/e2e-evidence.json`.
 | Example human settlement | `d75816f3f788367855a61e0d1bec63e0a20eb4e679f06529feb866d4272b485d` |
 | Example agent settlement | `a3b23dff42f05bcb200853884235fd49e1cabc7df78c2696921764ca402c6004` |
 
-Full, auto-generated evidence: [`SUBMISSION.md`](./SUBMISSION.md) and `data/e2e-evidence.json`.
+Full, auto-generated evidence: [`SUBMISSION.md`](./SUBMISSION.md) and [`evidence/e2e-evidence.json`](./evidence/e2e-evidence.json).
 
 ## Troubleshooting
 
