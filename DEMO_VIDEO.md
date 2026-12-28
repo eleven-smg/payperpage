@@ -54,7 +54,7 @@ Stellar testnet settlement. Keep the terminal and browser visible; zoom into tx 
 - **VO:** "PayPerPage: a drop-in x402 paywall for Express and Next.js, a reader experience for
   humans and agents, an autonomous agent CLI, and a publisher dashboard — settling real transfers on
   Stellar testnet. No subscriptions. No ads. Pay cents per page."
-- **On-screen text:** `github.com/<owner>/payperpage · Stellar Hacks: Full Orbit`
+- **On-screen text:** `github.com/eleven-smg/payperpage · Stellar Hacks: Full Orbit`
 
 ---
 

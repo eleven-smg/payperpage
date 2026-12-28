@@ -14,7 +14,7 @@ PayPerPage is x402 pay-per-page for publishers: a drop-in Express/Next.js paywal
 
 | Item | Value |
 |---|---|
-| Repo | `https://github.com/<owner>/payperpage` (push pending — see §Human-only follow-ups) |
+| Repo | <https://github.com/eleven-smg/payperpage> (public, `main` @ `c8d888c`) |
 | Live demo | local: `pnpm run judge` (hosting follow-up noted in §Hosting) |
 | Demo video | `DEMO_VIDEO.md` script; recording pending |
 | Network | Stellar Testnet (`Test SDF Network ; September 2015`) |
@@ -98,8 +98,8 @@ Machine-readable proof: [`evidence/e2e-evidence.json`](./evidence/e2e-evidence.j
 These need a human (credentials, a browser with a wallet, or a recording setup) and were implemented
 with the pre-approved fallbacks where possible:
 
-- **Public repo + push.** The portfolio orchestrator publishes the repo; the `Repo` link above is a
-  placeholder until then. Nothing in the build depends on it.
+- **Public repo + push.** Done — published by the portfolio orchestrator at
+  <https://github.com/eleven-smg/payperpage> (public; `main` is the default branch).
 - **Live hosting.** No deployment credentials were available, so the demo runs locally via
   `pnpm run judge`. Hosting the Next.js app + verifier on any Node host is configuration-only
   (README → Deployment).
