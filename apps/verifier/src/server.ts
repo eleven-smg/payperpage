@@ -27,10 +27,12 @@ async function fetchLedger(txHash: string): Promise<number | null> {
   }
 }
 
+const envMaxFee = Number.parseInt(process.env.PAYPERPAGE_MAX_FEE_STROOPS ?? '', 10);
 const facilitator = createStellarFacilitator({
   facilitatorSecret: cfg.facilitatorSecret,
   rpcUrl: cfg.rpcUrl,
   horizonUrl: cfg.horizonUrl,
+  ...(Number.isFinite(envMaxFee) && envMaxFee > 0 ? { maxTransactionFeeStroops: envMaxFee } : {}),
 });
 
 const app = createVerifierApp({

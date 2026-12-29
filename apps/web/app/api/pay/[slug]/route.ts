@@ -22,17 +22,13 @@ function cookieName(slug: string): string {
   return `paywall_${slug}`.replace(/[^A-Za-z0-9_-]/g, '_');
 }
 
-function originOf(req: Request): string {
-  const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host');
-  if (host) {
-    const proto = req.headers.get('x-forwarded-proto')?.split(',')[0]?.trim() || 'http';
-    return `${proto}://${host.split(',')[0]!.trim()}`;
-  }
-  try {
-    return new URL(req.url).origin;
-  } catch {
-    return `http://127.0.0.1:${serverConfig().webPort}`;
-  }
+/**
+ * Base URL for server-to-self calls to `/api/content/:slug`. Always use the
+ * loopback listener: behind a tunnel/proxy the public origin may be HTTPS or
+ * not resolvable from this process, and the content route lives in-process.
+ */
+function originOf(_req: Request): string {
+  return `http://127.0.0.1:${serverConfig().webPort}`;
 }
 
 export async function GET(

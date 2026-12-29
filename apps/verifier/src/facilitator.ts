@@ -15,7 +15,11 @@ export interface RealFacilitatorOptions {
   facilitatorSecret: string;
   rpcUrl?: string;
   horizonUrl?: string;
-  /** Safety ceiling for the settlement fee, in stroops. */
+  /**
+   * Safety ceiling for the settlement fee, in stroops. Testnet surge pricing can
+   * push the simulated inclusion fee above 50k stroops, so default to 500k
+   * (0.05 XLM) and allow an override via PAYPERPAGE_MAX_FEE_STROOPS.
+   */
   maxTransactionFeeStroops?: number;
 }
 
@@ -60,7 +64,7 @@ export function createStellarFacilitator(options: RealFacilitatorOptions): Facil
       horizonUrl: options.horizonUrl ?? 'https://horizon-testnet.stellar.org',
     },
     areFeesSponsored: true,
-    maxTransactionFeeStroops: options.maxTransactionFeeStroops ?? 50_000,
+    maxTransactionFeeStroops: options.maxTransactionFeeStroops ?? 500_000,
   });
   return {
     verify: (payload, requirements) =>
