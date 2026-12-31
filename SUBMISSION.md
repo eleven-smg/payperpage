@@ -15,7 +15,7 @@ PayPerPage is x402 pay-per-page for publishers: a drop-in Express/Next.js paywal
 | Item | Value |
 |---|---|
 | Repo | <https://github.com/eleven-smg/payperpage> (public, `main` @ `c8d888c`) |
-| Live demo | <https://1i6xr9-ip-105-117-22-247-free.tunnelmole.net> (ephemeral public tunnel; local `pnpm run judge` always works) |
+| Live demo | <https://9nd6ua-ip-197-210-71-100-free.tunnelmole.net> (ephemeral public tunnel; local `pnpm run judge` always works) |
 | Demo video | [`demo-video.mp4`](./demo-video.mp4) — 110 s, 1920x1080 H.264/AAC, narrated |
 | Network | Stellar Testnet (`Test SDF Network ; September 2015`) |
 

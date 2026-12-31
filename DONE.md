@@ -38,8 +38,8 @@ Full, machine-readable proof: [`evidence/e2e-evidence.json`](./evidence/e2e-evid
 
 ## Final delivery evidence
 
-- **Live demo:** <https://1i6xr9-ip-105-117-22-247-free.tunnelmole.net> (public tunnel to the production build + verifier; ephemeral tunnel, local `pnpm run judge` always works).
-- **Demo video:** [`demo-video.mp4`](./demo-video.mp4) — 110 s, 1920x1080 H.264/AAC, narrated; also served at `https://1i6xr9-ip-105-117-22-247-free.tunnelmole.net/demo-video.mp4`.
+- **Live demo:** <https://9nd6ua-ip-197-210-71-100-free.tunnelmole.net> (public tunnel to the production build + verifier; ephemeral tunnel, local `pnpm run judge` always works).
+- **Demo video:** [`demo-video.mp4`](./demo-video.mp4) — 110 s, 1920x1080 H.264/AAC, narrated; also served at `https://9nd6ua-ip-197-210-71-100-free.tunnelmole.net/demo-video.mp4`.
 - **Fresh e2e run:** `pnpm run e2e` PASS, 56 unit tests pass, typecheck clean.
 - **On-chain evidence (Stellar testnet, all `successful: true` on Horizon):**
   - Asset SAC deploy: `1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285` — [explorer](https://stellar.expert/explorer/testnet/tx/1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285)

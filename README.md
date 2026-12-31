@@ -160,7 +160,7 @@ See [`JUDGE_GUIDE.md`](./JUDGE_GUIDE.md) and [`DEMO_VIDEO.md`](./DEMO_VIDEO.md) 
 
 ## Live demo, video & evidence
 
-- **Live demo (public tunnel, ephemeral):** <https://1i6xr9-ip-105-117-22-247-free.tunnelmole.net> — runs the production Next.js app + self-hosted verifier on Stellar testnet.
+- **Live demo (public tunnel, ephemeral):** <https://9nd6ua-ip-197-210-71-100-free.tunnelmole.net> — runs the production Next.js app + self-hosted verifier on Stellar testnet.
 - **Demo video:** [`demo-video.mp4`](./demo-video.mp4) — 110 s, 1920x1080 H.264/AAC, narrated, recorded with the demo-video skill from the live app (landing, article, 402 paywall, real click-to-pay, dashboard/receipts, real agent CLI output).
 - **Screenshots:** [`docs/screenshots/`](./docs/screenshots).
 - **On-chain evidence (Stellar testnet, all `successful: true` on Horizon):**
