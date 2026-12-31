@@ -158,6 +158,19 @@ On-chain evidence (asset SAC, deploy tx, funded accounts, settlement tx hashes) 
 
 See [`JUDGE_GUIDE.md`](./JUDGE_GUIDE.md) and [`DEMO_VIDEO.md`](./DEMO_VIDEO.md) for the scripted run.
 
+## Live demo, video & evidence
+
+- **Live demo (public tunnel, ephemeral):** <https://rq5zai-ip-105-117-88-160-free.tunnelmole.net> — runs the production Next.js app + self-hosted verifier on Stellar testnet.
+- **Demo video:** [`demo-video.mp4`](./demo-video.mp4) — 110 s, 1920x1080 H.264/AAC, narrated, recorded with the demo-video skill from the live app (landing, article, 402 paywall, real click-to-pay, dashboard/receipts, real agent CLI output).
+- **Screenshots:** [`docs/screenshots/`](./docs/screenshots).
+- **On-chain evidence (Stellar testnet, all `successful: true` on Horizon):**
+  - Asset SAC deploy: `1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285` — [explorer](https://stellar.expert/explorer/testnet/tx/1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285)
+  - Human click-to-pay (web, tunnel): `1f868a8cd0c8f01322794c878ab5aea42c0100e2b6c14536a73a4b6777c6ae15` — [explorer](https://stellar.expert/explorer/testnet/tx/1f868a8cd0c8f01322794c878ab5aea42c0100e2b6c14536a73a4b6777c6ae15)
+  - Autonomous agent CLI: `7ad821698e328d45c8f1485187d2e8cc2e4907a14800081e309faabe5627045e` — [explorer](https://stellar.expert/explorer/testnet/tx/7ad821698e328d45c8f1485187d2e8cc2e4907a14800081e309faabe5627045e)
+  - Fresh e2e human settlement (ledger 6507991): `5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2` — [explorer](https://stellar.expert/explorer/testnet/tx/5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2)
+  - Fresh e2e agent settlement (ledger 6507994): `be08f81efe63c87a37f65673f095727c464f6688958f50d7a719972b3cf849dd` — [explorer](https://stellar.expert/explorer/testnet/tx/be08f81efe63c87a37f65673f095727c464f6688958f50d7a719972b3cf849dd)
+  - Demo-video human click-to-pay: `277435d2e679db8dcaede569c118fece1b4780b47aa744d18a35925f5b55a7cb` — [explorer](https://stellar.expert/explorer/testnet/tx/277435d2e679db8dcaede569c118fece1b4780b47aa744d18a35925f5b55a7cb)
+
 ## Limitations
 
 - **Testnet only.** No mainnet, no real funds.

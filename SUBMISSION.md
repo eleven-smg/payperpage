@@ -15,8 +15,8 @@ PayPerPage is x402 pay-per-page for publishers: a drop-in Express/Next.js paywal
 | Item | Value |
 |---|---|
 | Repo | <https://github.com/eleven-smg/payperpage> (public, `main` @ `c8d888c`) |
-| Live demo | local: `pnpm run judge` (hosting follow-up noted in §Hosting) |
-| Demo video | `DEMO_VIDEO.md` script; recording pending |
+| Live demo | <https://rq5zai-ip-105-117-88-160-free.tunnelmole.net> (ephemeral public tunnel; local `pnpm run judge` always works) |
+| Demo video | [`demo-video.mp4`](./demo-video.mp4) — 110 s, 1920x1080 H.264/AAC, narrated |
 | Network | Stellar Testnet (`Test SDF Network ; September 2015`) |
 
 ## On-chain evidence
@@ -68,6 +68,16 @@ pnpm run judge      # boots verifier + web, prints walkthrough
 ```
 
 See `README.md` for the 5-minute judge walkthrough and architecture.
+
+## Final on-chain evidence (2026-12-29)
+
+- **On-chain evidence (Stellar testnet, all `successful: true` on Horizon):**
+  - Asset SAC deploy: `1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285` — [explorer](https://stellar.expert/explorer/testnet/tx/1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285)
+  - Human click-to-pay (web, tunnel): `1f868a8cd0c8f01322794c878ab5aea42c0100e2b6c14536a73a4b6777c6ae15` — [explorer](https://stellar.expert/explorer/testnet/tx/1f868a8cd0c8f01322794c878ab5aea42c0100e2b6c14536a73a4b6777c6ae15)
+  - Autonomous agent CLI: `7ad821698e328d45c8f1485187d2e8cc2e4907a14800081e309faabe5627045e` — [explorer](https://stellar.expert/explorer/testnet/tx/7ad821698e328d45c8f1485187d2e8cc2e4907a14800081e309faabe5627045e)
+  - Fresh e2e human settlement (ledger 6507991): `5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2` — [explorer](https://stellar.expert/explorer/testnet/tx/5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2)
+  - Fresh e2e agent settlement (ledger 6507994): `be08f81efe63c87a37f65673f095727c464f6688958f50d7a719972b3cf849dd` — [explorer](https://stellar.expert/explorer/testnet/tx/be08f81efe63c87a37f65673f095727c464f6688958f50d7a719972b3cf849dd)
+  - Demo-video human click-to-pay: `277435d2e679db8dcaede569c118fece1b4780b47aa744d18a35925f5b55a7cb` — [explorer](https://stellar.expert/explorer/testnet/tx/277435d2e679db8dcaede569c118fece1b4780b47aa744d18a35925f5b55a7cb)
 
 ## Hosting note
 

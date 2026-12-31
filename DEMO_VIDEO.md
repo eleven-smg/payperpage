@@ -1,11 +1,21 @@
-# PayPerPage — Demo Video Script (< 3 minutes)
+# PayPerPage — Demo Video
 
-Target length **2:45**. Record at 1080p, screen + voiceover. Every on-screen transaction is a real
-Stellar testnet settlement. Keep the terminal and browser visible; zoom into tx hashes.
+**Delivered:** [`demo-video.mp4`](./demo-video.mp4) — 110 s, 1920x1080, 30 fps, H.264 + AAC, narrated with Windows SAPI voice "Zira", recorded with the `demo-video` skill (Playwright + auto red box/arrow highlights + burned-in captions).
 
-> Pre-req: `pnpm install && pnpm run setup && pnpm run judge` already running (verifier :4000, web :3000).
+Sections covered (9 recorded steps):
+1. Landing page — x402 pay-per-page pitch and how it works.
+2. Click "The Economics of Pay-Per-Page" article.
+3. Live 402 challenge — scheme exact, stellar:testnet, fees sponsored, price/asset/payTo.
+4. Click "Pay $0.05 & unlock" — demo wallet signs, facilitator settles on testnet (real tx `277435d2...a7cb`).
+5. Unlocked article with real transaction hash banner.
+6. Dashboard — live earnings, payments, views, human-vs-agent split.
+7. Recent receipts with explorer links (human + agent rows).
+8. Real autonomous agent CLI output card — command, paid JSON and real testnet tx `7ad82169...045e` (plus fresh e2e agent tx `be08f81e...49dd`).
+9. Outro — repo and live demo URL.
 
----
+The recording used `http://localhost:3000` for speed while the same production build was served publicly through the tunnel; the payment shown is a real Stellar testnet settlement.
+
+## Original script
 
 ## Shot list
 
