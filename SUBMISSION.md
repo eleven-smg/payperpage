@@ -1,22 +1,29 @@
 # PayPerPage — Submission
 
-**Stellar Hacks: Full Orbit** · deadline 2026-12-29 20:00 UTC · v1.0
+**Stellar Hacks: Full Orbit** · v1.0 · updated 2027-01-01
 
 > Status: **v1.0 — working product proven on Stellar testnet.** The full 402 → sign → verify →
-> settle → unlock loop settles real Soroban SAC transfers (see §On-chain evidence and §Verification).
-> Reproduce with `pnpm run setup && pnpm run e2e`.
+> settle → unlock loop settles real Soroban SAC transfers (see §On-chain evidence and
+> §Verification). Reproduce with `pnpm run setup && pnpm run e2e`.
 
 ## TL;DR
 
-PayPerPage is x402 pay-per-page for publishers: a drop-in Express/Next.js paywall middleware, a human+agent reader experience, an autonomous agent CLI, and a publisher dashboard — settling real Soroban SAC transfers of a clearly-labeled test asset (**Test USDC (TUSD)**) on Stellar testnet through a self-hosted x402 facilitator.
+PayPerPage is x402 pay-per-page for publishers: a drop-in Express/Next.js paywall middleware, a
+human + agent reader experience, an autonomous agent CLI + MCP tool, and a publisher dashboard —
+settling real Soroban SAC transfers of a clearly-labeled test asset (**Test USDC (TUSD)**) on
+Stellar testnet through a self-hosted x402 facilitator. A real Soroban receipt-registry contract
+is also deployed and exercised on testnet.
 
 ## Links
 
 | Item | Value |
 |---|---|
-| Repo | <https://github.com/eleven-smg/payperpage> (public, `main` @ `c8d888c`) |
-| Live demo | <https://9nd6ua-ip-197-210-71-100-free.tunnelmole.net> (ephemeral public tunnel; local `pnpm run judge` always works) |
-| Demo video | [`demo-video.mp4`](./demo-video.mp4) — 110 s, 1920x1080 H.264/AAC, narrated |
+| Repo | <https://github.com/eleven-smg/payperpage> (public, default branch `main`) |
+| Live demo | <https://cmefyk-ip-102-91-78-83-free.tunnelmole.net> (ephemeral public tunnel, verified 2027-01-01; local `pnpm run judge` always works) |
+| Demo video | [`demo-video.mp4`](./demo-video.mp4) — 110 s, 1920×1080 H.264/AAC, narrated; CDN mirror <https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4> |
+| DoraHacks BUIDL | <https://dorahacks.io/build/57816> |
+| DoraHacks proof JSON | [`docs/submission/dorahacks-submission.json`](./docs/submission/dorahacks-submission.json) |
+| DoraHacks screenshot | [`docs/submission/dorahacks-buidl.png`](./docs/submission/dorahacks-buidl.png) |
 | Network | Stellar Testnet (`Test SDF Network ; September 2015`) |
 
 ## On-chain evidence
@@ -32,7 +39,10 @@ PayPerPage is x402 pay-per-page for publishers: a drop-in Express/Next.js paywal
 | SAC contract ID | `CAOHCSKRIGRAM4QEQ3HPBJMU2YAZ3DTGVEAAHS24HMKQPLTZG6WDF6HU` |
 | SAC deploy tx | `1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285` |
 
-> The official testnet USDC SAC (`CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA`) is supported via `ASSET_MODE=official`, but Circle's faucet is a reCAPTCHA web form with no API, so the demo runs on our own clearly-labeled `TUSD` asset. All transfers below are real on-chain Soroban SAC transfers on Stellar testnet.
+> The official testnet USDC SAC (`CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA`) is
+> supported via `ASSET_MODE=official`, but Circle's faucet is a reCAPTCHA web form with no API,
+> so the demo runs on our own clearly-labeled `TUSD` asset. All transfers below are real on-chain
+> Soroban SAC transfers on Stellar testnet.
 
 ### Deployments (Stellar testnet)
 
@@ -46,16 +56,53 @@ PayPerPage is x402 pay-per-page for publishers: a drop-in Express/Next.js paywal
 | Demo wallet 2 | `GDWYYAIJ5AFRSFGAX5G7ZVYFGM5CNTE5FT3JMIIQ6RJWUKZZGRVBZKQA` | `1078179d7f4109b3…` |
 | Demo wallet 3 | `GBN2SUGULURA57MCIRIMGC27GMQFJG3EM32ESLTLQ3OUO7FFNDRIYUEN` | `b83431e7226b7c3e…` |
 
+### PayPerPageRegistry Soroban contract (new real testnet contract)
+
+Source: [`contracts/registry/src/lib.rs`](./contracts/registry/src/lib.rs) · artifact:
+[`contracts/registry/payperpage_registry.wasm`](./contracts/registry/payperpage_registry.wasm)
+(2,711 bytes) · machine-readable record: [`evidence/contracts.json`](./evidence/contracts.json).
+
+| Field | Value |
+|---|---|
+| Contract ID | `CCNMTUOWOOA2IF6CNRD3EQNOLLTDL75VCAXABWWF7NKNSS35GO2PTHJL` |
+| WASM hash | `bcb26c0c82442b7fe53829dc054072e0f3e1ddca06d3205116ba923e08be4deb` |
+| Upload WASM tx | `b2c99973cbe4d1b8bc4cfa11352cee66d9c89e6ff4ea231d7297ec0a4c995755` (ledger 6557182) |
+| Deploy contract tx | `188098865c9bd4aafe60344548f05bb430f3c89c85a4a122950f328fb697403b` (ledger 6557184) |
+| `record()` tx | `9d7eaf9367b9c7b5b9287f312335dab31ffccf9b0eb6ecb6eee8ac3e2b613fe8` (ledger 6557192) |
+| Reads | `count()` = `1`; `get(1)` returned the stored receipt |
+
+`record()` anchored a real settlement (`5813bb26…`, 300000 atomic TUSD, article
+`the-economics-of-pay-per-page`) and returned receipt id `1`. `get(1)` returned:
+
+```json
+{"amount":"300000","ledger":6557192,"pay_to":"GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO","payer":"GB34TW3WRME4CPUW4XFDKN7CMUHGTJQKYVR2QUB4MOSUICO2JXJ3KQDE","slug":"the-economics-of-pay-per-page","tx_hash":"5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2"}
+```
+
+The contract is an optional audit log; the v1.0 facilitator still writes receipts to its JSON
+store automatically. Automatic anchoring from the facilitator is a documented next step.
+
 ### Settlements
 
-Proven by `pnpm run e2e` (real testnet 402 → sign → facilitator verify → settle → unlock). Both transactions are confirmed on Stellar testnet Horizon; replay of the same payment is rejected with `409`, and the issued paywall token grants a free re-read (`200`). Machine-readable proof: [`evidence/e2e-evidence.json`](./evidence/e2e-evidence.json), committed from the latest automated run (`6ed1a175…`, `e6600543…`); the table below shows an earlier confirmed run.
+Latest `pnpm run e2e` run (committed in [`evidence/e2e-evidence.json`](./evidence/e2e-evidence.json),
+generated `2027-01-01T13:36:48.554Z`) settled two real testnet payments:
 
-| # | Article | Client | Amount (TUSD) | Tx hash | Explorer |
-|---|---|---|---|---|---|
-| 1 | what-agentic-commerce-looks-like-in-2026 | human (demo wallet) | 0.03 | `d75816f3f788367855a61e0d1bec63e0a20eb4e679f06529feb866d4272b485d` | [stellar.expert](https://stellar.expert/explorer/testnet/tx/d75816f3f788367855a61e0d1bec63e0a20eb4e679f06529feb866d4272b485d) |
-| 2 | the-agentic-web-needs-micropayments | agent (`@payperpage/agent`) | 0.02 | `a3b23dff42f05bcb200853884235fd49e1cabc7df78c2696921764ca402c6004` | [stellar.expert](https://stellar.expert/explorer/testnet/tx/a3b23dff42f05bcb200853884235fd49e1cabc7df78c2696921764ca402c6004) |
+| # | Article | Client | Amount (TUSD) | Tx hash | Ledger | Explorer |
+|---|---|---|---|---|---|---|
+| 1 | what-agentic-commerce-looks-like-in-2026 | human (demo wallet) | 0.03 | `f4b8b042417e3102aa14a0505d09021fd935054e70b2411c6aa38293f481811d` | 6557381 | [stellar.expert](https://stellar.expert/explorer/testnet/tx/f4b8b042417e3102aa14a0505d09021fd935054e70b2411c6aa38293f481811d) |
+| 2 | the-agentic-web-needs-micropayments | agent (`@payperpage/agent`) | 0.02 | `ef90cd70705e416a84476658af06f68217f4cbcfe70b04ffaa841a0168970442` | 6557387 | [stellar.expert](https://stellar.expert/explorer/testnet/tx/ef90cd70705e416a84476658af06f68217f4cbcfe70b04ffaa841a0168970442) |
 
-Ledgers: human 6388557, agent 6388559. Amounts are in the demo asset **Test USDC (TUSD)**, not official USDC.
+An earlier verified run (`1c8471d7…6f11` / `8ed53a62…dd79`, 2027-01-01T13:11:15Z) is archived
+in [`evidence/e2e-history.json`](./evidence/e2e-history.json) so its hashes stay re-verifiable.
+
+Replay of the same payment is rejected with `409`, and the issued paywall token grants a free
+re-read (`200`).
+
+**All referenced transactions:** `pnpm run verify-evidence` checked every hash in the store,
+current and historical e2e evidence, and contract deployment records against
+`horizon-testnet.stellar.org/transactions/:hash` and wrote [`evidence/tx-hashes.json`](./evidence/tx-hashes.json).
+Result: **23/23 unique transactions confirmed successful** — 19 settlement payments, 1 TUSD SAC
+deploy, and 3 registry contract transactions (upload, deploy, record). Each row includes ledger,
+closed-at timestamp, fee and explorer URL.
 
 ## Run instructions
 
@@ -63,59 +110,49 @@ Ledgers: human 6388557, agent 6388559. Amounts are in the demo asset **Test USDC
 git clone <repo> payperpage
 cd payperpage
 pnpm install
-pnpm run setup      # generates keys, funds on testnet, deploys/verifies asset, seeds articles
-pnpm run judge      # boots verifier + web, prints walkthrough
+pnpm run setup            # generates keys, funds on testnet, deploys/verifies asset, seeds articles
+pnpm run judge            # boots verifier + web, prints walkthrough
+pnpm run e2e              # optional: fresh real-testnet settlement proof
+pnpm run verify-evidence  # optional: re-verify all referenced tx hashes on Horizon
 ```
 
 See `README.md` for the 5-minute judge walkthrough and architecture.
-
-## Final on-chain evidence (2026-12-29)
-
-- **On-chain evidence (Stellar testnet, all `successful: true` on Horizon):**
-  - Asset SAC deploy: `1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285` — [explorer](https://stellar.expert/explorer/testnet/tx/1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285)
-  - Human click-to-pay (web, tunnel): `1f868a8cd0c8f01322794c878ab5aea42c0100e2b6c14536a73a4b6777c6ae15` — [explorer](https://stellar.expert/explorer/testnet/tx/1f868a8cd0c8f01322794c878ab5aea42c0100e2b6c14536a73a4b6777c6ae15)
-  - Autonomous agent CLI: `7ad821698e328d45c8f1485187d2e8cc2e4907a14800081e309faabe5627045e` — [explorer](https://stellar.expert/explorer/testnet/tx/7ad821698e328d45c8f1485187d2e8cc2e4907a14800081e309faabe5627045e)
-  - Fresh e2e human settlement (ledger 6507991): `5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2` — [explorer](https://stellar.expert/explorer/testnet/tx/5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2)
-  - Fresh e2e agent settlement (ledger 6507994): `be08f81efe63c87a37f65673f095727c464f6688958f50d7a719972b3cf849dd` — [explorer](https://stellar.expert/explorer/testnet/tx/be08f81efe63c87a37f65673f095727c464f6688958f50d7a719972b3cf849dd)
-  - Demo-video human click-to-pay: `277435d2e679db8dcaede569c118fece1b4780b47aa744d18a35925f5b55a7cb` — [explorer](https://stellar.expert/explorer/testnet/tx/277435d2e679db8dcaede569c118fece1b4780b47aa744d18a35925f5b55a7cb)
-
-## Hosting note
-
-No deployment credentials were available in the build environment. `pnpm run judge` runs the complete demo locally (two services, no Docker). Hosting the Next.js app + verifier on any Node host (Fly/Render/Vercel) is a configuration-only follow-up documented in README → Deployment.
-
-## Limitations
-
-See README → Limitations. Summary: testnet only; demo asset label; attribution of human/agent is header+UA best-effort; JSON-file store; facilitator sponsors fees and is trusted for receipts in v1 (receipts carry tx hashes verifiable independently).
 
 ## Verification & evidence
 
 | Check | Result |
 |---|---|
-| Unit + integration tests (`pnpm test`) | **56 passing** (core 19, middleware 15, verifier 14, agent 8) |
+| Unit + integration tests (`pnpm test`) | **62 passing across 5 files** (core 19, middleware 15, verifier 14, agent 8, web 6) |
 | Typecheck (`pnpm -r typecheck`) | clean across 5 packages |
 | Build (`pnpm -r build`, incl. `next build`) | green |
-| Real-testnet e2e (`pnpm run e2e`) | **PASS**, run repeatedly — human + agent settle, replay→409, token re-read→200 |
-| Web runtime smoke (prod build) | `/`, `/article/:slug`, `/dashboard` render; `POST /api/pay/:slug` settled real testnet tx `4a2a8a42a2f894a1…` |
+| Real-testnet e2e (`pnpm run e2e`) | **PASS** — human + agent settle, replay→409, token re-read→200 |
+| Horizon verification (`pnpm run verify-evidence`) | **23/23** unique transactions successful |
+| Registry contract | built to WASM, deployed, `record()` tx confirmed, `count()`/`get(1)` read-back verified |
+| Web runtime smoke (prod build) | `/`, `/article/:slug`, `/dashboard` render; 402 challenge advertises public tunnel URL; video served `video/mp4` |
+| DoraHacks BUIDL | #57816, application 63576, status 4, track 4848; description/demo URL/links updated to current live URL and 62-test/23-tx state; proof JSON + screenshot captured |
 | CI (`.github/workflows/ci.yml`) | install → typecheck → build → test (unit) |
-| Clean clone | **passes** — fresh `git clone` → `pnpm install --frozen-lockfile` → 56 tests → package builds, all green (an earlier attempt hit a transient host ENOSPC; resolved by freeing disk) |
+| Secrets audit | `.env` never tracked; only fake test fixtures match secret patterns |
 
-Multiple confirmed settlement tx hashes across runs (all real, all on Stellar testnet):
-human `d75816f3…485d`, `6ed1a175…2025`; agent `a3b23dff…6004`, `e6600543…0df`; web-pay `4a2a8a42…`.
-Machine-readable proof: [`evidence/e2e-evidence.json`](./evidence/e2e-evidence.json) (committed, generated by the latest `pnpm run e2e` run).
+## Hosting note
+
+The live demo runs through an ephemeral tunnelmole URL backed by the production Next.js app and
+self-hosted verifier on Stellar testnet. Tunnelmole assigns a new URL per launch, so the URL above
+must be rechecked before judging; `pnpm run judge` runs the complete demo locally (two services,
+no Docker). Durable hosting on a Node host is a configuration-only follow-up.
+
+## Limitations
+
+See README → Limitations. Summary: testnet only; demo asset label; attribution of human/agent is
+header+UA best-effort; JSON-file store; facilitator sponsors fees and is trusted for receipts in
+v1 (receipts carry independently verifiable tx hashes); registry contract is deployed and exercised
+but not yet called automatically by the facilitator; demo browser wallet is embedded testnet-only.
 
 ## Human-only follow-ups
 
-These need a human (credentials, a browser with a wallet, or a recording setup) and were implemented
-with the pre-approved fallbacks where possible:
-
-- **Public repo + push.** Done — published by the portfolio orchestrator at
-  <https://github.com/eleven-smg/payperpage> (public; `main` is the default branch).
-- **Live hosting.** No deployment credentials were available, so the demo runs locally via
-  `pnpm run judge`. Hosting the Next.js app + verifier on any Node host is configuration-only
-  (README → Deployment).
-- **Demo video recording.** `DEMO_VIDEO.md` is a complete shot-by-shot script; the actual recording
-  needs a screen-capture setup.
-- **Official testnet USDC.** Circle's faucet is a reCAPTCHA web form; the demo uses our labeled
-  `TUSD` asset. `ASSET_MODE=official` switches to the official USDC SAC for anyone who holds it.
-- **Real browser wallet.** The one-click pay uses an embedded testnet key (D-004); a production
-  deployment swaps in Freighter / Stellar Wallets Kit behind the same adapter seam.
+- **Durable hosting:** ephemeral tunnel works now; a persistent Node host needs account/credentials.
+- **Official testnet USDC:** Circle faucet is reCAPTCHA-gated; demo uses labeled `TUSD`;
+  `ASSET_MODE=official` points at the official SAC.
+- **Production browser wallet:** swap the embedded testnet demo key for Freighter / Stellar
+  Wallets Kit behind the existing adapter seam.
+- **Automatic registry anchoring:** call `record()` from the facilitator after settlement when
+  operational keys are configured.

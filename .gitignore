@@ -13,6 +13,7 @@ coverage/
 *.log
 .tmp/
 .turbo/
+contracts/registry/target/
 
 Microsoft/
 .demo-video-work/

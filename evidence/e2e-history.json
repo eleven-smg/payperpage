@@ -1,0 +1,62 @@
+{
+  "note": "Archived real-testnet e2e run. The live e2e-evidence.json is overwritten on each run; this keeps the earlier verified settlement hashes referenced by the repo so verify-evidence can re-check them on Horizon.",
+  "runs": [
+    {
+      "generatedAt": "2027-01-01T13:11:15.882Z",
+      "network": "stellar:testnet",
+      "asset": {
+        "code": "TUSD",
+        "label": "Test USDC (TUSD)",
+        "sac": "CAOHCSKRIGRAM4QEQ3HPBJMU2YAZ3DTGVEAAHS24HMKQPLTZG6WDF6HU",
+        "issuer": "GAWSZRINWIDSSEEWMXDQYR6DCEUMGFULFFWXAFYBLA3R7CA775OYVN46"
+      },
+      "payments": [
+        {
+          "kind": "human",
+          "slug": "what-agentic-commerce-looks-like-in-2026",
+          "title": "What Agentic Commerce Looks Like in 2026",
+          "payer": "GBG7AGIYNASHG2WO6HO7DRTXZDKNMUBGUPNLNMMTXAQXJCGMFKRHBZMG",
+          "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+          "amountMicro": "300000",
+          "amountTusd": "$0.03",
+          "txHash": "1c8471d7138f00211ab0dda7e7f6ec44908ef3e0d4ea3274327760aa6f966f11",
+          "explorerUrl": "https://stellar.expert/explorer/testnet/tx/1c8471d7138f00211ab0dda7e7f6ec44908ef3e0d4ea3274327760aa6f966f11",
+          "onChain": true,
+          "ledger": 6557080
+        },
+        {
+          "kind": "agent",
+          "slug": "the-agentic-web-needs-micropayments",
+          "title": "The Agentic Web Needs Micropayments, Not Subscriptions",
+          "payer": "GANPXRTMPJMCNZN5RCMLJDC2P373E7H2VJIACUFRBBM6DYTMOBXZBHY3",
+          "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+          "amountMicro": "200000",
+          "amountTusd": "$0.02",
+          "txHash": "8ed53a62a3eb5b60f6244561bb0acceaeedfeb2ad8015ab82a66a2778abadd79",
+          "explorerUrl": "https://stellar.expert/explorer/testnet/tx/8ed53a62a3eb5b60f6244561bb0acceaeedfeb2ad8015ab82a66a2778abadd79",
+          "onChain": true,
+          "ledger": 6557082
+        }
+      ],
+      "checks": {
+        "humanOnChain": true,
+        "agentOnChain": true,
+        "humanReceiptRecorded": true,
+        "agentReceiptRecorded": true,
+        "replayRejected": true,
+        "tokenReread": true,
+        "totals": {
+          "earningsMicro": "4400000",
+          "payments": 15,
+          "humanPayments": 9,
+          "agentPayments": 6,
+          "views": 69,
+          "humanViews": 39,
+          "agentViews": 16,
+          "uniquePayers": 2
+        }
+      },
+      "pass": true
+    }
+  ]
+}

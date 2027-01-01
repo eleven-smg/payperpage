@@ -1,0 +1,467 @@
+{
+  "generatedAt": "2027-01-01T13:38:30.428Z",
+  "network": "stellar:testnet",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "summary": {
+    "uniqueCandidates": 23,
+    "verifiedOnChain": 23,
+    "successful": 23,
+    "settlements": 19,
+    "deployTransactions": 1,
+    "registryTransactions": 3
+  },
+  "failed": [],
+  "transactions": [
+    {
+      "kind": "sac_deploy",
+      "label": "Test USDC (TUSD) SAC deploy",
+      "hash": "1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285",
+      "sources": [
+        "SUBMISSION.md asset SAC deploy"
+      ],
+      "ledger": 6387285,
+      "createdAt": "2026-12-22T17:21:22Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "174489329",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285"
+    },
+    {
+      "kind": "settlement",
+      "label": "Human click-to-pay",
+      "clientKind": "human",
+      "slug": "what-agentic-commerce-looks-like-in-2026",
+      "title": "What Agentic Commerce Looks Like in 2026",
+      "amountMicro": "300000",
+      "payer": "GBG7AGIYNASHG2WO6HO7DRTXZDKNMUBGUPNLNMMTXAQXJCGMFKRHBZMG",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "settledAt": "2026-12-22T18:51:49.587Z",
+      "hash": "8bc26d0ade8aa5fa31d4c08b24e107fe8ef1382f905f2cf57746de5d29f4c1a7",
+      "sources": [
+        "data/store.json"
+      ],
+      "ledger": 6388370,
+      "createdAt": "2026-12-22T18:51:47Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11680",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/8bc26d0ade8aa5fa31d4c08b24e107fe8ef1382f905f2cf57746de5d29f4c1a7"
+    },
+    {
+      "kind": "settlement",
+      "label": "Agent autonomous pay",
+      "clientKind": "agent",
+      "slug": "the-agentic-web-needs-micropayments",
+      "title": "The Agentic Web Needs Micropayments, Not Subscriptions",
+      "amountMicro": "200000",
+      "payer": "GANPXRTMPJMCNZN5RCMLJDC2P373E7H2VJIACUFRBBM6DYTMOBXZBHY3",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "settledAt": "2026-12-22T18:52:00.066Z",
+      "hash": "bdadee4af8062bef3c67642e4a28cfcdf81e8660a461c75150544dd9198d4f4e",
+      "sources": [
+        "data/store.json"
+      ],
+      "ledger": 6388372,
+      "createdAt": "2026-12-22T18:51:57Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11680",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/bdadee4af8062bef3c67642e4a28cfcdf81e8660a461c75150544dd9198d4f4e"
+    },
+    {
+      "kind": "settlement",
+      "label": "Human click-to-pay",
+      "clientKind": "human",
+      "slug": "what-agentic-commerce-looks-like-in-2026",
+      "title": "What Agentic Commerce Looks Like in 2026",
+      "amountMicro": "300000",
+      "payer": "GBG7AGIYNASHG2WO6HO7DRTXZDKNMUBGUPNLNMMTXAQXJCGMFKRHBZMG",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "settledAt": "2026-12-22T19:07:24.533Z",
+      "hash": "d75816f3f788367855a61e0d1bec63e0a20eb4e679f06529feb866d4272b485d",
+      "sources": [
+        "data/store.json"
+      ],
+      "ledger": 6388557,
+      "createdAt": "2026-12-22T19:07:22Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11681",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/d75816f3f788367855a61e0d1bec63e0a20eb4e679f06529feb866d4272b485d"
+    },
+    {
+      "kind": "settlement",
+      "label": "Agent autonomous pay",
+      "clientKind": "agent",
+      "slug": "the-agentic-web-needs-micropayments",
+      "title": "The Agentic Web Needs Micropayments, Not Subscriptions",
+      "amountMicro": "200000",
+      "payer": "GANPXRTMPJMCNZN5RCMLJDC2P373E7H2VJIACUFRBBM6DYTMOBXZBHY3",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "settledAt": "2026-12-22T19:07:35.009Z",
+      "hash": "a3b23dff42f05bcb200853884235fd49e1cabc7df78c2696921764ca402c6004",
+      "sources": [
+        "data/store.json"
+      ],
+      "ledger": 6388559,
+      "createdAt": "2026-12-22T19:07:32Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11681",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/a3b23dff42f05bcb200853884235fd49e1cabc7df78c2696921764ca402c6004"
+    },
+    {
+      "kind": "settlement",
+      "label": "Human click-to-pay",
+      "clientKind": "human",
+      "slug": "what-agentic-commerce-looks-like-in-2026",
+      "title": "What Agentic Commerce Looks Like in 2026",
+      "amountMicro": "300000",
+      "payer": "GBG7AGIYNASHG2WO6HO7DRTXZDKNMUBGUPNLNMMTXAQXJCGMFKRHBZMG",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "settledAt": "2026-12-22T21:21:15.099Z",
+      "hash": "4a2a8a42a2f894a10cc2aa03049b55ac9a513de767e7aaa85d2ff829b827ec79",
+      "sources": [
+        "data/store.json"
+      ],
+      "ledger": 6390163,
+      "createdAt": "2026-12-22T21:21:12Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11684",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4a2a8a42a2f894a10cc2aa03049b55ac9a513de767e7aaa85d2ff829b827ec79"
+    },
+    {
+      "kind": "settlement",
+      "label": "Human click-to-pay (e2e)",
+      "clientKind": "human",
+      "slug": "what-agentic-commerce-looks-like-in-2026",
+      "title": "What Agentic Commerce Looks Like in 2026",
+      "amountMicro": "300000",
+      "payer": "GBG7AGIYNASHG2WO6HO7DRTXZDKNMUBGUPNLNMMTXAQXJCGMFKRHBZMG",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "hash": "6ed1a175ea92faba34c9150915ccfb329ae72c19e797a3c86edb85ceeaa22025",
+      "sources": [
+        "evidence/e2e-evidence.json@c8d888c"
+      ],
+      "ledger": 6390570,
+      "createdAt": "2026-12-22T21:55:07Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11685",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/6ed1a175ea92faba34c9150915ccfb329ae72c19e797a3c86edb85ceeaa22025"
+    },
+    {
+      "kind": "settlement",
+      "label": "Agent autonomous pay (e2e)",
+      "clientKind": "agent",
+      "slug": "the-agentic-web-needs-micropayments",
+      "title": "The Agentic Web Needs Micropayments, Not Subscriptions",
+      "amountMicro": "200000",
+      "payer": "GANPXRTMPJMCNZN5RCMLJDC2P373E7H2VJIACUFRBBM6DYTMOBXZBHY3",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "hash": "e6600543f77e2545514a6b013cecdd462fc1c1767f1fb57cee0421a4819ed0df",
+      "sources": [
+        "evidence/e2e-evidence.json@c8d888c"
+      ],
+      "ledger": 6390572,
+      "createdAt": "2026-12-22T21:55:17Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11685",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/e6600543f77e2545514a6b013cecdd462fc1c1767f1fb57cee0421a4819ed0df"
+    },
+    {
+      "kind": "settlement",
+      "label": "Agent autonomous pay",
+      "clientKind": "agent",
+      "slug": "what-agentic-commerce-looks-like-in-2026",
+      "title": "What Agentic Commerce Looks Like in 2026",
+      "amountMicro": "300000",
+      "payer": "GANPXRTMPJMCNZN5RCMLJDC2P373E7H2VJIACUFRBBM6DYTMOBXZBHY3",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "settledAt": "2026-12-22T22:34:59.695Z",
+      "hash": "559b63371b423eed87823cc5e67e4d051fd6659129dbb42b0cd31edab150cd3a",
+      "sources": [
+        "data/store.json"
+      ],
+      "ledger": 6391048,
+      "createdAt": "2026-12-22T22:34:57Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11685",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/559b63371b423eed87823cc5e67e4d051fd6659129dbb42b0cd31edab150cd3a"
+    },
+    {
+      "kind": "settlement",
+      "label": "Agent autonomous pay",
+      "clientKind": "agent",
+      "slug": "the-agentic-web-needs-micropayments",
+      "title": "The Agentic Web Needs Micropayments, Not Subscriptions",
+      "amountMicro": "200000",
+      "payer": "GANPXRTMPJMCNZN5RCMLJDC2P373E7H2VJIACUFRBBM6DYTMOBXZBHY3",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "settledAt": "2026-12-29T12:42:23.424Z",
+      "hash": "7ad821698e328d45c8f1485187d2e8cc2e4907a14800081e309faabe5627045e",
+      "sources": [
+        "data/store.json"
+      ],
+      "ledger": 6504896,
+      "createdAt": "2026-12-29T12:42:21Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "79385",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/7ad821698e328d45c8f1485187d2e8cc2e4907a14800081e309faabe5627045e"
+    },
+    {
+      "kind": "settlement",
+      "label": "Human click-to-pay",
+      "clientKind": "human",
+      "slug": "the-economics-of-pay-per-page",
+      "title": "The Economics of Pay-Per-Page",
+      "amountMicro": "500000",
+      "payer": "GBG7AGIYNASHG2WO6HO7DRTXZDKNMUBGUPNLNMMTXAQXJCGMFKRHBZMG",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "settledAt": "2026-12-29T12:50:42.805Z",
+      "hash": "1f868a8cd0c8f01322794c878ab5aea42c0100e2b6c14536a73a4b6777c6ae15",
+      "sources": [
+        "data/store.json"
+      ],
+      "ledger": 6504996,
+      "createdAt": "2026-12-29T12:50:41Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11609",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/1f868a8cd0c8f01322794c878ab5aea42c0100e2b6c14536a73a4b6777c6ae15"
+    },
+    {
+      "kind": "settlement",
+      "label": "Human click-to-pay",
+      "clientKind": "human",
+      "slug": "stellar-x402-explained",
+      "title": "x402 on Stellar, Explained for Publishers",
+      "amountMicro": "100000",
+      "payer": "GBG7AGIYNASHG2WO6HO7DRTXZDKNMUBGUPNLNMMTXAQXJCGMFKRHBZMG",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "settledAt": "2026-12-29T12:55:53.040Z",
+      "hash": "37d3f45f7b15dde0c7cf7532b17b7249c94930a14ca6f2b77e62f17ea3b94cea",
+      "sources": [
+        "data/store.json"
+      ],
+      "ledger": 6505058,
+      "createdAt": "2026-12-29T12:55:51Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11609",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/37d3f45f7b15dde0c7cf7532b17b7249c94930a14ca6f2b77e62f17ea3b94cea"
+    },
+    {
+      "kind": "settlement",
+      "label": "Human click-to-pay (e2e)",
+      "clientKind": "human",
+      "slug": "what-agentic-commerce-looks-like-in-2026",
+      "title": "What Agentic Commerce Looks Like in 2026",
+      "amountMicro": "300000",
+      "payer": "GBG7AGIYNASHG2WO6HO7DRTXZDKNMUBGUPNLNMMTXAQXJCGMFKRHBZMG",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "hash": "5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2",
+      "sources": [
+        "evidence/e2e-evidence.json@26dceeb"
+      ],
+      "ledger": 6507991,
+      "createdAt": "2026-12-29T17:00:16Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11614",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2"
+    },
+    {
+      "kind": "settlement",
+      "label": "Agent autonomous pay (e2e)",
+      "clientKind": "agent",
+      "slug": "the-agentic-web-needs-micropayments",
+      "title": "The Agentic Web Needs Micropayments, Not Subscriptions",
+      "amountMicro": "200000",
+      "payer": "GANPXRTMPJMCNZN5RCMLJDC2P373E7H2VJIACUFRBBM6DYTMOBXZBHY3",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "hash": "be08f81efe63c87a37f65673f095727c464f6688958f50d7a719972b3cf849dd",
+      "sources": [
+        "evidence/e2e-evidence.json@26dceeb"
+      ],
+      "ledger": 6507994,
+      "createdAt": "2026-12-29T17:00:31Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11614",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/be08f81efe63c87a37f65673f095727c464f6688958f50d7a719972b3cf849dd"
+    },
+    {
+      "kind": "settlement",
+      "label": "Human click-to-pay",
+      "clientKind": "human",
+      "slug": "the-economics-of-pay-per-page",
+      "title": "The Economics of Pay-Per-Page",
+      "amountMicro": "500000",
+      "payer": "GBG7AGIYNASHG2WO6HO7DRTXZDKNMUBGUPNLNMMTXAQXJCGMFKRHBZMG",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "settledAt": "2026-12-29T17:13:13.191Z",
+      "hash": "005e3f8c88222700fe17f68f5d3d65ca754a26214244666c71e7c40426905bc2",
+      "sources": [
+        "data/store.json"
+      ],
+      "ledger": 6508146,
+      "createdAt": "2026-12-29T17:13:11Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11614",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/005e3f8c88222700fe17f68f5d3d65ca754a26214244666c71e7c40426905bc2"
+    },
+    {
+      "kind": "settlement",
+      "label": "Human click-to-pay",
+      "clientKind": "human",
+      "slug": "the-economics-of-pay-per-page",
+      "title": "The Economics of Pay-Per-Page",
+      "amountMicro": "500000",
+      "payer": "GBG7AGIYNASHG2WO6HO7DRTXZDKNMUBGUPNLNMMTXAQXJCGMFKRHBZMG",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "settledAt": "2026-12-29T17:15:53.752Z",
+      "hash": "277435d2e679db8dcaede560c118fece1b4780b47aa744d18a35925f5b55a7cb",
+      "sources": [
+        "data/store.json"
+      ],
+      "ledger": 6508178,
+      "createdAt": "2026-12-29T17:15:51Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11614",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/277435d2e679db8dcaede560c118fece1b4780b47aa744d18a35925f5b55a7cb"
+    },
+    {
+      "kind": "settlement",
+      "label": "Human click-to-pay (e2e)",
+      "clientKind": "human",
+      "slug": "what-agentic-commerce-looks-like-in-2026",
+      "title": "What Agentic Commerce Looks Like in 2026",
+      "amountMicro": "300000",
+      "payer": "GBG7AGIYNASHG2WO6HO7DRTXZDKNMUBGUPNLNMMTXAQXJCGMFKRHBZMG",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "hash": "1c8471d7138f00211ab0dda7e7f6ec44908ef3e0d4ea3274327760aa6f966f11",
+      "sources": [
+        "evidence/e2e-history.json"
+      ],
+      "ledger": 6557080,
+      "createdAt": "2027-01-01T13:11:03Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11629",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/1c8471d7138f00211ab0dda7e7f6ec44908ef3e0d4ea3274327760aa6f966f11"
+    },
+    {
+      "kind": "settlement",
+      "label": "Agent autonomous pay (e2e)",
+      "clientKind": "agent",
+      "slug": "the-agentic-web-needs-micropayments",
+      "title": "The Agentic Web Needs Micropayments, Not Subscriptions",
+      "amountMicro": "200000",
+      "payer": "GANPXRTMPJMCNZN5RCMLJDC2P373E7H2VJIACUFRBBM6DYTMOBXZBHY3",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "hash": "8ed53a62a3eb5b60f6244561bb0acceaeedfeb2ad8015ab82a66a2778abadd79",
+      "sources": [
+        "evidence/e2e-history.json"
+      ],
+      "ledger": 6557082,
+      "createdAt": "2027-01-01T13:11:13Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11629",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/8ed53a62a3eb5b60f6244561bb0acceaeedfeb2ad8015ab82a66a2778abadd79"
+    },
+    {
+      "kind": "registry_wasm_upload",
+      "label": "Registry WASM upload (bcb26c0c...)",
+      "hash": "b2c99973cbe4d1b8bc4cfa11352cee66d9c89e6ff4ea231d7297ec0a4c995755",
+      "sources": [
+        "evidence/contracts.json"
+      ],
+      "ledger": 6557182,
+      "createdAt": "2027-01-01T13:19:33Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "6474058",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/b2c99973cbe4d1b8bc4cfa11352cee66d9c89e6ff4ea231d7297ec0a4c995755"
+    },
+    {
+      "kind": "registry_deploy",
+      "label": "Registry contract deploy (CCNMTUOW...)",
+      "hash": "188098865c9bd4aafe60344548f05bb430f3c89c85a4a122950f328fb697403b",
+      "sources": [
+        "evidence/contracts.json"
+      ],
+      "ledger": 6557184,
+      "createdAt": "2027-01-01T13:19:43Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "28872",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/188098865c9bd4aafe60344548f05bb430f3c89c85a4a122950f328fb697403b"
+    },
+    {
+      "kind": "registry_record",
+      "label": "Registry record() invocation (receipt id 1)",
+      "hash": "9d7eaf9367b9c7b5b9287f312335dab31ffccf9b0eb6ecb6eee8ac3e2b613fe8",
+      "sources": [
+        "evidence/contracts.json"
+      ],
+      "ledger": 6557192,
+      "createdAt": "2027-01-01T13:20:23Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "107055",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/9d7eaf9367b9c7b5b9287f312335dab31ffccf9b0eb6ecb6eee8ac3e2b613fe8"
+    },
+    {
+      "kind": "settlement",
+      "label": "Human click-to-pay",
+      "clientKind": "human",
+      "slug": "what-agentic-commerce-looks-like-in-2026",
+      "title": "What Agentic Commerce Looks Like in 2026",
+      "amountMicro": "300000",
+      "payer": "GBG7AGIYNASHG2WO6HO7DRTXZDKNMUBGUPNLNMMTXAQXJCGMFKRHBZMG",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "settledAt": "2027-01-01T13:36:08.786Z",
+      "hash": "f4b8b042417e3102aa14a0505d09021fd935054e70b2411c6aa38293f481811d",
+      "sources": [
+        "data/store.json",
+        "evidence/e2e-evidence.json"
+      ],
+      "ledger": 6557381,
+      "createdAt": "2027-01-01T13:36:08Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11629",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/f4b8b042417e3102aa14a0505d09021fd935054e70b2411c6aa38293f481811d"
+    },
+    {
+      "kind": "settlement",
+      "label": "Agent autonomous pay",
+      "clientKind": "agent",
+      "slug": "the-agentic-web-needs-micropayments",
+      "title": "The Agentic Web Needs Micropayments, Not Subscriptions",
+      "amountMicro": "200000",
+      "payer": "GANPXRTMPJMCNZN5RCMLJDC2P373E7H2VJIACUFRBBM6DYTMOBXZBHY3",
+      "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "settledAt": "2027-01-01T13:36:45.786Z",
+      "hash": "ef90cd70705e416a84476658af06f68217f4cbcfe70b04ffaa841a0168970442",
+      "sources": [
+        "data/store.json",
+        "evidence/e2e-evidence.json"
+      ],
+      "ledger": 6557387,
+      "createdAt": "2027-01-01T13:36:38Z",
+      "successful": true,
+      "operationCount": 1,
+      "feeCharged": "11629",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/ef90cd70705e416a84476658af06f68217f4cbcfe70b04ffaa841a0168970442"
+    }
+  ]
+}

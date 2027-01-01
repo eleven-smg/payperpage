@@ -15,6 +15,7 @@
     "fund": "tsx scripts/fund.ts",
     "judge": "tsx scripts/judge.ts",
     "e2e": "tsx scripts/e2e.ts",
+    "verify-evidence": "tsx scripts/verify-evidence.ts",
     "dev": "tsx scripts/dev.ts",
     "dev:verifier": "pnpm --filter @payperpage/verifier dev",
     "dev:web": "pnpm --filter @payperpage/web dev",

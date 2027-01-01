@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T17:00:35.767Z",
+  "generatedAt": "2027-01-01T13:36:48.554Z",
   "network": "stellar:testnet",
   "asset": {
     "code": "TUSD",
@@ -16,10 +16,10 @@
       "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
       "amountMicro": "300000",
       "amountTusd": "$0.03",
-      "txHash": "5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2",
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2",
+      "txHash": "f4b8b042417e3102aa14a0505d09021fd935054e70b2411c6aa38293f481811d",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/f4b8b042417e3102aa14a0505d09021fd935054e70b2411c6aa38293f481811d",
       "onChain": true,
-      "ledger": 6507991
+      "ledger": 6557381
     },
     {
       "kind": "agent",
@@ -29,10 +29,10 @@
       "payTo": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
       "amountMicro": "200000",
       "amountTusd": "$0.02",
-      "txHash": "be08f81efe63c87a37f65673f095727c464f6688958f50d7a719972b3cf849dd",
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/be08f81efe63c87a37f65673f095727c464f6688958f50d7a719972b3cf849dd",
+      "txHash": "ef90cd70705e416a84476658af06f68217f4cbcfe70b04ffaa841a0168970442",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/ef90cd70705e416a84476658af06f68217f4cbcfe70b04ffaa841a0168970442",
       "onChain": true,
-      "ledger": 6507994
+      "ledger": 6557387
     }
   ],
   "checks": {
@@ -43,13 +43,13 @@
     "replayRejected": true,
     "tokenReread": true,
     "totals": {
-      "earningsMicro": "2900000",
-      "payments": 11,
-      "humanPayments": 6,
+      "earningsMicro": "3900000",
+      "payments": 13,
+      "humanPayments": 8,
       "agentPayments": 5,
-      "views": 53,
-      "humanViews": 30,
-      "agentViews": 14,
+      "views": 64,
+      "humanViews": 36,
+      "agentViews": 15,
       "uniquePayers": 2
     }
   },

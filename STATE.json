@@ -1,17 +1,38 @@
 {
-  "current_version": "v1.0",
-  "current_phase": "P8",
-  "current_task": "P8-T1",
+  "current_version": "v1.0-P9",
+  "current_phase": "P9",
+  "current_task": "P9-T1",
   "last_commit": "b97382b62ecd18982d37df4df14da8d075f96976",
-  "updated_at": "2027-01-01T08:45:00Z",
-  "test_status": "56-tests-pass; typecheck-clean; next-build-green; e2e-real-testnet-PASS-x3; web-smoke-PASS; clean-clone-PASS; agent-CLI-e2e-PASS",
-  "next_up": "COMPLETE",
+  "updated_at": "2027-01-01T13:45:00Z",
+  "test_status": "62-tests-pass (5 files); typecheck-clean; next-build-green; e2e-real-testnet-PASS (17s); verify-evidence-23-23; web-smoke-PASS; agent-CLI-PASS",
+  "live_url": "https://cmefyk-ip-102-91-78-83-free.tunnelmole.net",
+  "next_up": "COMMIT_FINAL",
   "blockers": [],
-  "notes": "Blind judge audit: 80/100 BLOCK (Working product 26/30, Innovation 18/25, Market fit 19/25, Code quality 17/20). Fixable gaps fixed: evidence/e2e-evidence.json committed; e2e script + docs links updated; stale MAP/SUBMISSION commands fixed; replay-cache limitation documented; main fast-forwarded; v1.0 re-tagged. Repo published at https://github.com/eleven-smg/payperpage on 2026-12-28. Human-only/subjective gaps remain (hosting, video, official USDC, real wallet, protocol-layer novelty) and are listed in SUBMISSION.md. 16/16 queue done; no further code changes.",
+  "p9_improvements": {
+    "test_files": 5,
+    "test_count": 62,
+    "real_tx_count": 23,
+    "contract_count": 3,
+    "evidence": [
+      "evidence/e2e-evidence.json (fresh run 2027-01-01T13:36:48Z)",
+      "evidence/e2e-history.json (archived run 2027-01-01T13:11:15Z)",
+      "evidence/tx-hashes.json (23/23 verified on Horizon)",
+      "evidence/contracts.json (registry contract deployment record)"
+    ],
+    "features": [
+      "public-url.ts: resource.url derives from X-Forwarded-Host/Host with WEB_URL fallback, verified by 6 tests in apps/web/test/public-url.test.ts",
+      "apps/web/lib/public-url.ts: new file",
+      "apps/web/test/public-url.test.ts: new test file (6 tests)",
+      "contracts/registry: real Soroban PayPerPageRegistry on testnet (CCNMTUOW…), 3 verified txs (upload/deploy/record)"
+    ]
+  },
+  "notes": "P9 closeout complete. 62 tests across 5 files, 23 verified transactions including 19 settlements + 1 SAC deploy + 3 registry contract txs. Fresh e2e run 2027-01-01T13:36:48Z with human tx f4b8b042…811d and agent tx ef90cd70…0442. Archived earlier e2e run available in evidence/e2e-history.json. DoraHacks BUIDL #57816 submitted (application 63576, status 4, track 4848). Live tunnel verified 2027-01-01T13:33:33Z. All docs updated for current URL and counts. Ready for final commit and push.",
   "dorahacks": {
     "buidl_id": 57816,
     "url": "https://dorahacks.io/build/57816",
     "status": "submitted",
-    "submitted_at": "2027-01-01T07:54:40Z"
+    "submitted_at": "2027-01-01T07:54:40Z",
+    "proof_json": "docs/submission/dorahacks-submission.json",
+    "proof_png": "docs/submission/dorahacks-buidl.png"
   }
 }

@@ -1,0 +1,143 @@
+{
+  "platform": "DoraHacks",
+  "hackathon": "Stellar Hacks: Full Orbit",
+  "hackathonId": 2507,
+  "track": {
+    "id": 4848,
+    "name": "Default Track"
+  },
+  "buidlId": 57816,
+  "applicationId": 63576,
+  "applicationStatus": 4,
+  "buidlUrl": "https://dorahacks.io/build/57816",
+  "submissionUrl": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/build",
+  "proofFiles": {
+    "submissionJson": "docs/submission/dorahacks-submission.json",
+    "screenshot": "docs/submission/dorahacks-buidl.png",
+    "screenshotNote": "Signed-in Chrome capture of the live BUIDL page after updating description, demo URL and links."
+  },
+  "owner": {
+    "id": 362389,
+    "nickName": "eleven-smg"
+  },
+  "submittedAt": "2027-01-01T07:54:40Z",
+  "submitTime": 1798761490,
+  "fields": {
+    "name": "PayPerPage",
+    "vision": "x402 pay-per-page publishing on Stellar: readers and AI agents pay cents for one article, with no subscription or ads.",
+    "description": "PayPerPage is an x402 v2 pay-per-page toolkit for publishers on Stellar. Drop-in middleware emits a 402 Payment Required challenge; humans pay in one click and AI agents pay autonomously. A self-hosted facilitator settles fee-sponsored TUSD SAC transfers on Stellar testnet and records receipts in a publisher dashboard. 62 tests passing across 5 test files, 23 Horizon-verified testnet transactions, a deployed Soroban receipt-registry contract, and a narrated demo video.",
+    "github_url": "https://github.com/eleven-smg/payperpage",
+    "demo_url": "https://cmefyk-ip-102-91-78-83-free.tunnelmole.net",
+    "demo_video_url": "https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4",
+    "links": [
+      "https://github.com/eleven-smg/payperpage",
+      "https://cmefyk-ip-102-91-78-83-free.tunnelmole.net",
+      "https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4"
+    ]
+  },
+  "verification": {
+    "capturedAt": "2027-01-01T13:26:00.575Z",
+    "endpoints": {
+      "ownerList": {
+        "url": "https://dorahacks.io/api/v1/hub/buidls?owner=362389",
+        "httpStatus": 200,
+        "contractFound": true,
+        "listedAtCapture": true
+      },
+      "hackathonSearch": {
+        "url": "https://dorahacks.io/api/v1/hub/hackathons/2507/buidls?search=PayPerPage",
+        "httpStatus": 200,
+        "resultCount": 1,
+        "applicationFound": true,
+        "applicationId": 63576,
+        "applicationStatus": 4,
+        "trackIds": [
+          4848
+        ]
+      },
+      "buidlDetail": {
+        "url": "https://dorahacks.io/api/v1/hub/buidls/57816",
+        "httpStatus": 200,
+        "id": 57816,
+        "name": "PayPerPage"
+      }
+    },
+    "raw": {
+      "ownerListEntry": {
+        "id": 57816,
+        "owner": 362389,
+        "owner_info": {
+          "username": "u_920200260cf34d",
+          "nick_name": "eleven-smg",
+          "avatar_url": "https://avatars.githubusercontent.com/u/269124371?v=4"
+        },
+        "image_url": "#0f766e",
+        "name": "PayPerPage",
+        "github_url": "https://github.com/eleven-smg/payperpage",
+        "demo_url": "https://cmefyk-ip-102-91-78-83-free.tunnelmole.net",
+        "demo_video_url": "https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4",
+        "links": [
+          "https://github.com/eleven-smg/payperpage",
+          "https://cmefyk-ip-102-91-78-83-free.tunnelmole.net",
+          "https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4"
+        ],
+        "vision": "x402 pay-per-page publishing on Stellar: readers and AI agents pay cents for one article, with no subscription or ads.",
+        "tech_trees": [],
+        "infrastructure_tags": [],
+        "other_infrastructures": []
+      },
+      "hackathonApplication": {
+        "id": 63576,
+        "buidl": {
+          "id": 57816,
+          "owner": 362389,
+          "owner_info": {
+            "username": "u_920200260cf34d",
+            "nick_name": "eleven-smg",
+            "avatar_url": "https://avatars.githubusercontent.com/u/269124371?v=4"
+          },
+          "image_url": "#0f766e",
+          "name": "PayPerPage",
+          "github_url": "https://github.com/eleven-smg/payperpage",
+          "demo_url": "https://cmefyk-ip-102-91-78-83-free.tunnelmole.net",
+          "demo_video_url": "https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4",
+          "links": [
+            "https://github.com/eleven-smg/payperpage",
+            "https://cmefyk-ip-102-91-78-83-free.tunnelmole.net",
+            "https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4"
+          ],
+          "vision": "x402 pay-per-page publishing on Stellar: readers and AI agents pay cents for one article, with no subscription or ads.",
+          "tech_trees": [],
+          "infrastructure_tags": [],
+          "other_infrastructures": []
+        },
+        "status": 4,
+        "answer": null,
+        "bounties": [],
+        "tracks": [
+          {
+            "id": 4848,
+            "name": "Default Track"
+          }
+        ],
+        "submit_time": 1798761490
+      },
+      "buidlDetail": {
+        "id": 57816,
+        "name": "PayPerPage",
+        "vision": "x402 pay-per-page publishing on Stellar: readers and AI agents pay cents for one article, with no subscription or ads.",
+        "description": "PayPerPage is an x402 v2 pay-per-page toolkit for publishers on Stellar. Drop-in middleware emits a 402 Payment Required challenge; humans pay in one click and AI agents pay autonomously. A self-hosted facilitator settles fee-sponsored TUSD SAC transfers on Stellar testnet and records receipts in a publisher dashboard. 62 tests passing across 5 test files, 23 Horizon-verified testnet transactions, a deployed Soroban receipt-registry contract, and a narrated demo video.",
+        "github_url": "https://github.com/eleven-smg/payperpage",
+        "demo_url": "https://cmefyk-ip-102-91-78-83-free.tunnelmole.net",
+        "demo_video_url": "https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4",
+        "links": [
+          "https://github.com/eleven-smg/payperpage",
+          "https://cmefyk-ip-102-91-78-83-free.tunnelmole.net",
+          "https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4"
+        ],
+        "created_at": "2027-01-01T07:54:40",
+        "updated_at": "2027-01-01T21:24:18"
+      }
+    }
+  }
+}

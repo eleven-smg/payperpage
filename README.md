@@ -83,9 +83,10 @@ and **Pay & unlock**. Watch the publisher dashboard at `/dashboard`.
 |---|---|
 | `pnpm run dev` | Boot verifier + demo blog with prefixed logs |
 | `pnpm run e2e` | Real testnet proof: human + agent payments, replay + token checks |
+| `pnpm run verify-evidence` | Re-verify every referenced tx hash on Stellar testnet Horizon and write `evidence/tx-hashes.json` |
 | `pnpm run seed` / `pnpm run reset` | (Re)seed or clear the article store |
 | `pnpm run fund` | Re-fund accounts after a testnet reset |
-| `pnpm test` | Unit + integration tests (56) |
+| `pnpm test` | Unit + integration tests (62 across 5 files) |
 | `pnpm run build` / `pnpm run typecheck` | Build / type-check all packages |
 | `pnpm agent fetch <url>` | Autonomous paid fetch (the agent CLI) |
 | `pnpm run mcp` | MCP server exposing `fetch_paid_url` |
@@ -120,19 +121,25 @@ per-call spend cap.
 | `packages/agent` | `@payperpage/agent` | `fetchPaid()` client, `payperpage fetch` CLI, MCP `fetch_paid_url` |
 | `apps/verifier` | `@payperpage/verifier` | x402 facilitator (`/verify`,`/settle`,`/supported`) + receipts/stats/articles/CSV API |
 | `apps/web` | `@payperpage/web` | Demo blog, paywall UI, publisher dashboard, demo-wallet pay route |
-| `scripts/` | — | `setup`, `fund`, `seed`, `reset`, `dev`, `judge`, `e2e` |
+| `contracts/registry` | `payperpage-registry` | Optional Soroban receipt-registry contract (`record`, `count`, `get`) deployed on testnet |
+| `scripts/` | — | `setup`, `fund`, `seed`, `reset`, `dev`, `judge`, `e2e`, `verify-evidence` |
+| `evidence/` | — | Committed e2e proof, 23 Horizon-verified tx hashes, and registry deployment record |
 | `content/articles` | — | 5 demo articles (markdown + front-matter prices) |
 
 ## Testing
 
 ```bash
-pnpm test        # 56 unit/integration tests (core, middleware, verifier, agent) — no network
-pnpm run e2e     # real Stellar testnet settlement (needs `pnpm run setup` first)
+pnpm test                  # 62 unit/integration tests across 5 files — no network
+pnpm run e2e               # real Stellar testnet settlement (needs `pnpm run setup` first)
+pnpm run verify-evidence   # re-check all referenced tx hashes on Horizon
 ```
 
 Unit tests cover x402 v2 402 conformance, paid retry, paywall tokens, replay rejection, the
-facilitator API, receipts/stats/CSV, requirement selection, and the spend guard. The e2e script
-proves the full loop on testnet with **real transaction hashes** and writes `evidence/e2e-evidence.json`.
+facilitator API, receipts/stats/CSV, requirement selection, the spend guard, and public-origin
+resource URL resolution behind tunnels/proxies. The e2e script proves the full loop on testnet with
+**real transaction hashes** and writes `evidence/e2e-evidence.json`; `verify-evidence` checks every
+hash from the store, current/historical e2e evidence and contract deployments on Horizon and writes
+`evidence/tx-hashes.json`.
 
 ## Asset disclosure
 
@@ -142,8 +149,9 @@ programmatic faucet (Circle's is a reCAPTCHA web form), so we issue our own labe
 an `ASSET_MODE=official` switch that points at the official testnet USDC SAC
 (`CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA`) for publishers/agents that hold it.
 
-On-chain evidence (asset SAC, deploy tx, funded accounts, settlement tx hashes) lives in
-[`SUBMISSION.md`](./SUBMISSION.md) and [`evidence/e2e-evidence.json`](./evidence/e2e-evidence.json).
+On-chain evidence (asset SAC, deploy tx, funded accounts, settlement tx hashes, and the registry
+contract) lives in [`SUBMISSION.md`](./SUBMISSION.md), [`evidence/e2e-evidence.json`](./evidence/e2e-evidence.json),
+[`evidence/contracts.json`](./evidence/contracts.json) and [`evidence/tx-hashes.json`](./evidence/tx-hashes.json).
 
 ## Judge walkthrough (~3 minutes)
 
@@ -160,15 +168,22 @@ See [`JUDGE_GUIDE.md`](./JUDGE_GUIDE.md) and [`DEMO_VIDEO.md`](./DEMO_VIDEO.md) 
 
 ## Live demo, video & evidence
 
-- **Live demo (public tunnel, ephemeral):** <https://9nd6ua-ip-197-210-71-100-free.tunnelmole.net> — runs the production Next.js app + self-hosted verifier on Stellar testnet.
-- **Demo video:** [`demo-video.mp4`](./demo-video.mp4) — 110 s, 1920x1080 H.264/AAC, narrated, recorded with the demo-video skill from the live app (landing, article, 402 paywall, real click-to-pay, dashboard/receipts, real agent CLI output).
+- **Live demo (public tunnel, ephemeral, verified 2027-01-01):** <https://cmefyk-ip-102-91-78-83-free.tunnelmole.net> — runs the production Next.js app + self-hosted verifier on Stellar testnet. The 402 challenge's `resource.url` uses the tunnel origin. URL changes on each tunnel launch; `pnpm run judge` is the persistent local path.
+- **Demo video:** [`demo-video.mp4`](./demo-video.mp4) — 110 s, 1920×1080 H.264/AAC, narrated, recorded with the demo-video skill from the live app (landing, article, 402 paywall, real click-to-pay, dashboard/receipts, real agent CLI output). Also at `https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4`.
 - **Screenshots:** [`docs/screenshots/`](./docs/screenshots).
-- **On-chain evidence (Stellar testnet, all `successful: true` on Horizon):**
+- **Feature guide & guided tour:** [`docs/FEATURE-GUIDE.md`](./docs/FEATURE-GUIDE.md) and the self-contained [`docs/tour/onboarding.html`](./docs/tour/onboarding.html) (open by double-click).
+- **DoraHacks BUIDL #57816 proof:** [`docs/submission/dorahacks-submission.json`](./docs/submission/dorahacks-submission.json) and [`docs/submission/dorahacks-buidl.png`](./docs/submission/dorahacks-buidl.png) — BUIDL <https://dorahacks.io/build/57816>, application 63576, status 4, track 4848.
+- **On-chain evidence (Stellar testnet, 23/23 unique txs `successful: true` on Horizon, see [`evidence/tx-hashes.json`](./evidence/tx-hashes.json)):**
   - Asset SAC deploy: `1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285` — [explorer](https://stellar.expert/explorer/testnet/tx/1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285)
+  - Registry WASM upload: `b2c99973cbe4d1b8bc4cfa11352cee66d9c89e6ff4ea231d7297ec0a4c995755` — [explorer](https://stellar.expert/explorer/testnet/tx/b2c99973cbe4d1b8bc4cfa11352cee66d9c89e6ff4ea231d7297ec0a4c995755)
+  - Registry contract deploy (`CCNMTUOW…`): `188098865c9bd4aafe60344548f05bb430f3c89c85a4a122950f328fb697403b` — [explorer](https://stellar.expert/explorer/testnet/tx/188098865c9bd4aafe60344548f05bb430f3c89c85a4a122950f328fb697403b)
+  - Registry `record()` (receipt id 1): `9d7eaf9367b9c7b5b9287f312335dab31ffccf9b0eb6ecb6eee8ac3e2b613fe8` — [explorer](https://stellar.expert/explorer/testnet/tx/9d7eaf9367b9c7b5b9287f312335dab31ffccf9b0eb6ecb6eee8ac3e2b613fe8)
   - Human click-to-pay (web, tunnel): `1f868a8cd0c8f01322794c878ab5aea42c0100e2b6c14536a73a4b6777c6ae15` — [explorer](https://stellar.expert/explorer/testnet/tx/1f868a8cd0c8f01322794c878ab5aea42c0100e2b6c14536a73a4b6777c6ae15)
   - Autonomous agent CLI: `7ad821698e328d45c8f1485187d2e8cc2e4907a14800081e309faabe5627045e` — [explorer](https://stellar.expert/explorer/testnet/tx/7ad821698e328d45c8f1485187d2e8cc2e4907a14800081e309faabe5627045e)
-  - Fresh e2e human settlement (ledger 6507991): `5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2` — [explorer](https://stellar.expert/explorer/testnet/tx/5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2)
-  - Fresh e2e agent settlement (ledger 6507994): `be08f81efe63c87a37f65673f095727c464f6688958f50d7a719972b3cf849dd` — [explorer](https://stellar.expert/explorer/testnet/tx/be08f81efe63c87a37f65673f095727c464f6688958f50d7a719972b3cf849dd)
+  - Fresh e2e human settlement (ledger 6557381, 2027-01-01): `f4b8b042417e3102aa14a0505d09021fd935054e70b2411c6aa38293f481811d` — [explorer](https://stellar.expert/explorer/testnet/tx/f4b8b042417e3102aa14a0505d09021fd935054e70b2411c6aa38293f481811d)
+  - Fresh e2e agent settlement (ledger 6557387, 2027-01-01): `ef90cd70705e416a84476658af06f68217f4cbcfe70b04ffaa841a0168970442` — [explorer](https://stellar.expert/explorer/testnet/tx/ef90cd70705e416a84476658af06f68217f4cbcfe70b04ffaa841a0168970442)
+  - Archived e2e human settlement (ledger 6557080): `1c8471d7138f00211ab0dda7e7f6ec44908ef3e0d4ea3274327760aa6f966f11` — [explorer](https://stellar.expert/explorer/testnet/tx/1c8471d7138f00211ab0dda7e7f6ec44908ef3e0d4ea3274327760aa6f966f11)
+  - Archived e2e agent settlement (ledger 6557082): `8ed53a62a3eb5b60f6244561bb0acceaeedfeb2ad8015ab82a66a2778abadd79` — [explorer](https://stellar.expert/explorer/testnet/tx/8ed53a62a3eb5b60f6244561bb0acceaeedfeb2ad8015ab82a66a2778abadd79)
   - Demo-video human click-to-pay: `277435d2e679db8dcaede569c118fece1b4780b47aa744d18a35925f5b55a7cb` — [explorer](https://stellar.expert/explorer/testnet/tx/277435d2e679db8dcaede569c118fece1b4780b47aa744d18a35925f5b55a7cb)
 
 ## Limitations
@@ -185,6 +200,9 @@ See [`JUDGE_GUIDE.md`](./JUDGE_GUIDE.md) and [`DEMO_VIDEO.md`](./DEMO_VIDEO.md) 
 - **Single-instance replay cache.** The paywall middleware keeps a short-lived in-process replay
   cache; run one instance per paywall route or rely on the verifier's persistent replay store
   (the durable backstop that rejects reused payloads with `409`).
+- **Registry contract is optional.** `PayPerPageRegistry` is deployed and proven on testnet via a
+  real `record()` transaction, but the v1.0 facilitator still records receipts in its JSON store
+  automatically; automatic on-chain anchoring is a documented next step.
 
 ## Roadmap
 

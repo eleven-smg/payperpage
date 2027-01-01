@@ -329,5 +329,127 @@
     ],
     "status": "done",
     "files": []
+  },
+  {
+    "id": "P9-T1",
+    "phase": "P9",
+    "version": "v1.0-P9",
+    "title": "public URL helper + 5th test file",
+    "spec": "apps/web/lib/public-url.ts derives resource.url from X-Forwarded-Host/Host with WEB_URL fallback; 6 tests in apps/web/test/public-url.test.ts verify the helper. Brings test count to 62 across 5 files.",
+    "acceptance": [
+      "public-url.ts exists and is tested",
+      "56 tests -> 62 tests across 5 files",
+      "resource.url correctly uses tunnel/proxy origin in 402 challenge"
+    ],
+    "depends_on": [
+      "P8-T1"
+    ],
+    "status": "done",
+    "files": [
+      "apps/web/lib/public-url.ts",
+      "apps/web/test/public-url.test.ts"
+    ]
+  },
+  {
+    "id": "P9-T2",
+    "phase": "P9",
+    "version": "v1.0-P9",
+    "title": "real Soroban registry contract deployment",
+    "spec": "Build, deploy, and invoke PayPerPageRegistry Soroban contract on testnet. Contract ID CCNMTUOW… verified via record()/count()/get(1). 3 real testnet transactions: WASM upload, deploy, record().",
+    "acceptance": [
+      "WASM built and matches hash in contracts.json",
+      "Contract deployed on testnet",
+      "record() tx verified and returned receipt id 1",
+      "count()/get(1) read-back verified"
+    ],
+    "depends_on": [
+      "P9-T1"
+    ],
+    "status": "done",
+    "files": [
+      "contracts/registry/",
+      "evidence/contracts.json"
+    ]
+  },
+  {
+    "id": "P9-T3",
+    "phase": "P9",
+    "version": "v1.0-P9",
+    "title": "verify-evidence script + tx-archive",
+    "spec": "scripts/verify-evidence.ts verifies all referenced tx hashes on Horizon (store, e2e, contracts). e2e-history.json archives earlier e2e runs so hashes stay verified. 23/23 transactions verified.",
+    "acceptance": [
+      "pnpm run verify-evidence succeeds",
+      "evidence/tx-hashes.json contains 23 verified transactions",
+      "evidence/e2e-history.json preserves earlier runs"
+    ],
+    "depends_on": [
+      "P9-T2"
+    ],
+    "status": "done",
+    "files": [
+      "scripts/verify-evidence.ts",
+      "evidence/e2e-history.json",
+      "evidence/tx-hashes.json"
+    ]
+  },
+  {
+    "id": "P9-T4",
+    "phase": "P9",
+    "version": "v1.0-P9",
+    "title": "feature guide + guided tour",
+    "spec": "docs/FEATURE-GUIDE.md complete API reference and UI walkthrough. docs/tour/onboarding.html self-contained tour with 8 slides (home, article, paywall, unlocked, dashboard, receipts, proof, reproduce) using real screenshots with clickable callout markers and keyboard navigation.",
+    "acceptance": [
+      "FEATURE-GUIDE.md exists and is accurate",
+      "onboarding.html parses and contains 8 slides",
+      "Real screenshots from docs/screenshots/ used (not external URLs)",
+      "No external HTTP requests or side effects"
+    ],
+    "depends_on": [
+      "P9-T3"
+    ],
+    "status": "done",
+    "files": [
+      "docs/FEATURE-GUIDE.md",
+      "docs/tour/onboarding.html"
+    ]
+  },
+  {
+    "id": "P9-T5",
+    "phase": "P9",
+    "version": "v1.0-P9",
+    "title": "docs/dorahacks proof + live URL update",
+    "spec": "docs/submission/dorahacks-submission.json and dorahacks-buidl.png capture current BUIDL state. Live tunnel URL verified and all docs updated to 62 tests / 23 txs / registry contract.",
+    "acceptance": [
+      "Canonical proof path used (docs/submission/)",
+      "Screenshot saved",
+      "Stale DORAHOCKS_PROOF.json removed",
+      "All docs show current URL and counts"
+    ],
+    "depends_on": [
+      "P9-T4"
+    ],
+    "status": "done",
+    "files": [
+      "docs/submission/dorahacks-submission.json",
+      "docs/submission/dorahacks-buidl.png"
+    ]
+  },
+  {
+    "id": "P9-T6",
+    "phase": "P9",
+    "version": "v1.0-P9",
+    "title": "final commit + push + commit count verification",
+    "spec": "Commit all P9 changes, push to origin orbit/payperpage-v1, fast-forward main. Verify commit count >= 40.",
+    "acceptance": [
+      "All changes committed",
+      "No untracked files in repo root",
+      "Pushes to both branches",
+      "Commit count >= 40"
+    ],
+    "depends_on": [
+      "P9-T5"
+    ],
+    "status": "pending",
+    "files": []
   }
 ]

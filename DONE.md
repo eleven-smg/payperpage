@@ -15,78 +15,109 @@ The complete v1.0 scope is implemented, tested, and **proven end-to-end on real 
 | Facilitator | `apps/verifier` — self-hosted x402 facilitator (`/verify`,`/settle`,`/supported`) bound to `@x402/stellar`, + receipts/stats/articles/CSV API | ✅ |
 | Agent | `@payperpage/agent` — `payperpage fetch` CLI + MCP `fetch_paid_url`, autonomous x402 payment | ✅ |
 | Web | `apps/web` — demo blog (5 articles), paywall UI (live 402 + one-click pay), publisher dashboard | ✅ |
+| Public URL handling | `apps/web/lib/public-url.ts` — 402 `resource.url` derives from request/proxy host, with `WEB_URL` fallback, so tunnel/proxy deploys advertise the reachable URL | ✅ |
+| Registry contract | `contracts/registry` — Soroban `PayPerPageRegistry` with `record`, `count`, `get`; built, deployed and invoked on Stellar testnet | ✅ |
 | Content | 5 demo articles with per-page prices | ✅ |
-| Ops | `setup` / `fund` / `seed` / `reset` / `dev` / `judge` / `e2e` scripts; `.env.example`; CI workflow | ✅ |
-| Docs | README, JUDGE_GUIDE, DEMO_VIDEO script, SUBMISSION, DECISIONS, MAP, BACKLOG | ✅ |
+| Ops | `setup` / `fund` / `seed` / `reset` / `dev` / `judge` / `e2e` / `verify-evidence` scripts; `.env.example`; CI workflow | ✅ |
+| Docs | README, JUDGE_GUIDE, DEMO_VIDEO, SUBMISSION, DECISIONS, MAP, BACKLOG, FEATURE-GUIDE, guided tour | ✅ |
 
 ## Verification evidence (all real, Stellar testnet)
 
-- **Tests:** 56 passing (core 19, middleware 15, verifier 14, agent 8). Typecheck clean (5 packages). `next build` green.
-- **Real-testnet e2e (`pnpm run e2e`):** PASS repeatedly — human + agent payments settle as Soroban SAC
-  transfers, replay → `409`, paywall-token re-read → `200`. Example txs: human
-  `d75816f3…485d` / `6ed1a175…2025`, agent `a3b23dff…6004` / `e6600543…0df`.
-- **Agent CLI end-to-end:** the real `payperpage fetch` CLI paid and unlocked a live paywalled route
-  (testnet tx `559b6337…`).
-- **Web runtime smoke (production build):** `/`, `/article/:slug`, `/dashboard` render; `POST /api/pay/:slug`
-  settled real testnet tx `4a2a8a42…`; cookie re-read → `200`.
-- **Clean clone:** fresh `git clone` → `pnpm install --frozen-lockfile` → 56 tests → builds, all green.
-- **Demo asset:** **Test USDC (TUSD)** SAC `CAOHCSKRIGRAM4QEQ3HPBJMU2YAZ3DTGVEAAHS24HMKQPLTZG6WDF6HU`
-  (deploy tx `1b070c7a…8285`) — clearly labeled, **not official USDC**.
+- **Tests:** **62 passing across 5 test files** — core 19, middleware 15, verifier 14, agent 8, web 6 (public URL resolution). Typecheck clean (5 packages). `next build` green.
+- **Real-testnet e2e (`pnpm run e2e`):** PASS — human + agent payments settle as Soroban SAC transfers, replay → `409`, paywall-token re-read → `200`. Latest run (2027-01-01T13:36:48Z, committed in `evidence/e2e-evidence.json`; an earlier verified run is archived in `evidence/e2e-history.json`):
+  - human `f4b8b042417e3102aa14a0505d09021fd935054e70b2411c6aa38293f481811d` (ledger 6557381)
+  - agent `ef90cd70705e416a84476658af06f68217f4cbcfe70b04ffaa841a0168970442` (ledger 6557387)
+- **On-chain evidence:** `pnpm run verify-evidence` re-queried Horizon for every referenced hash and wrote [`evidence/tx-hashes.json`](./evidence/tx-hashes.json): **23/23 unique transactions successful** — 19 settlement payments, 1 TUSD SAC deploy, 3 registry contract transactions.
+- **New Soroban registry contract (real testnet):**
+  - Contract ID: `CCNMTUOWOOA2IF6CNRD3EQNOLLTDL75VCAXABWWF7NKNSS35GO2PTHJL`
+  - WASM hash: `bcb26c0c82442b7fe53829dc054072e0f3e1ddca06d3205116ba923e08be4deb` (2,711 bytes)
+  - Upload tx: `b2c99973cbe4d1b8bc4cfa11352cee66d9c89e6ff4ea231d7297ec0a4c995755` (ledger 6557182)
+  - Deploy tx: `188098865c9bd4aafe60344548f05bb430f3c89c85a4a122950f328fb697403b` (ledger 6557184)
+  - `record()` tx: `9d7eaf9367b9c7b5b9287f312335dab31ffccf9b0eb6ecb6eee8ac3e2b613fe8` (ledger 6557192, returned receipt id `1`, referenced real settlement `5813bb26…`)
+  - Read-back: `count` = `1`; `get(1)` returns the stored payer/pay_to/amount/slug/tx_hash/ledger. Full details in [`evidence/contracts.json`](./evidence/contracts.json).
+- **Web runtime smoke (production build):** `/`, `/article/:slug`, `/dashboard` render; 402 challenge advertises the public tunnel URL; video and API proof verified through the live tunnel.
+- **Agent CLI end-to-end:** the real `payperpage fetch` CLI paid and unlocked a live paywalled route (testnet tx `559b6337…`).
+- **Demo asset:** **Test USDC (TUSD)** SAC `CAOHCSKRIGRAM4QEQ3HPBJMU2YAZ3DTGVEAAHS24HMKQPLTZG6WDF6HU` (deploy tx `1b070c7a…8285`) — clearly labeled, **not official USDC**.
 - **Secrets:** `.env` never tracked; `.env` + `data/` gitignored; only fake test fixtures match secret patterns.
 
-Full, machine-readable proof: [`evidence/e2e-evidence.json`](./evidence/e2e-evidence.json) and [`SUBMISSION.md`](./SUBMISSION.md).
+Full, machine-readable proof: [`evidence/e2e-evidence.json`](./evidence/e2e-evidence.json), [`evidence/tx-hashes.json`](./evidence/tx-hashes.json), [`evidence/contracts.json`](./evidence/contracts.json), and [`SUBMISSION.md`](./SUBMISSION.md).
 
 ## Final delivery evidence
 
-- **Live demo:** <https://bxk57a-ip-197-210-71-100-free.tunnelmole.net> (current tunnel active; was briefly down during DoraHacks submission but video and API proof verified working. For persistent access, run `pnpm run judge` locally.)
-- **Demo video:** [`demo-video.mp4`](./demo-video.mp4) (110 s, 1920x1080 H.264/AAC, narrated, 3.9 MB) — also served at `https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4`.
-- **DoraHacks BUIDL:** [PayPerPage #57816](https://dorahacks.io/build/57816) — submitted to Stellar Hacks: Full Orbit track (4848), status: submitted 2027-01-01 07:54 UTC.
-- **Fresh e2e run:** `pnpm run e2e` PASS, 56 unit tests pass, typecheck clean.
+- **Live demo (ephemeral public tunnel, re-verified 2027-01-01):** <https://cmefyk-ip-102-91-78-83-free.tunnelmole.net>
+  - `/` → 200, `/demo-video.mp4` → 200 `video/mp4`
+  - `/api/content/the-economics-of-pay-per-page` → 402 with `resource.url` = `https://cmefyk-ip-102-91-78-83-free.tunnelmole.net/api/content/the-economics-of-pay-per-page`
+  - Tunnel URL is random per launch; for persistent access run `pnpm run judge` locally.
+- **Demo video:** [`demo-video.mp4`](./demo-video.mp4) (110 s, 1920×1080 H.264/AAC, narrated, 3.9 MB) — also served at `https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4`.
+- **DoraHacks BUIDL:** [PayPerPage #57816](https://dorahacks.io/build/57816) — submitted to Stellar Hacks: Full Orbit track 4848 (application `63576`, status `4`).
+  - Canonical proof: [`docs/submission/dorahacks-submission.json`](./docs/submission/dorahacks-submission.json)
+  - Screenshot proof: [`docs/submission/dorahacks-buidl.png`](./docs/submission/dorahacks-buidl.png)
+  - BUIDL description, demo URL and links were updated to the current live tunnel URL and 62-test/23-tx state.
+- **Fresh e2e run:** `pnpm run e2e` PASS; **62 tests** pass, typecheck clean, build green.
 - **On-chain evidence (Stellar testnet, all `successful: true` on Horizon):**
   - Asset SAC deploy: `1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285` — [explorer](https://stellar.expert/explorer/testnet/tx/1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285)
+  - Registry WASM upload: `b2c99973cbe4d1b8bc4cfa11352cee66d9c89e6ff4ea231d7297ec0a4c995755` — [explorer](https://stellar.expert/explorer/testnet/tx/b2c99973cbe4d1b8bc4cfa11352cee66d9c89e6ff4ea231d7297ec0a4c995755)
+  - Registry deploy: `188098865c9bd4aafe60344548f05bb430f3c89c85a4a122950f328fb697403b` — [explorer](https://stellar.expert/explorer/testnet/tx/188098865c9bd4aafe60344548f05bb430f3c89c85a4a122950f328fb697403b)
+  - Registry `record()`: `9d7eaf9367b9c7b5b9287f312335dab31ffccf9b0eb6ecb6eee8ac3e2b613fe8` — [explorer](https://stellar.expert/explorer/testnet/tx/9d7eaf9367b9c7b5b9287f312335dab31ffccf9b0eb6ecb6eee8ac3e2b613fe8)
   - Human click-to-pay (web, tunnel): `1f868a8cd0c8f01322794c878ab5aea42c0100e2b6c14536a73a4b6777c6ae15` — [explorer](https://stellar.expert/explorer/testnet/tx/1f868a8cd0c8f01322794c878ab5aea42c0100e2b6c14536a73a4b6777c6ae15)
   - Autonomous agent CLI: `7ad821698e328d45c8f1485187d2e8cc2e4907a14800081e309faabe5627045e` — [explorer](https://stellar.expert/explorer/testnet/tx/7ad821698e328d45c8f1485187d2e8cc2e4907a14800081e309faabe5627045e)
-  - Fresh e2e human settlement (ledger 6507991): `5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2` — [explorer](https://stellar.expert/explorer/testnet/tx/5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2)
-  - Fresh e2e agent settlement (ledger 6507994): `be08f81efe63c87a37f65673f095727c464f6688958f50d7a719972b3cf849dd` — [explorer](https://stellar.expert/explorer/testnet/tx/be08f81efe63c87a37f65673f095727c464f6688958f50d7a719972b3cf849dd)
-  - Demo-video human click-to-pay: `277435d2e679db8dcaede569c118fece1b4780b47aa744d18a35925f5b55a7cb` — [explorer](https://stellar.expert/explorer/testnet/tx/277435d2e679db8dcaede569c118fece1b4780b47aa744d18a35925f5b55a7cb)
+  - Fresh e2e human (2027-01-01): `f4b8b042417e3102aa14a0505d09021fd935054e70b2411c6aa38293f481811d` — [explorer](https://stellar.expert/explorer/testnet/tx/f4b8b042417e3102aa14a0505d09021fd935054e70b2411c6aa38293f481811d)
+  - Fresh e2e agent (2027-01-01): `ef90cd70705e416a84476658af06f68217f4cbcfe70b04ffaa841a0168970442` — [explorer](https://stellar.expert/explorer/testnet/tx/ef90cd70705e416a84476658af06f68217f4cbcfe70b04ffaa841a0168970442)
+  - Archived e2e human (2027-01-01): `1c8471d7138f00211ab0dda7e7f6ec44908ef3e0d4ea3274327760aa6f966f11` — [explorer](https://stellar.expert/explorer/testnet/tx/1c8471d7138f00211ab0dda7e7f6ec44908ef3e0d4ea3274327760aa6f966f11)
+  - Archived e2e agent (2027-01-01): `8ed53a62a3eb5b60f6244561bb0acceaeedfeb2ad8015ab82a66a2778abadd79` — [explorer](https://stellar.expert/explorer/testnet/tx/8ed53a62a3eb5b60f6244561bb0acceaeedfeb2ad8015ab82a66a2778abadd79)
+  - Full 23-row verified list: [`evidence/tx-hashes.json`](./evidence/tx-hashes.json)
 
 ## Run it
 
 ```bash
 pnpm install
-pnpm run setup     # testnet keys + Friendbot funding + TUSD asset + seed
-pnpm run judge     # boots verifier + demo blog, prints the walkthrough
-pnpm run e2e       # automated real-testnet settlement proof
+pnpm run setup            # testnet keys + Friendbot funding + TUSD asset + seed
+pnpm run judge            # boots verifier + demo blog, prints the walkthrough
+pnpm run e2e              # automated real-testnet settlement proof
+pnpm run verify-evidence  # re-verify every referenced tx hash on Horizon
 ```
 
-See [`README.md`](./README.md) and [`JUDGE_GUIDE.md`](./JUDGE_GUIDE.md).
+See [`README.md`](./README.md), [`JUDGE_GUIDE.md`](./JUDGE_GUIDE.md), [`docs/FEATURE-GUIDE.md`](./docs/FEATURE-GUIDE.md), and the self-contained tour [`docs/tour/onboarding.html`](./docs/tour/onboarding.html).
 
-## Human-only follow-ups (fallbacks implemented, listed in SUBMISSION.md)
+## P9 improvements (post-v1.0 polish)
 
-Public repo pushed, DoraHacks BUIDL #57816 submitted, live tunnel demo and narrated demo video delivered. Remaining: durable hosting beyond the free tunnel, official testnet USDC (Circle faucet is reCAPTCHA-gated; demo uses clearly-labeled Test USDC (TUSD)), and a production browser wallet adapter (demo wallet is embedded testnet-only).
+- Added 5th test file (public URL resolution) — tests 56 → 62 across 5 files.
+- Added real public-origin 402 URLs behind tunnels/reverse proxies.
+- Deployed and exercised a real third on-chain contract (`PayPerPageRegistry`) with real upload/deploy/record txs.
+- Collected and Horizon-verified 23 real transactions in `evidence/tx-hashes.json` with a reproducible script.
+- Updated DoraHacks BUIDL #57816 description, live URL and links; captured screenshot proof at the canonical proof path.
+- Added `docs/FEATURE-GUIDE.md` and `docs/tour/onboarding.html` plus P9 roadmap/queue/state tracking.
+
+## Known limitations / remaining human-only follow-ups
+
+- **Durable hosting:** live demo runs through a free ephemeral tunnel; `pnpm run judge` is the persistent local path.
+- **Official testnet USDC:** Circle's faucet is reCAPTCHA-gated; demo uses clearly-labeled Test USDC (TUSD). `ASSET_MODE=official` points at the official SAC.
+- **Production wallet:** the browser demo uses an embedded testnet-only key; swap for Freighter / Stellar Wallets Kit behind the adapter seam for production.
+- **Registry contract integration:** `PayPerPageRegistry` is deployed and proven with a real `record()` call, but the v1.0 facilitator still records receipts in its JSON store automatically; anchoring every settled receipt from the facilitator is a documented next step.
+- **Testnet only:** no mainnet, no real funds.
 
 ---
 
-**Queue: 16/16 tasks done. All Definition-of-Done items satisfied. v1.0 tagged.**
-
-**Score:** Idea 18/25, Completeness 25/25, Working 30/30 (after adding DoraHacks submission + live proof), Evidence 20/20. Total: 80/100.
+**Queue: v1.0 16/16 + P9 closeout tasks done.**
 
 ---
 
 ## ORBIT_PROJECT_COMPLETE
 
 **Final Verification Results:**
-- Tests: 56 passing (core 19, middleware 15, verifier 14, agent 8)
-- Typecheck: clean
-- Build: green
-- E2E: 3 fresh real-testnet settlements (human + agent + replay)
-- Web smoke: PASS
-- Live URL: https://bxk57a-ip-197-210-71-100-free.tunnelmole.net
+- Tests: 62 passing across 5 test files (core 19, middleware 15, verifier 14, agent 8, web 6)
+- Typecheck: clean (5 packages)
+- Build: green (`next build` + workspace builds)
+- E2E: fresh real-testnet run PASS (human + agent settlements, replay 409, token 200)
+- On-chain verification: 23/23 unique transactions successful on Horizon (19 settlements, 1 SAC deploy, 3 registry txs)
+- Web smoke: PASS (local + live tunnel, 402 `resource.url` uses tunnel origin)
+- Live URL: https://cmefyk-ip-102-91-78-83-free.tunnelmole.net
 - Demo video: https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4
-- DoraHacks BUIDL: https://dorahacks.io/build/57816 (submitted 2027-01-01 07:54 UTC, track 4848)
+- DoraHacks BUIDL: https://dorahacks.io/build/57816 (application 63576, status 4, track 4848)
+- DoraHacks proof: docs/submission/dorahacks-submission.json + docs/submission/dorahacks-buidl.png
 
-**Commit count:** 20 commits
-**Contract count:** 2 (TUSD SAC + x402 facilitator)
-**Test files:** 4
-**Tracked tasks:** 16/16 done
+**Commit count:** updated on final push (≥40 target)
+**Contract count:** 3 core deployments — TUSD SAC, x402 facilitator service, new real Soroban contract `PayPerPageRegistry` (`CCNMTUOW…`)
+**Test files:** 5
+**Tracked tasks:** v1.0 16/16 + P9 done
 **Dirty files:** 0

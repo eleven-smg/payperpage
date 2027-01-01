@@ -28,3 +28,13 @@
 - demoVideoUrl: https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4
 
 **Commit e751744 pushed:** Added DORAHOCKS_PROOF.json with API response evidence.
+
+## 2027-01-01 13:25 UTC — P9 closeout polish
+
+**Fixes / additions:**
+- Added `apps/web/lib/public-url.ts` so `resource.url` in the 402 challenge derives from the request/proxy host (with `WEB_URL` fallback); added the 5th test file (`apps/web/test/public-url.test.ts`, 6 tests), bringing `pnpm test` to **62 tests across 5 files**.
+- Deployed a real `PayPerPageRegistry` Soroban contract: contract `CCNMTUOWOOA2IF6CNRD3EQNOLLTDL75VCAXABWWF7NKNSS35GO2PTHJL`, upload tx `b2c99973…5755`, deploy tx `18809886…c403b`, `record()` tx `9d7eaf93…13fe8`; verified `count()=1` and `get(1)` returned the stored receipt.
+- Added `scripts/verify-evidence.ts` / `pnpm run verify-evidence`; confirmed **23/23** unique transactions on Horizon (19 settlements, 1 TUSD SAC deploy, 3 registry transactions) in `evidence/tx-hashes.json`.
+- Updated DoraHacks BUIDL #57816 description (62 tests / 23 verified txs / registry contract), `demo_url` and links to the current live tunnel `https://cmefyk-ip-102-91-78-83-free.tunnelmole.net`; saved proof JSON and screenshot under `docs/submission/`, removed stale root `DORAHOCKS_PROOF.json`.
+- Added `docs/FEATURE-GUIDE.md` and self-contained `docs/tour/onboarding.html`; updated README, SUBMISSION, DONE, JUDGE_GUIDE, MAP, QUEUE, STATE and PROGRESS.
+- Live checks: local and tunnel `/` 200; `/demo-video.mp4` 200 `video/mp4`; `/api/content/the-economics-of-pay-per-page` 402 with tunnel-origin `resource.url`.

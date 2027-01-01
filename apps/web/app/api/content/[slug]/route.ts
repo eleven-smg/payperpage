@@ -10,6 +10,7 @@ import {
 import { withPaywall, type PaywallOptions, type NextPaywallInfo } from '@payperpage/middleware';
 import { getCatalog, getArticleById } from '@/lib/catalog';
 import { serverConfig } from '@/lib/config';
+import { publicResourceUrl } from '@/lib/public-url';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -39,11 +40,11 @@ function engineOptions(): PaywallOptions {
     tokenTtlSeconds: cfg.paywallTokenTtlSeconds,
     maxTimeoutSeconds: 60,
     nonceFactory: () => randomUUID(),
-    // Advertise the configured public origin (WEB_URL) in the 402 challenge so
-    // agents behind a tunnel/proxy see the URL they can actually reach.
+    // Advertise the public origin in the 402 challenge so agents behind a
+    // tunnel/proxy see the URL they can actually reach.
     resourceUrl: (req) => {
       const slug = new URL(req.url).pathname.split('/').filter(Boolean).pop() ?? '';
-      return `${cfg.webUrl.replace(/\/+$/, '')}/api/content/${encodeURIComponent(slug)}`;
+      return publicResourceUrl(req, slug, cfg.webUrl);
     },
     resolve: async (req) => {
       const slug = new URL(req.url).pathname.split('/').filter(Boolean).pop() ?? '';

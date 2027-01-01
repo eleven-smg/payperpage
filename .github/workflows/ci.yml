@@ -45,4 +45,4 @@ jobs:
           echo "### PayPerPage CI" >> "$GITHUB_STEP_SUMMARY"
           echo "- typecheck: ok" >> "$GITHUB_STEP_SUMMARY"
           echo "- build: ok" >> "$GITHUB_STEP_SUMMARY"
-          echo "- test: ok (56 tests)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- test: ok (62 tests across 5 files)" >> "$GITHUB_STEP_SUMMARY"

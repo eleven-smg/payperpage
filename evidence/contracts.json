@@ -1,0 +1,59 @@
+{
+  "network": "stellar:testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "name": "PayPerPageRegistry",
+  "source": "contracts/registry/src/lib.rs",
+  "wasm": "contracts/registry/payperpage_registry.wasm",
+  "wasmHash": "bcb26c0c82442b7fe53829dc054072e0f3e1ddca06d3205116ba923e08be4deb",
+  "wasmSize": 2711,
+  "contractId": "CCNMTUOWOOA2IF6CNRD3EQNOLLTDL75VCAXABWWF7NKNSS35GO2PTHJL",
+  "deployer": "GB34TW3WRME4CPUW4XFDKN7CMUHGTJQKYVR2QUB4MOSUICO2JXJ3KQDE",
+  "deployedAt": "2027-01-01T13:19:43Z",
+  "purpose": "Optional on-chain audit log for settled pay-per-page receipts. A payer authorizes `record`; `count` and `get` are read-only views.",
+  "transactions": [
+    {
+      "hash": "b2c99973cbe4d1b8bc4cfa11352cee66d9c89e6ff4ea231d7297ec0a4c995755",
+      "kind": "registry_wasm_upload",
+      "label": "Registry WASM upload (bcb26c0c...)",
+      "ledger": 6557182,
+      "createdAt": "2027-01-01T13:19:33Z",
+      "operationCount": 1
+    },
+    {
+      "hash": "188098865c9bd4aafe60344548f05bb430f3c89c85a4a122950f328fb697403b",
+      "kind": "registry_deploy",
+      "label": "Registry contract deploy (CCNMTUOW...)",
+      "ledger": 6557184,
+      "createdAt": "2027-01-01T13:19:43Z",
+      "operationCount": 1
+    },
+    {
+      "hash": "9d7eaf9367b9c7b5b9287f312335dab31ffccf9b0eb6ecb6eee8ac3e2b613fe8",
+      "kind": "registry_record",
+      "label": "Registry record() invocation (receipt id 1)",
+      "ledger": 6557192,
+      "createdAt": "2027-01-01T13:20:23Z",
+      "operationCount": 1
+    }
+  ],
+  "verification": {
+    "commands": [
+      "stellar contract build --manifest-path contracts/registry/Cargo.toml --out-dir contracts/registry/out",
+      "stellar contract deploy --network testnet --source-account <facilitator> --wasm contracts/registry/out/payperpage_registry.wasm",
+      "stellar contract invoke --id CCNMTUOWOOA2IF6CNRD3EQNOLLTDL75VCAXABWWF7NKNSS35GO2PTHJL --network testnet -- count",
+      "stellar contract invoke --id CCNMTUOWOOA2IF6CNRD3EQNOLLTDL75VCAXABWWF7NKNSS35GO2PTHJL --source-account <facilitator> --network testnet -- record --payer GB34TW3WRME4CPUW4XFDKN7CMUHGTJQKYVR2QUB4MOSUICO2JXJ3KQDE --pay_to GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO --amount 300000 --slug the-economics-of-pay-per-page --tx_hash 5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2",
+      "stellar contract invoke --id CCNMTUOWOOA2IF6CNRD3EQNOLLTDL75VCAXABWWF7NKNSS35GO2PTHJL --network testnet -- get --id 1"
+    ],
+    "countBefore": "0",
+    "recordResult": "1",
+    "countAfter": "1",
+    "receipt": {
+      "amount": "300000",
+      "ledger": 6557192,
+      "pay_to": "GCEQ2ZXB6CSHJHB3ER3EGAN2LVZQMAKSXTUGSE6SOF2THPIP6UTZDWWO",
+      "payer": "GB34TW3WRME4CPUW4XFDKN7CMUHGTJQKYVR2QUB4MOSUICO2JXJ3KQDE",
+      "slug": "the-economics-of-pay-per-page",
+      "tx_hash": "5813bb26ce054309a51c60d6eb87189bf540d9431bd3bdf7c110c63b0eeab1a2"
+    }
+  }
+}
