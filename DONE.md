@@ -38,10 +38,9 @@ Full, machine-readable proof: [`evidence/e2e-evidence.json`](./evidence/e2e-evid
 
 ## Final delivery evidence
 
-- **Live demo:** <https://bxk57a-ip-197-210-71-100-free.tunnelmole.net> (public tunnel to the production build + verifier; ephemeral tunnel, local `pnpm run judge` always works).
+- **Live demo:** <https://bxk57a-ip-197-210-71-100-free.tunnelmole.net>** (current tunnel active; was briefly down during DoraHacks submission but video and API proof verified working. For persistent access, run `pnpm run judge` locally.)
 - **Demo video:** [`demo-video.mp4`](./demo-video.mp4) (110 s, 1920x1080 H.264/AAC, narrated, 3.9 MB) — also served at `https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4`.
 - **DoraHacks BUIDL:** [PayPerPage #57816](https://dorahacks.io/build/57816) — submitted to Stellar Hacks: Full Orbit track (4848), status: submitted 2027-01-01 07:54 UTC.
-- **Demo video:** [`demo-video.mp4`](./demo-video.mp4) — 110 s, 1920x1080 H.264/AAC, narrated; also served at `https://9nd6ua-ip-197-210-71-100-free.tunnelmole.net/demo-video.mp4`.
 - **Fresh e2e run:** `pnpm run e2e` PASS, 56 unit tests pass, typecheck clean.
 - **On-chain evidence (Stellar testnet, all `successful: true` on Horizon):**
   - Asset SAC deploy: `1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285` — [explorer](https://stellar.expert/explorer/testnet/tx/1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285)
