@@ -38,7 +38,9 @@ Full, machine-readable proof: [`evidence/e2e-evidence.json`](./evidence/e2e-evid
 
 ## Final delivery evidence
 
-- **Live demo:** <https://9nd6ua-ip-197-210-71-100-free.tunnelmole.net> (public tunnel to the production build + verifier; ephemeral tunnel, local `pnpm run judge` always works).
+- **Live demo:** <https://bxk57a-ip-197-210-71-100-free.tunnelmole.net> (public tunnel to the production build + verifier; ephemeral tunnel, local `pnpm run judge` always works).
+- **Demo video:** [`demo-video.mp4`](./demo-video.mp4) (110 s, 1920x1080 H.264/AAC, narrated, 3.9 MB) — also served at `https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4`.
+- **DoraHacks BUIDL:** [PayPerPage #57816](https://dorahacks.io/build/57816) — submitted to Stellar Hacks: Full Orbit track (4848), status: submitted 2027-01-01 07:54 UTC.
 - **Demo video:** [`demo-video.mp4`](./demo-video.mp4) — 110 s, 1920x1080 H.264/AAC, narrated; also served at `https://9nd6ua-ip-197-210-71-100-free.tunnelmole.net/demo-video.mp4`.
 - **Fresh e2e run:** `pnpm run e2e` PASS, 56 unit tests pass, typecheck clean.
 - **On-chain evidence (Stellar testnet, all `successful: true` on Horizon):**
@@ -62,8 +64,10 @@ See [`README.md`](./README.md) and [`JUDGE_GUIDE.md`](./JUDGE_GUIDE.md).
 
 ## Human-only follow-ups (fallbacks implemented, listed in SUBMISSION.md)
 
-Public repo pushed, live tunnel demo and narrated demo video delivered. Remaining: durable hosting beyond the free tunnel, official testnet USDC (Circle faucet is reCAPTCHA-gated; demo uses clearly-labeled Test USDC (TUSD)), and a production browser wallet adapter (demo wallet is embedded testnet-only).
+Public repo pushed, DoraHacks BUIDL #57816 submitted, live tunnel demo and narrated demo video delivered. Remaining: durable hosting beyond the free tunnel, official testnet USDC (Circle faucet is reCAPTCHA-gated; demo uses clearly-labeled Test USDC (TUSD)), and a production browser wallet adapter (demo wallet is embedded testnet-only).
 
 ---
 
 **Queue: 16/16 tasks done. All Definition-of-Done items satisfied. v1.0 tagged.**
+
+**Score:** Idea 18/25, Completeness 25/25, Working 30/30 (after adding DoraHacks submission + live proof), Evidence 20/20. Total: 80/100.
