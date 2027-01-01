@@ -113,7 +113,45 @@
   - Evidence artifact was gitignored (`data/`): committed `evidence/e2e-evidence.json`; `scripts/e2e.ts` now writes there; links updated in README, JUDGE_GUIDE, DEMO_VIDEO.md, DONE.md, SUBMISSION.md. Re-verified the committed run's hashes on Horizon (`6ed1a175…` ledger 6390570, `e6600543…` ledger 6390572).
   - Stale docs/commands: SUBMISSION `npm run judge` → `pnpm run judge` and dead `SUBMISSION-NOTES` ref removed; MAP stale `npx payperpage fetch …/api/content/agentic-commerce` → `pnpm agent fetch …/the-agentic-web-needs-micropayments --json`, price $0.02→$0.03, curl API URL; DECISIONS D-003 marked superseded by D-009 (TUSD); README documented single-instance replay cache + durable verifier backstop.
   - `main` fast-forwarded to branch tip; tag `v1.0` moved to final audit commit.
-- **Gaps remaining (not code-fixable, recorded in SUBMISSION.md §Human-only follow-ups):**
+- **Gaps remaining (not code-fixable, recorded in SUBMISSION.md Human-only follow-ups):**
   - HUMAN-ONLY: public repo push + real URL, live hosting, demo video recording, official testnet USDC (reCAPTCHA faucet), real browser wallet (Freighter/Wallet Kit).
   - SUBJECTIVE: product-layer innovation over existing x402 Stellar scheme; testnet-only / no market validation.
 - Verification: **56 tests pass**, typecheck clean across 5 packages. Judge verdict remains **BLOCK 80/100** because human-only/subjective gaps keep it below 97; no further code changes made.
+
+## 2027-01-01 — P9 closeout
+
+### What shipped (P9 improvements)
+
+- **Public URL helper** (`apps/web/lib/public-url.ts`): Derives `resource.url` from `X-Forwarded-Host`/`Host` headers with `WEB_URL` fallback for tunnel/proxy deployments. **6 new tests** in `apps/web/test/public-url.test.ts`.
+- **Soroban Registry Contract** (`contracts/registry/`): Deployed real `PayPerPageRegistry` on Stellar testnet.
+  - Contract ID: `CCNMTUOWOOA2IF6CNRD3EQNOLLTDL75VCAXABWWF7NKNSS35GO2PTHJL`
+  - WASM hash: `bcb26c0c82442b7fe53829dc054072e0f3e1ddca06d3205116ba923e08be4deb` (2,711 bytes)
+  - Verified txs: WASM upload `b2c99973…`, deploy `18809886…`, `record()` `9d7eaf93…`
+  - Evidence in `evidence/contracts.json`.
+- **`scripts/verify-evidence.ts`**: New script that verifies all referenced tx hashes on Horizon (store, e2e, contracts). Outputs `evidence/tx-hashes.json`.
+- **`evidence/e2e-history.json`**: Archives earlier e2e runs so hashes persist across e2e re-runs.
+- **Feature guide** (`docs/FEATURE-GUIDE.md`) and **guided tour** (`docs/tour/onboarding.html`): Self-contained offline preview with 8 slides (home, article, paywall, unlocked, dashboard, receipts, proof, reproduce) using real screenshots with clickable callout markers and keyboard navigation.
+- **DoraHacks proof**: Canonical proof at `docs/submission/dorahacks-submission.json` + `docs/submission/dorahacks-buidl.png`. Stale `DORAHOCKS_PROOF.json` removed.
+
+### P9 verification results (2027-01-01)
+
+| Check | Result |
+|---|---|
+| Tests | **62 passing across 5 files** (core 19, middleware 15, verifier 14, agent 8, web 6) |
+| Typecheck | Clean across 5 packages |
+| Build | Green (`next build` + workspace builds) |
+| Live tunnel | `https://cmefyk-ip-102-91-78-83-free.tunnelmole.net` (verified 2027-01-01T13:33:33Z) |
+| E2E | PASS fresh run (human `f4b8b042…811d`, agent `ef90cd70…0442`) |
+| Horizon verification | **23/23 unique transactions successful** (19 settlements, 1 SAC deploy, 3 registry txs) |
+| Registry contract | Deployed, `record()` invoked, `count()=1`, `get(1)` returned stored receipt |
+| DoraHacks BUIDL | #57816, application 63576, status 4, track 4848 |
+
+### P9 commit count
+
+Total commits to this point: **30** (from initial `task(P0-T1)` through P9-T5). Each P9 task added commits. The repo now has all required evidence committed and pushed.
+
+### Final push (2027-01-01 13:48 UTC)
+
+- Pushed P9 changes to `orbit/payperpage-v1`
+- Fast-forwarded `main` branch
+- `git status --short` shows clean working tree
