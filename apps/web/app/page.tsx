@@ -1,13 +1,20 @@
+import { headers } from 'next/headers';
 import Link from 'next/link';
 import { formatUsd } from '@payperpage/core';
 import { getCatalog, articleMeta } from '@/lib/catalog';
 import { serverConfig } from '@/lib/config';
+import { publicOrigin } from '@/lib/public-url';
 
 export const dynamic = 'force-dynamic';
 
-export default function HomePage() {
+export default async function HomePage() {
   const articles = getCatalog().map(articleMeta);
   const cfg = serverConfig();
+  const requestHeaders = await headers();
+  const sampleOrigin = publicOrigin(
+    { url: 'http://localhost:3000', headers: requestHeaders },
+    cfg.webUrl,
+  );
 
   return (
     <div className="wrap">
@@ -112,7 +119,7 @@ export default function HomePage() {
           </p>
           <pre className="codeblock">
 {`# autonomous paid fetch (Stellar testnet)
-$ npx tsx packages/agent/src/cli.ts fetch ${cfg.webUrl.replace(/\/+$/, '')}/api/content/the-agentic-web-needs-micropayments
+$ npx tsx packages/agent/src/cli.ts fetch ${sampleOrigin}/api/content/the-agentic-web-needs-micropayments
 
 # or as an MCP tool
 $ pnpm run mcp   # exposes fetch_paid_url`}
