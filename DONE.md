@@ -38,7 +38,7 @@ Full, machine-readable proof: [`evidence/e2e-evidence.json`](./evidence/e2e-evid
 
 ## Final delivery evidence
 
-- **Live demo:** <https://bxk57a-ip-197-210-71-100-free.tunnelmole.net>** (current tunnel active; was briefly down during DoraHacks submission but video and API proof verified working. For persistent access, run `pnpm run judge` locally.)
+- **Live demo:** <https://bxk57a-ip-197-210-71-100-free.tunnelmole.net> (current tunnel active; was briefly down during DoraHacks submission but video and API proof verified working. For persistent access, run `pnpm run judge` locally.)
 - **Demo video:** [`demo-video.mp4`](./demo-video.mp4) (110 s, 1920x1080 H.264/AAC, narrated, 3.9 MB) — also served at `https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4`.
 - **DoraHacks BUIDL:** [PayPerPage #57816](https://dorahacks.io/build/57816) — submitted to Stellar Hacks: Full Orbit track (4848), status: submitted 2027-01-01 07:54 UTC.
 - **Fresh e2e run:** `pnpm run e2e` PASS, 56 unit tests pass, typecheck clean.
