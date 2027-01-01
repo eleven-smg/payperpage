@@ -17,3 +17,14 @@
 **Result:** BUIDL #57816 is now submitted under track 4848 (Default Track).
 
 **Verification:** GET `/api/v1/hub/hackathons/2507/buidls?buidl_id=57816` returns PayPerPage with correct URLs.
+
+## 2027-01-01 08:00 UTC — State Update
+
+**Updated STATE.json with:**
+- dorahacks.buidlId: 57816
+- dorahacks.url: https://dorahacks.io/build/57816
+- dorahacks.status: submitted
+- liveUrl: https://bxk57a-ip-197-210-71-100-free.tunnelmole.net
+- demoVideoUrl: https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4
+
+**Commit e751744 pushed:** Added DORAHOCKS_PROOF.json with API response evidence.
