@@ -267,7 +267,7 @@ Verified on 2027-01-01:
 Known limits / not implemented (not hidden UI controls):
 
 - Testnet only; demo asset **Test USDC (TUSD)** is not official USDC.
-- Live demo runs on Render Free (ephemeral disk, 15-minute idle spin-down, GitHub Actions keepalive every 5 minutes); no paid always-on SLA or custom domain. The local path remains `pnpm run judge` / `scripts/render-start.sh`.
+- Live demo runs on Render Free (ephemeral disk, 15-minute idle spin-down, GitHub Actions keepalive loops pinging every ~4 minutes in chained 5h45m runs); no paid always-on SLA or custom domain. The local path remains `pnpm run judge` / `scripts/render-start.sh`.
 - Browser payment uses an embedded testnet-only demo wallet, not Freighter/Stellar Wallets Kit.
 - Receipt registry is not yet called automatically by the facilitator.
 - Attribution human vs agent is best-effort via header/user-agent.

@@ -49,7 +49,7 @@ Full, machine-readable proof: [`evidence/e2e-evidence.json`](./evidence/e2e-evid
   - `/api/content/the-agentic-web-needs-micropayments` → 402 with `Payment-Required` challenge whose `resource.url` is `https://payperpage-stellar-demo.onrender.com/api/content/the-agentic-web-needs-micropayments`
   - `POST /api/pay/the-agentic-web-needs-micropayments` → 200 (`access: paid`), testnet tx `7347383a24c3c18e756b94a79b052dfd307b69c7793640525f7d1ddda2c7b3a6` confirmed `successful: true` on Horizon at ledger `6575310`
   - `GET /api/dashboard/export.csv` → 200 and includes the receipt above
-  - Render free instances sleep after 15 minutes idle and wipe local files on cold start/restart; `scripts/render-start.sh` re-seeds the five articles at startup, and a GitHub Actions keepalive in `eleven-smg/trustlayer` pings the root every 5 minutes.
+  - Render free instances sleep after 15 minutes idle and wipe local files on cold start/restart; `scripts/render-start.sh` re-seeds the five articles at startup, and two GitHub Actions keepalive loops in `eleven-smg/trustlayer` ping the root every ~4 minutes (chained 5h45m runs).
   - The earlier 2027-01-01 tunnelmole URL is retired; the 2027-01-01 testnet evidence below is historical and used a previous TUSD SAC.
 - **Demo video:** [`demo-video.mp4`](./demo-video.mp4) (110 s, 1920×1080 H.264/AAC, narrated, 3.9 MB) — also served at `https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4`.
 - **DoraHacks BUIDL:** [PayPerPage #57816](https://dorahacks.io/build/57816) — submitted to Stellar Hacks: Full Orbit track 4848 (application `63576`, status `4`).
@@ -93,7 +93,7 @@ See [`README.md`](./README.md), [`JUDGE_GUIDE.md`](./JUDGE_GUIDE.md), [`docs/FEA
 
 ## Known limitations / remaining human-only follow-ups
 
-- **Hosting:** live demo runs on a Render Free web service (no card, ephemeral disk, idle spin-down after 15 minutes, external GitHub Actions keepalive every 5 minutes); `pnpm run judge` remains the local path. There is no paid always-on SLA or custom domain.
+- **Hosting:** live demo runs on a Render Free web service (no card, ephemeral disk, idle spin-down after 15 minutes, external GitHub Actions keepalive loops pinging every ~4 minutes); `pnpm run judge` remains the local path. There is no paid always-on SLA or custom domain.
 - **Official testnet USDC:** Circle's faucet is reCAPTCHA-gated; demo uses clearly-labeled Test USDC (TUSD). `ASSET_MODE=official` points at the official SAC.
 - **Production wallet:** the browser demo uses an embedded testnet-only key; swap for Freighter / Stellar Wallets Kit behind the adapter seam for production.
 - **Registry contract integration:** `PayPerPageRegistry` is deployed and proven with a real `record()` call, but the v1.0 facilitator still records receipts in its JSON store automatically; anchoring every settled receipt from the facilitator is a documented next step.

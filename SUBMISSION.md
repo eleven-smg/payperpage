@@ -19,7 +19,7 @@ is also deployed and exercised on testnet.
 | Item | Value |
 |---|---|
 | Repo | <https://github.com/eleven-smg/payperpage> (public, default branch `main`) |
-| Live demo | <https://payperpage-stellar-demo.onrender.com> (Render Free web service, verified 2027-01-02: prod pages 200, unpaid 402 challenge, live testnet payment settled, dashboard CSV; keepalive every 5 min; local `pnpm run judge` also works) |
+| Live demo | <https://payperpage-stellar-demo.onrender.com> (Render Free web service, verified 2027-01-02: prod pages 200, unpaid 402 challenge, live testnet payment settled, dashboard CSV; GitHub Actions keepalive loops pinging every ~4 min; local `pnpm run judge` also works) |
 | Demo video | [`demo-video.mp4`](./demo-video.mp4) — 110 s, 1920×1080 H.264/AAC, narrated; CDN mirror <https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4> |
 | DoraHacks BUIDL | <https://dorahacks.io/build/57816> |
 | DoraHacks proof JSON | [`docs/submission/dorahacks-submission.json`](./docs/submission/dorahacks-submission.json) |
@@ -144,8 +144,9 @@ are stored only as Render environment variables.
 
 The Render free instance has an ephemeral disk and sleeps after 15 minutes without traffic. On each
 cold start the startup script recreates the JSON store with the five articles; the service takes
-about 1 minute to wake. A GitHub Actions scheduled workflow in `eleven-smg/trustlayer`
-(`.github/workflows/keepalive.yml`) pings the root URL every 5 minutes to keep it awake.
+about 1 minute to wake. Two GitHub Actions keepalive workflows in `eleven-smg/trustlayer`
+(`.github/workflows/keepalive.yml` and `keepalive-b.yml`) run chained 5h45m loops that ping the
+root URL every ~4 minutes to keep it awake (GitHub cron alone was unreliable).
 
 Current live deployment facts (2027-01-02): TUSD SAC
 `CAXVE4YH3IFRFAD2RBOV6LB2JMYMBH4VVBCASUOTAATOHU3AIOFGPK2F`, publisher
@@ -167,7 +168,7 @@ but not yet called automatically by the facilitator; demo browser wallet is embe
 
 ## Human-only follow-ups
 
-- **Hosting:** Render Free web service is live (no card, separate Hobby workspace, ephemeral disk, idle sleep after 15 minutes, external keepalive every 5 minutes). There is no paid always-on SLA or custom domain.
+- **Hosting:** Render Free web service is live (no card, separate Hobby workspace, ephemeral disk, idle sleep after 15 minutes, external cloud keepalive loops pinging every ~4 minutes). There is no paid always-on SLA or custom domain.
 - **Official testnet USDC:** Circle faucet is reCAPTCHA-gated; demo uses labeled `TUSD`;
   `ASSET_MODE=official` points at the official SAC.
 - **Production browser wallet:** swap the embedded testnet demo key for Freighter / Stellar
