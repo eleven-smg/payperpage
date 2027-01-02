@@ -35,7 +35,7 @@ The complete v1.0 scope is implemented, tested, and **proven end-to-end on real 
   - Deploy tx: `188098865c9bd4aafe60344548f05bb430f3c89c85a4a122950f328fb697403b` (ledger 6557184)
   - `record()` tx: `9d7eaf9367b9c7b5b9287f312335dab31ffccf9b0eb6ecb6eee8ac3e2b613fe8` (ledger 6557192, returned receipt id `1`, referenced real settlement `5813bb26…`)
   - Read-back: `count` = `1`; `get(1)` returns the stored payer/pay_to/amount/slug/tx_hash/ledger. Full details in [`evidence/contracts.json`](./evidence/contracts.json).
-- **Web runtime smoke (production build):** `/`, `/article/:slug`, `/dashboard` render; 402 challenge advertises the public tunnel URL; video and API proof verified through the live tunnel.
+- **Web runtime smoke (production build):** `/`, `/article/:slug`, `/dashboard` render; 402 challenge advertises the public origin URL (verified 2027-01-02 on Render, see Final delivery evidence above; the previous 2027-01-01 tunnel check is historical).
 - **Agent CLI end-to-end:** the real `payperpage fetch` CLI paid and unlocked a live paywalled route (testnet tx `559b6337…`).
 - **Demo asset:** **Test USDC (TUSD)** SAC `CAOHCSKRIGRAM4QEQ3HPBJMU2YAZ3DTGVEAAHS24HMKQPLTZG6WDF6HU` (deploy tx `1b070c7a…8285`) — clearly labeled, **not official USDC**.
 - **Secrets:** `.env` never tracked; `.env` + `data/` gitignored; only fake test fixtures match secret patterns.
@@ -44,15 +44,18 @@ Full, machine-readable proof: [`evidence/e2e-evidence.json`](./evidence/e2e-evid
 
 ## Final delivery evidence
 
-- **Live demo (ephemeral public tunnel, re-verified 2027-01-01):** <https://cmefyk-ip-102-91-78-83-free.tunnelmole.net>
-  - `/` → 200, `/demo-video.mp4` → 200 `video/mp4`
-  - `/api/content/the-economics-of-pay-per-page` → 402 with `resource.url` = `https://cmefyk-ip-102-91-78-83-free.tunnelmole.net/api/content/the-economics-of-pay-per-page`
-  - Tunnel URL is random per launch; for persistent access run `pnpm run judge` locally.
+- **Live demo (Render Free web service, verified 2027-01-02):** <https://payperpage-stellar-demo.onrender.com>
+  - `/` → 200, `/article/the-agentic-web-needs-micropayments` → 200, `/dashboard` → 200
+  - `/api/content/the-agentic-web-needs-micropayments` → 402 with `Payment-Required` challenge whose `resource.url` is `https://payperpage-stellar-demo.onrender.com/api/content/the-agentic-web-needs-micropayments`
+  - `POST /api/pay/the-agentic-web-needs-micropayments` → 200 (`access: paid`), testnet tx `7347383a24c3c18e756b94a79b052dfd307b69c7793640525f7d1ddda2c7b3a6` confirmed `successful: true` on Horizon at ledger `6575310`
+  - `GET /api/dashboard/export.csv` → 200 and includes the receipt above
+  - Render free instances sleep after 15 minutes idle and wipe local files on cold start/restart; `scripts/render-start.sh` re-seeds the five articles at startup, and a GitHub Actions keepalive in `eleven-smg/trustlayer` pings the root every 5 minutes.
+  - The earlier 2027-01-01 tunnelmole URL is retired; the 2027-01-01 testnet evidence below is historical and used a previous TUSD SAC.
 - **Demo video:** [`demo-video.mp4`](./demo-video.mp4) (110 s, 1920×1080 H.264/AAC, narrated, 3.9 MB) — also served at `https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4`.
 - **DoraHacks BUIDL:** [PayPerPage #57816](https://dorahacks.io/build/57816) — submitted to Stellar Hacks: Full Orbit track 4848 (application `63576`, status `4`).
   - Canonical proof: [`docs/submission/dorahacks-submission.json`](./docs/submission/dorahacks-submission.json)
   - Screenshot proof: [`docs/submission/dorahacks-buidl.png`](./docs/submission/dorahacks-buidl.png)
-  - BUIDL description, demo URL and links were updated to the current live tunnel URL and 62-test/23-tx state.
+  - BUIDL description, demo URL and links were updated on 2027-01-01 to the then-current tunnel URL and 62-test/23-tx state; the BUIDL still needs a signed-in update to the 2027-01-02 Render URL <https://payperpage-stellar-demo.onrender.com>.
 - **Fresh e2e run:** `pnpm run e2e` PASS; **62 tests** pass, typecheck clean, build green.
 - **On-chain evidence (Stellar testnet, all `successful: true` on Horizon):**
   - Asset SAC deploy: `1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285` — [explorer](https://stellar.expert/explorer/testnet/tx/1b070c7a2c37495ca9fcc2ce02055adcc1dfea696896bbd31a1521af82138285)
@@ -90,7 +93,7 @@ See [`README.md`](./README.md), [`JUDGE_GUIDE.md`](./JUDGE_GUIDE.md), [`docs/FEA
 
 ## Known limitations / remaining human-only follow-ups
 
-- **Durable hosting:** live demo runs through a free ephemeral tunnel; `pnpm run judge` is the persistent local path.
+- **Hosting:** live demo runs on a Render Free web service (no card, ephemeral disk, idle spin-down after 15 minutes, external GitHub Actions keepalive every 5 minutes); `pnpm run judge` remains the local path. There is no paid always-on SLA or custom domain.
 - **Official testnet USDC:** Circle's faucet is reCAPTCHA-gated; demo uses clearly-labeled Test USDC (TUSD). `ASSET_MODE=official` points at the official SAC.
 - **Production wallet:** the browser demo uses an embedded testnet-only key; swap for Freighter / Stellar Wallets Kit behind the adapter seam for production.
 - **Registry contract integration:** `PayPerPageRegistry` is deployed and proven with a real `record()` call, but the v1.0 facilitator still records receipts in its JSON store automatically; anchoring every settled receipt from the facilitator is a documented next step.
@@ -110,8 +113,8 @@ See [`README.md`](./README.md), [`JUDGE_GUIDE.md`](./JUDGE_GUIDE.md), [`docs/FEA
 - Build: green (`next build` + workspace builds)
 - E2E: fresh real-testnet run PASS (human + agent settlements, replay 409, token 200)
 - On-chain verification: 23/23 unique transactions successful on Horizon (19 settlements, 1 SAC deploy, 3 registry txs)
-- Web smoke: PASS (local + live tunnel, 402 `resource.url` uses tunnel origin)
-- Live URL: https://cmefyk-ip-102-91-78-83-free.tunnelmole.net
+- Web smoke: PASS on 2027-01-02 (Render live: pages HTTP 200, 402 `resource.url` uses Render origin, real payment settled on testnet, CSV includes receipt)
+- Live URL: https://payperpage-stellar-demo.onrender.com (earlier 2027-01-01 tunnel URL retired)
 - Demo video: https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4
 - DoraHacks BUIDL: https://dorahacks.io/build/57816 (application 63576, status 4, track 4848)
 - DoraHacks proof: docs/submission/dorahacks-submission.json + docs/submission/dorahacks-buidl.png

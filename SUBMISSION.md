@@ -19,7 +19,7 @@ is also deployed and exercised on testnet.
 | Item | Value |
 |---|---|
 | Repo | <https://github.com/eleven-smg/payperpage> (public, default branch `main`) |
-| Live demo | <https://cmefyk-ip-102-91-78-83-free.tunnelmole.net> (ephemeral public tunnel, verified 2027-01-01; local `pnpm run judge` always works) |
+| Live demo | <https://payperpage-stellar-demo.onrender.com> (Render Free web service, verified 2027-01-02: prod pages 200, unpaid 402 challenge, live testnet payment settled, dashboard CSV; keepalive every 5 min; local `pnpm run judge` also works) |
 | Demo video | [`demo-video.mp4`](./demo-video.mp4) — 110 s, 1920×1080 H.264/AAC, narrated; CDN mirror <https://cdn.jsdelivr.net/gh/eleven-smg/payperpage@main/demo-video.mp4> |
 | DoraHacks BUIDL | <https://dorahacks.io/build/57816> |
 | DoraHacks proof JSON | [`docs/submission/dorahacks-submission.json`](./docs/submission/dorahacks-submission.json) |
@@ -128,17 +128,35 @@ See `README.md` for the 5-minute judge walkthrough and architecture.
 | Real-testnet e2e (`pnpm run e2e`) | **PASS** — human + agent settle, replay→409, token re-read→200 |
 | Horizon verification (`pnpm run verify-evidence`) | **23/23** unique transactions successful |
 | Registry contract | built to WASM, deployed, `record()` tx confirmed, `count()`/`get(1)` read-back verified |
-| Web runtime smoke (prod build) | `/`, `/article/:slug`, `/dashboard` render; 402 challenge advertises public tunnel URL; video served `video/mp4` |
-| DoraHacks BUIDL | #57816, application 63576, status 4, track 4848; description/demo URL/links updated to current live URL and 62-test/23-tx state; proof JSON + screenshot captured |
+| Web runtime smoke (prod build) | 2027-01-02 on Render: `/`, `/article/:slug`, `/dashboard` HTTP 200; `/api/content/:slug` HTTP 402 with public `resource.url`; live payment HTTP 200 and tx confirmed on Horizon; CSV export includes receipt |
+| DoraHacks BUIDL | #57816, application 63576, status 4, track 4848; proof JSON + screenshot captured. The stored BUIDL demo URL points to the retired 2027-01-01 tunnel and still needs a signed-in update to the Render URL |
 | CI (`.github/workflows/ci.yml`) | install → typecheck → build → test (unit) |
 | Secrets audit | `.env` never tracked; only fake test fixtures match secret patterns |
 
-## Hosting note
+## Hosting note (Render Free, 2027-01-02)
 
-The live demo runs through an ephemeral tunnelmole URL backed by the production Next.js app and
-self-hosted verifier on Stellar testnet. Tunnelmole assigns a new URL per launch, so the URL above
-must be rechecked before judging; `pnpm run judge` runs the complete demo locally (two services,
-no Docker). Durable hosting on a Node host is a configuration-only follow-up.
+The live demo runs on a Render Free web service (`srv-dcsghl7lk1mc739ncgcg`) in a separate Hobby
+workspace, with no card. Build command: `corepack enable && pnpm install --frozen-lockfile &&
+pnpm run build`. Start command: `bash scripts/render-start.sh`, which seeds the article catalog,
+starts the verifier on loopback `127.0.0.1:4000`, and starts Next.js on `0.0.0.0:$PORT`. `WEB_URL`
+is set to `https://payperpage-stellar-demo.onrender.com`. All secret values from the ignored `.env`
+are stored only as Render environment variables.
+
+The Render free instance has an ephemeral disk and sleeps after 15 minutes without traffic. On each
+cold start the startup script recreates the JSON store with the five articles; the service takes
+about 1 minute to wake. A GitHub Actions scheduled workflow in `eleven-smg/trustlayer`
+(`.github/workflows/keepalive.yml`) pings the root URL every 5 minutes to keep it awake.
+
+Current live deployment facts (2027-01-02): TUSD SAC
+`CAXVE4YH3IFRFAD2RBOV6LB2JMYMBH4VVBCASUOTAATOHU3AIOFGPK2F`, publisher
+`GDNKEOPGHF3TAPHH2XYISGIH66WD42BZCCQWH4DEC2G3WBA2BE5YDZBP`, facilitator
+`GCRUVY3HCCSRDGO5HJDYNZHIIKWRGPK6J4WIBIKPUCBKB37MRS3KBGCF`. A live browser-wallet payment through
+`POST /api/pay/the-agentic-web-needs-micropayments` returned HTTP 200 and testnet tx
+`7347383a24c3c18e756b94a79b052dfd307b69c7793640525f7d1ddda2c7b3a6` (Horizon `successful: true`,
+ledger `6575310`); `/api/dashboard/export.csv` returned HTTP 200 and included that receipt. Earlier
+evidence below was recorded against the previous 2027-01-01 testnet setup and an ephemeral tunnel;
+those tx hashes remain historical testnet proof but use a different TUSD SAC. The DoraHacks BUIDL
+still needs its demo URL updated to this Render URL (requires a signed-in DoraHacks session).
 
 ## Limitations
 
@@ -149,7 +167,7 @@ but not yet called automatically by the facilitator; demo browser wallet is embe
 
 ## Human-only follow-ups
 
-- **Durable hosting:** ephemeral tunnel works now; a persistent Node host needs account/credentials.
+- **Hosting:** Render Free web service is live (no card, separate Hobby workspace, ephemeral disk, idle sleep after 15 minutes, external keepalive every 5 minutes). There is no paid always-on SLA or custom domain.
 - **Official testnet USDC:** Circle faucet is reCAPTCHA-gated; demo uses labeled `TUSD`;
   `ASSET_MODE=official` points at the official SAC.
 - **Production browser wallet:** swap the embedded testnet demo key for Freighter / Stellar

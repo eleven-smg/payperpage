@@ -27,7 +27,7 @@ Browse the demo publication and jump into the reader or publisher flow.
   card shows title, dek, author, read time, date, price pill and `agent-readable` badge. Click a
   card to open `/article/<slug>`.
 - **Agent callout** — copyable code block with an autonomous agent fetch example and the MCP server
-  command. On the live tunnel the displayed base URL comes from `WEB_URL`.
+  command. On the hosted Render demo the displayed base URL comes from `WEB_URL`.
 
 ### Article page — `/article/<slug>`
 Read a preview, see the live x402 price, and unlock the full article.
@@ -255,16 +255,19 @@ Verified on 2027-01-01:
   (2027-01-01); earlier verified run archived in `evidence/e2e-history.json`.
 - **23/23 referenced transactions confirmed on Horizon**.
 - **Registry contract** deployed and `record()`/`count()`/`get(1)` verified on testnet.
-- **Live tunnel** <https://cmefyk-ip-102-91-78-83-free.tunnelmole.net> serves `/` (200),
-  `/demo-video.mp4` (`video/mp4`, 200), and `/api/content/…` (402 with tunnel-origin
-  `resource.url`). Ephemeral: re-check before use.
+- **Live Render demo** <https://payperpage-stellar-demo.onrender.com> (verified 2027-01-02) serves
+  `/`, `/article/the-agentic-web-needs-micropayments` and `/dashboard` (200), unpaid
+  `/api/content/…` (402 with Render-origin `resource.url`), live `POST /api/pay/…` settlement on
+  testnet (tx `7347383a24c3c18e756b94a79b052dfd307b69c7793640525f7d1ddda2c7b3a6`, Horizon
+  `successful: true`), and `/api/dashboard/export.csv` (200 with receipt). The earlier 2027-01-01
+  tunnel URL is retired.
 - **DoraHacks BUIDL #57816** live, application status 4, track 4848, description/demo URL/links
   updated; proof JSON + screenshot saved.
 
 Known limits / not implemented (not hidden UI controls):
 
 - Testnet only; demo asset **Test USDC (TUSD)** is not official USDC.
-- Live demo uses an ephemeral tunnel; durable hosting is not configured.
+- Live demo runs on Render Free (ephemeral disk, 15-minute idle spin-down, GitHub Actions keepalive every 5 minutes); no paid always-on SLA or custom domain. The local path remains `pnpm run judge` / `scripts/render-start.sh`.
 - Browser payment uses an embedded testnet-only demo wallet, not Freighter/Stellar Wallets Kit.
 - Receipt registry is not yet called automatically by the facilitator.
 - Attribution human vs agent is best-effort via header/user-agent.
